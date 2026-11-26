@@ -3,6 +3,7 @@ import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { CursorSystem } from "@/components/layout/cursor-system";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Providers } from "@/components/layout/providers";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SITE_URL } from "@/lib/site";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           {children}
           <Footer />
+          <ChatWidget />
         </Providers>
       </body>
     </html>
