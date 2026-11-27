@@ -10,10 +10,9 @@ import {
   HISTORY_MESSAGES,
   MAX_MESSAGE_CHARS,
   WAKING_NOTICE_MS,
-  WARM_FIRST_BYTE_MS,
 } from "@/lib/chat-config";
-import { getSessionId, lastPing, loadMessages, rememberPing, saveMessages } from "@/lib/chat-storage";
-import type { ChatMessage, ChatStreamEvent } from "@/lib/chat-types";
+import { getSessionId, lastPing, loadMessages, rememberPing, saveMessages, uid } from "@/lib/chat-storage";
+import type { ChatErrorKind, ChatMessage, ChatReference } from "@/lib/chat-types";
 
 export interface UseChatReturn {
   messages: ChatMessage[];
@@ -30,18 +29,31 @@ export interface UseChatReturn {
 let activeController: AbortController | null = null;
 
 export function useChat(): UseChatReturn {
+  // Empty on SSR so server/client markup match; hydrate from sessionStorage after mount.
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const [isWaking, setIsWaking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const sessionId = getSessionId();
+  // Defer until send/mount: calling getSessionId during render breaks Next prerender.
+  const sessionIdRef = useRef<string | null>(null);
   const wakingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const healthPinged = useRef(false);
 
-  /** Restore persisted history on mount. */
+  const ensureSessionId = useCallback(() => {
+    if (!sessionIdRef.current) sessionIdRef.current = getSessionId();
+    return sessionIdRef.current;
+  }, []);
+
+  /** Restore persisted history after mount (sessionStorage is client-only). */
   useEffect(() => {
-    setMessages(loadMessages());
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) setMessages(loadMessages());
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   /** Silent /health ping on mount so Render free tier warms up before first message. */
@@ -91,6 +103,56 @@ export function useChat(): UseChatReturn {
     });
   }, []);
 
+  const handleError = useCallback((code: string, message: string) => {
+    setIsStreaming(false);
+    setIsWaking(false);
+    if (wakingTimer.current) {
+      clearTimeout(wakingTimer.current);
+      wakingTimer.current = null;
+    }
+    activeController = null;
+
+    const known: ChatErrorKind[] = [
+      "offline",
+      "network",
+      "timeout",
+      "rate_limited",
+      "forbidden",
+      "invalid",
+      "unavailable",
+      "not_configured",
+    ];
+    const kind: ChatErrorKind = known.includes(code as ChatErrorKind)
+      ? (code as ChatErrorKind)
+      : "unavailable";
+
+    let friendly = message;
+    if (code === "rate_limited") friendly = "Too many messages. Please wait a moment and try again.";
+    else if (code === "unavailable" || code === "offline")
+      friendly = "The assistant is unavailable right now. Please try again later.";
+    else if (code === "forbidden") friendly = "This site is not allowed to call the assistant.";
+    else if (code === "not_configured") friendly = "The assistant is not configured yet.";
+    else if (code === "timeout") friendly = "The assistant took too long to respond.";
+    else if (code === "network") friendly = "Could not reach the assistant. Check your connection.";
+    else friendly = "Something went wrong. Please try again.";
+
+    setError(friendly);
+
+    setMessages((prev) => {
+      const next = [...prev];
+      const idx = next.findLastIndex((m) => m.role === "assistant" && m.status === "streaming");
+      if (idx !== -1) {
+        next[idx] = {
+          ...next[idx],
+          status: "error",
+          error: { kind, message: friendly },
+        };
+      }
+      saveMessages(next);
+      return next;
+    });
+  }, []);
+
   const sendMessage = useCallback(
     async (text: string) => {
       if (!CHAT_CONFIGURED) {
@@ -107,21 +169,24 @@ export function useChat(): UseChatReturn {
       stopGeneration();
 
       const userMsg: ChatMessage = {
-        id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`,
+        id: uid(),
         role: "user",
         content: text.trim(),
         status: "done",
       };
 
       const assistantMsg: ChatMessage = {
-        id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`,
+        id: uid(),
         role: "assistant",
         content: "",
         status: "streaming",
       };
 
-      setMessages((prev) => [...prev, userMsg, assistantMsg]);
-      saveMessages([...messages, userMsg, assistantMsg]);
+      setMessages((prev) => {
+        const next = [...prev, userMsg, assistantMsg];
+        saveMessages(next);
+        return next;
+      });
       setIsStreaming(true);
       setIsWaking(false);
       setError(null);
@@ -136,8 +201,8 @@ export function useChat(): UseChatReturn {
 
       // If no recent health ping, assume cold start and warn after WAKING_NOTICE_MS.
       const sinceLastPing = Date.now() - lastPing();
-      const coldStart = sinceLastPing > COLD_FIRST_BYTE_MS || sinceLastPing === 0;
-      if (coldStart && !healthPinged.current) {
+      const coldStart = sinceLastPing > COLD_FIRST_BYTE_MS || lastPing() === 0;
+      if (coldStart) {
         wakingTimer.current = setTimeout(() => setIsWaking(true), WAKING_NOTICE_MS);
       }
 
@@ -149,7 +214,7 @@ export function useChat(): UseChatReturn {
             ...(CHAT_API_KEY ? { "X-API-Key": CHAT_API_KEY } : {}),
           },
           body: JSON.stringify({
-            session_id: sessionId,
+            session_id: ensureSessionId(),
             message: text.trim(),
             history,
             stream: true,
@@ -158,6 +223,9 @@ export function useChat(): UseChatReturn {
         });
 
         if (!res.ok || !res.body) {
+          if (res.status === 429) throw Object.assign(new Error("rate_limited"), { code: "rate_limited" });
+          if (res.status === 403) throw Object.assign(new Error("forbidden"), { code: "forbidden" });
+          if (res.status === 503) throw Object.assign(new Error("unavailable"), { code: "unavailable" });
           const errText = await res.text().catch(() => "");
           throw new Error(errText || `Server responded ${res.status}`);
         }
@@ -168,7 +236,10 @@ export function useChat(): UseChatReturn {
 
           if (event.event === "sources") {
             try {
-              const parsed = JSON.parse(data) as { sources?: string[]; references?: any[] };
+              const parsed = JSON.parse(data) as {
+                sources?: string[];
+                references?: ChatReference[];
+              };
               setMessages((prev) => {
                 const next = [...prev];
                 const idx = next.findLastIndex((m) => m.role === "assistant" && m.status === "streaming");
@@ -211,7 +282,7 @@ export function useChat(): UseChatReturn {
             try {
               const parsed = JSON.parse(data) as {
                 sources?: string[];
-                references?: any[];
+                references?: ChatReference[];
                 grounded?: boolean;
                 suggestions?: string[];
               };
@@ -250,16 +321,13 @@ export function useChat(): UseChatReturn {
               const parsed = JSON.parse(data) as { code: string; message: string };
               handleError(parsed.code, parsed.message);
             } catch {
-              handleError("error", data);
+              handleError("unavailable", data);
             }
             return;
           }
         });
 
-        const reader = res.body.getReader();
-        const decoder = new TextDecoderStream();
-        const readable = res.body.pipeThrough(decoder);
-        const streamReader = readable.getReader();
+        const streamReader = res.body.pipeThrough(new TextDecoderStream()).getReader();
 
         for (;;) {
           if (controller.signal.aborted) break;
@@ -287,47 +355,15 @@ export function useChat(): UseChatReturn {
           // User stopped generation: already handled by stopGeneration.
           return;
         }
-        handleError("network", err instanceof Error ? err.message : "Request failed.");
+        const code =
+          err && typeof err === "object" && "code" in err && typeof err.code === "string"
+            ? err.code
+            : "network";
+        handleError(code, err instanceof Error ? err.message : "Request failed.");
       }
     },
-    [messages, sessionId, stopGeneration]
+    [messages, ensureSessionId, stopGeneration, handleError],
   );
-
-  const handleError = useCallback((code: string, message: string) => {
-    setIsStreaming(false);
-    setIsWaking(false);
-    if (wakingTimer.current) {
-      clearTimeout(wakingTimer.current);
-      wakingTimer.current = null;
-    }
-    activeController = null;
-
-    let friendly = message;
-    if (code === "rate_limited") friendly = "Too many messages. Please wait a moment and try again.";
-    else if (code === "unavailable" || code === "offline")
-      friendly = "The assistant is unavailable right now. Please try again later.";
-    else if (code === "forbidden") friendly = "This site is not allowed to call the assistant.";
-    else if (code === "not_configured")
-      friendly = "The assistant is not configured yet.";
-    else if (code === "timeout") friendly = "The assistant took too long to respond.";
-    else friendly = "Something went wrong. Please try again.";
-
-    setError(friendly);
-
-    setMessages((prev) => {
-      const next = [...prev];
-      const idx = next.findLastIndex((m) => m.role === "assistant" && m.status === "streaming");
-      if (idx !== -1) {
-        next[idx] = {
-          ...next[idx],
-          status: "error",
-          error: { kind: (code as any) ?? "error", message: friendly },
-        };
-      }
-      saveMessages(next);
-      return next;
-    });
-  }, []);
 
   return {
     messages,

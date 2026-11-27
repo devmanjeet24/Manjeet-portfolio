@@ -2,16 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Copy, X, Sparkles, Minus, MessageCircle, Trash2 } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useTheme } from "next-themes";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { onOpenChat, openChat } from "@/lib/chat-events";
+import { onOpenChat } from "@/lib/chat-events";
 import { toSourceChips } from "@/lib/chat-sources";
 import { useChat } from "./useChat";
 import type { ChatMessage, ChatReference } from "@/lib/chat-types";
-
-const PANEL_WIDTH = 400;
-const PANEL_HEIGHT = 600;
 
 const WELCOME_MESSAGE =
   "Hello! I can answer questions about Manjeet’s work — projects, skills, experience, and more. Try one of the suggestions below, or type your own.";
@@ -349,9 +345,6 @@ function ChatPanel({
   const panelRef = useRef<HTMLDivElement>(null);
   const scrolledRef = useRef(false);
 
-  const assistantMsg = messages.findLast((m) => m.role === "assistant");
-  const followUps = assistantMsg?.suggestions ?? [];
-
   // Auto-scroll to bottom when messages change
   useEffect(() => {
     if (!scrolledRef.current) {
@@ -639,26 +632,16 @@ function FloatingButton({ onOpen }: { onOpen: () => void }) {
 /*  ChatWidget — mounts the panel + button, registers openChat        */
 /* ------------------------------------------------------------------ */
 export function ChatWidget() {
-  const { setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
 
-  // Register with the global openChat() event system
+  // Register with the global openChat() event system (AI Projects "Try the assistant" uses this).
   useEffect(() => {
     const unsubscribe = onOpenChat(() => {
       setIsOpen(true);
       setIsMinimized(false);
     });
     return unsubscribe;
-  }, []);
-
-  // Expose openChat globally so AI Projects section can trigger it
-  useEffect(() => {
-    (window as any).openChat = () => {
-      setIsOpen(true);
-      setIsMinimized(false);
-      return true;
-    };
   }, []);
 
   const toggleOpen = useCallback(() => {

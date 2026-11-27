@@ -1,6 +1,6 @@
 # Pending work: structure, real content, launch
 
-Last updated: 2026-11-21 (FastAPI backend and RAG knowledge base added).
+Last updated: 2026-11-27 (frontend/API run check; env keys deliberately deferred).
 
 This file is the memory for everything that is still open. Work through it top to bottom
 whenever you come back. Tick a box when it is done.
@@ -11,29 +11,47 @@ copy. Any new dummy content that gets added must be logged in the register in Pa
 
 ---
 
+## Deferred setup (do after frontend is complete)
+
+We are finishing **frontend + backend code** first. Do **not** block on these until the UI is done.
+Tracked here so nothing is forgotten.
+
+### D1. Web env (`web/.env.local` from `web/.env.example`)
+- [ ] `RESEND_API_KEY` + `CONTACT_TO_EMAIL` (contact form email delivery)
+- [ ] Optional `CONTACT_FROM_EMAIL` after verifying a domain in Resend
+- [ ] `NEXT_PUBLIC_API_URL` (production API URL on Vercel; local falls back to `http://localhost:8000`)
+- [ ] Optional `NEXT_PUBLIC_CHAT_API_KEY` if the API sets `CHAT_API_KEY`
+- [ ] `NEXT_PUBLIC_SITE_URL` (canonical / Open Graph URLs)
+
+### D2. API env (`api/.env` from `api/.env.example`)
+- [ ] Neon `DATABASE_URL`, then `alembic upgrade head` + `python -m scripts.ingest`
+- [ ] `LLM_PROVIDER` / `LLM_API_KEY` and `EMBEDDING_PROVIDER` / `EMBEDDING_API_KEY`
+  (or `LLM_PROVIDER=mock` + `EMBEDDING_PROVIDER=hash` for offline plumbing checks)
+- [ ] `ALLOWED_ORIGINS=http://localhost:3000` locally (and the real site URL in production)
+- [ ] Production: `APP_ENV=production`, `TRUST_PROXY_HEADERS=true`, real `IP_HASH_SALT`
+
+### D3. After keys exist
+- [ ] Send a real contact-form message and check inbox/spam
+- [ ] Ask the chat assistant real questions end to end (browser + API)
+- [ ] Deploy web (Vercel) + API (Render) with the env vars above
+
+**Current local status (2026-11-27):** `npm run build` succeeds. `npm run dev` works without
+`.env.local`. API starts without `.env` (`/health` OK); chat returns unavailable until DB + keys.
+Contact form shows “not switched on yet” without Resend — expected.
+
+---
+
 ## Part A: Structure that is still to be built
 
-The site is built section by section. Everything below is **not built yet**.
-
-### A1. Floating AI chatbot widget (the last big piece in `web/`)
-The backend now exists (see A2); the widget does not.
-- [ ] Chat widget UI: a floating button (bottom right) that opens a chat panel. Should work on
-      phones, respect reduced motion, be keyboard accessible, and use the same design tokens
-      (dark/light) as the rest of the site
-- [ ] Talk to the API: `POST {NEXT_PUBLIC_API_URL}/api/chat` and read the Server-Sent Events
-      stream. The exact request, the event format and a ready-to-adapt reading loop are in
-      `api/README.md` (section "API"). Keep a random `session_id` in `sessionStorage` and send the
-      last few turns as `history`
-- [ ] Add `NEXT_PUBLIC_API_URL` to `web/.env.example` (and to Vercel). It is public by design;
-      the API's `ALLOWED_ORIGINS` must contain the site's address
-- [ ] **Hook-up already in place:** `src/lib/chat-events.ts` has `openChat()` and `onOpenChat(handler)`.
-      The widget must call `onOpenChat(() => setOpen(true))` once mounted. The AI Projects
-      section's line "Try the AI assistant on this site" already calls `openChat()`; until the
-      widget exists it only shows "The assistant is not available yet"
-- [ ] Mount the widget once in `src/app/layout.tsx` (next to `Navbar` and `Footer`)
-- [ ] Show the three error cases sensibly: `rate_limited` (too many messages), `unavailable`
-      (the assistant is down), and a dropped connection. Show `sources` if you want
+### A1. Floating AI chatbot widget (`web/src/components/chat/`)
+**Scaffold is in place** (floating button, panel, `useChat` SSE client, mounted in `layout.tsx`,
+`onOpenChat` wired). Still polish / finish before calling it done:
+- [x] Mounted in `src/app/layout.tsx`; `openChat()` / `onOpenChat` hook-up
+- [x] `NEXT_PUBLIC_API_URL` documented in `web/.env.example` (fill later — see Deferred setup)
+- [ ] Polish panel UX: true mobile fullscreen bottom sheet, reduced-motion, focus trap, theme parity
+- [ ] Confirm streaming, stop, waking notice, sources chips, and error states in a real browser
 - [ ] Say in the site's privacy text that chat messages are stored (the API logs question + answer)
+- [ ] End-to-end test once API env (D2) is filled in
 
 ### A2. `api/` backend (FastAPI): built, needs real keys and a deploy
 Built and tested (see `api/README.md`): FastAPI + pgvector RAG, Alembic migration, provider-agnostic
@@ -256,7 +274,8 @@ truly sharp.
 
 ### Checks that were not done (be honest about these)
 All testing so far was done in headless Chromium on one Mac, with software rendering.
-- [ ] The chat API end to end with a real provider key, a real Neon database and a real browser (the widget is not built yet)
+- [ ] The chat API end to end with a real provider key, a real Neon database and a real browser
+      (widget scaffold exists; blocked on Deferred setup D2 keys)
 - [ ] Real GPU performance of the particle portrait (target 60 fps). Open `/?debug=1` and
       watch "frame ms" on a real machine, a laptop on battery and a mid-range phone
 - [ ] Real phones and tablets (touch, Safari on iPhone, Chrome on Android), not just a narrow window

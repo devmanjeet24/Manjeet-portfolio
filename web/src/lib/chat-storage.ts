@@ -5,14 +5,20 @@ const SESSION_KEY = "portfolio-chat:session";
 const MESSAGES_KEY = "portfolio-chat:messages";
 const PING_KEY = "portfolio-chat:ping";
 
-/** Short random id. `crypto.randomUUID` is missing on plain-http origins, so there is a fallback. */
+/** Short random id. Avoid `crypto.randomUUID` during SSR/prerender (Next treats it as unstable). */
 export function uid(): string {
+  if (typeof window === "undefined") {
+    return `ssr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  }
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
-/** The anonymous conversation id (8-64 letters, digits, - or _, as the API requires). */
+/** The anonymous conversation id (8-64 letters, digits, - or _, as the API requires). Client-only. */
 export function getSessionId(): string {
+  if (typeof window === "undefined") {
+    throw new Error("getSessionId() must run in the browser");
+  }
   try {
     const existing = window.localStorage.getItem(SESSION_KEY);
     if (existing && /^[A-Za-z0-9_-]{8,64}$/.test(existing)) return existing;
