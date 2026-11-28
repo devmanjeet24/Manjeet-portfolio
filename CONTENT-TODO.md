@@ -44,12 +44,13 @@ Contact form shows “not switched on yet” without Resend — expected.
 ## Part A: Structure that is still to be built
 
 ### A1. Floating AI chatbot widget (`web/src/components/chat/`)
-**Scaffold is in place** (floating button, panel, `useChat` SSE client, mounted in `layout.tsx`,
-`onOpenChat` wired). Still polish / finish before calling it done:
-- [x] Mounted in `src/app/layout.tsx`; `openChat()` / `onOpenChat` hook-up
-- [x] `NEXT_PUBLIC_API_URL` documented in `web/.env.example` (fill later — see Deferred setup)
-- [ ] Polish panel UX: true mobile fullscreen bottom sheet, reduced-motion, focus trap, theme parity
-- [ ] Confirm streaming, stop, waking notice, sources chips, and error states in a real browser
+**Built** (2026-11-27): floating button + panel, SSE streaming, waking notice, storage, a11y,
+`openChat()` wired, mounted in `layout.tsx`. Real answers still need API env (Deferred setup D2).
+- [x] Floating button (pulse ring, tooltip, custom chat-orb icon), desktop 400×600 panel, mobile sheet
+- [x] Header / welcome chips / bubbles / markdown / typing / copy / sources / follow-ups
+- [x] SSE stream, stop, waking notice, silent `/health` ping, session + history persistence
+- [x] Theme-aware, Esc + focus trap + aria, no page scroll lock, mobile keyboard via visualViewport
+- [x] `openChat()` for AI Projects; `NEXT_PUBLIC_API_URL` in `.env.example`
 - [ ] Say in the site's privacy text that chat messages are stored (the API logs question + answer)
 - [ ] End-to-end test once API env (D2) is filled in
 

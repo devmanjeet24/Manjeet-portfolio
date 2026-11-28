@@ -17,7 +17,7 @@ function ChatPrompt() {
 
   const open = () => {
     if (openChat()) return;
-    // The assistant widget is not built yet: tell the visitor instead of doing nothing.
+    // Widget not mounted yet (rare): tell the visitor instead of doing nothing.
     setUnavailable(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setUnavailable(false), 3500);

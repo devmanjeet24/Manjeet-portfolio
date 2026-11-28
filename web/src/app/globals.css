@@ -441,6 +441,28 @@ html.cursor-custom * {
   );
 }
 
+/* ---------- Chat floating button pulse ---------- */
+@keyframes chat-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.chat-pulse-ring {
+  animation: chat-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.chat-pulse-ring-delay {
+  animation-delay: 0.85s;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
