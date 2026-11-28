@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { SectionLabel } from "@/components/ui/section-label";
 import { NAV_LINKS } from "@/data/navigation";
 import { cn } from "@/lib/cn";
+import { EASE } from "@/lib/motion";
 
 interface MobileMenuProps {
   open: boolean;
@@ -29,7 +30,7 @@ const list: Variants = {
 
 const item: Variants = {
   hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
 export function MobileMenu({ open, activeId, onClose, onAnchorClick }: MobileMenuProps) {

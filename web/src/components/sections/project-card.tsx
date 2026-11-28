@@ -7,12 +7,11 @@ import { useRouter } from "next/navigation";
 import type { MouseEvent, PointerEvent } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { TiltCard } from "@/components/ui/tilt-card";
 import type { Project } from "@/data/projects";
-import { useTilt } from "@/hooks/use-tilt";
 import { cn } from "@/lib/cn";
 import { ProjectMock } from "./project-mock";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { EASE } from "@/lib/motion";
 
 /** Applied by the parent <li>; the children below inherit and stagger. */
 export const projectItemVariants: Variants = {
@@ -38,7 +37,6 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
-  const tilt = useTilt(5);
   const router = useRouter();
   const href = `/projects/${project.slug}`;
 
@@ -75,14 +73,9 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
         variants={rise}
         className={cn("md:col-span-7", reversed && "md:order-2")}
       >
-        <motion.div
-          onPointerMove={tilt.onPointerMove}
-          onPointerLeave={tilt.onPointerLeave}
-          style={{
-            rotateX: tilt.rotateX,
-            rotateY: tilt.rotateY,
-            transformPerspective: 1000,
-          }}
+        <TiltCard
+          max={5}
+          perspective={1000}
           className="border-border overflow-hidden rounded-2xl border"
         >
           <div className="transition-transform duration-700 ease-out group-hover:scale-[1.06]">
@@ -100,7 +93,7 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
               <ProjectMock project={project} />
             )}
           </div>
-        </motion.div>
+        </TiltCard>
       </motion.div>
 
       {/* Details */}
@@ -181,9 +174,15 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
           <Link
             href={href}
             aria-label={`${project.title}: learn more`}
-            className="text-muted hover:text-accent inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
+            className="group/link text-muted hover:text-accent inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
           >
-            Learn more <span aria-hidden>&rarr;</span>
+            <span className="link-sweep">Learn more</span>
+            <span
+              aria-hidden
+              className="inline-block transition-transform duration-300 group-hover/link:translate-x-1"
+            >
+              &rarr;
+            </span>
           </Link>
         </motion.div>
       </div>

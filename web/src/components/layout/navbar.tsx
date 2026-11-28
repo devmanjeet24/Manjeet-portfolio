@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 import { MobileMenu } from "./mobile-menu";
 import { useSmoothScroll } from "./smooth-scroll-provider";
 import { ThemeSwitch } from "./theme-switch";
+import { EASE } from "@/lib/motion";
 
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 const initials = profile.name
@@ -55,7 +56,7 @@ export function Navbar() {
       <motion.header
         initial={false}
         animate={{ y: hidden && !menuOpen ? -120 : 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.45, ease: EASE }}
         className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4"
       >
         <nav

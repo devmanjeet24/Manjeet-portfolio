@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { FadeIn } from "@/components/ui/fade-in";
+import { Reveal } from "@/components/ui/reveal";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { ImageReveal, PageEnter } from "@/components/ui/page-enter";
 import { SectionLabel } from "@/components/ui/section-label";
@@ -13,6 +13,8 @@ import type { Project } from "@/data/projects";
 import { BackButton } from "./back-button";
 import { ProjectGallery } from "./project-gallery";
 import { ProjectMock } from "./project-mock";
+import { SectionDivider } from "@/components/ui/section-divider";
+import { SplitText } from "@/components/ui/split-text";
 
 /** One content block: a label column on the left, the text on the right. */
 function Block({
@@ -25,15 +27,18 @@ function Block({
   children: ReactNode;
 }) {
   return (
-    <FadeIn>
-      <section className="border-border grid gap-6 border-t py-12 md:grid-cols-12 md:gap-10 md:py-16">
-        <div className="space-y-3 md:col-span-4">
-          <SectionLabel index={index}>{title}</SectionLabel>
-          <h2 className="font-display text-3xl tracking-tight md:text-4xl">{title}</h2>
-        </div>
-        <div className="md:col-span-8">{children}</div>
-      </section>
-    </FadeIn>
+    <section className="relative grid gap-6 py-12 md:grid-cols-12 md:gap-10 md:py-16">
+      <SectionDivider />
+      <div className="space-y-3 md:col-span-4">
+        <SectionLabel index={index}>{title}</SectionLabel>
+        <SplitText
+          as="h2"
+          text={title}
+          className="font-display text-3xl tracking-tight md:text-4xl"
+        />
+      </div>
+      <Reveal className="md:col-span-8">{children}</Reveal>
+    </section>
   );
 }
 
@@ -220,7 +225,7 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
 
         {/* Next project */}
         {next && next.slug !== project.slug ? (
-          <FadeIn>
+          <Reveal>
             <Link
               href={`/projects/${next.slug}`}
               data-cursor="view"
@@ -262,7 +267,7 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
                 </div>
               </Container>
             </Link>
-          </FadeIn>
+          </Reveal>
         ) : null}
       </article>
     </PageEnter>

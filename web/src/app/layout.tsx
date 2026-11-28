@@ -3,10 +3,12 @@ import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { CursorSystem } from "@/components/layout/cursor-system";
 import { Footer } from "@/components/layout/footer";
+import { AmbientBackground } from "@/components/layout/ambient-background";
 import { Navbar } from "@/components/layout/navbar";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Providers } from "@/components/layout/providers";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { PRELOADER_INLINE_SCRIPT } from "@/lib/intro";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -47,9 +49,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Lets Next.js switch off CSS smooth scrolling during route changes (new page starts at the top).
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${mono.variable} h-full`}
     >
+      <head>
+        {/* Decides before first paint whether the home preloader shows (see lib/intro.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: PRELOADER_INLINE_SCRIPT }} />
+        <noscript>
+          <style>{`.preloader{display:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="flex min-h-full flex-col">
         <Providers>
           <a
@@ -58,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
+          <AmbientBackground />
           <CursorSystem />
           <ScrollProgress />
           <Navbar />

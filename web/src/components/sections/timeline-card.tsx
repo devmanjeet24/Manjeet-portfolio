@@ -4,8 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import type { ExperienceItem } from "@/data/experience";
 import { cn } from "@/lib/cn";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { EASE } from "@/lib/motion";
 
 interface TimelineCardProps {
   item: ExperienceItem;

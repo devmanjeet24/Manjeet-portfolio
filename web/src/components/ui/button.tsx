@@ -36,7 +36,7 @@ const variants: Record<Variant, string> = {
     "border border-border-strong text-foreground hover:border-accent hover:text-accent",
   ghost: "text-muted hover:text-foreground",
   // Underlined text link: ignores `size`.
-  link: "rounded-none border-b border-border-strong pb-1 text-foreground hover:border-accent hover:text-accent",
+  link: "link-underline rounded-none pb-1.5 text-foreground hover:text-accent",
 };
 
 const sizes: Record<Size, string> = {

@@ -7,6 +7,7 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { EASE } from "@/lib/motion";
 
 interface DownloadResumeButtonProps {
   size?: "md" | "lg";
@@ -16,8 +17,6 @@ interface DownloadResumeButtonProps {
   /** Which part of the site the click came from (sent with the analytics event). */
   source?: string;
 }
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * "Download resume": a real download link that also records the click and shows a short

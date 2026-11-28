@@ -5,6 +5,7 @@ import { SectionLabel } from "@/components/ui/section-label";
 import { profile } from "@/data/profile";
 import { ContactForm } from "./contact-form";
 import { CopyEmail } from "./copy-email";
+import { SectionDivider } from "@/components/ui/section-divider";
 
 const LINKS = ["linkedin", "github"] as const;
 
@@ -17,8 +18,9 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-border relative overflow-hidden border-t py-24 md:py-36"
+      className="relative overflow-hidden py-24 md:py-36"
     >
+      <SectionDivider />
       <div
         aria-hidden
         className="bg-accent/10 pointer-events-none absolute -bottom-40 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full blur-[140px]"
@@ -57,7 +59,7 @@ export function Contact() {
                     rel="noopener noreferrer"
                     className="group hover:text-accent flex items-center justify-between py-4 transition-colors"
                   >
-                    <span className="font-display text-2xl tracking-tight">
+                    <span className="link-sweep font-display text-2xl tracking-tight">
                       {link.label}
                     </span>
                     <ArrowUpRight

@@ -608,6 +608,11 @@ export function PortraitParticles({
     };
   }, [src, targetCount, reduceMotion, finePointer, progress, failed]);
 
+  // The plain-image fallback is "ready" too: let waiting code (the preloader) move on.
+  useEffect(() => {
+    if (failed) onReadyRef.current?.();
+  }, [failed]);
+
   useEffect(() => {
     shapeRef.current = shape;
     handleRef.current?.setShape(shape);

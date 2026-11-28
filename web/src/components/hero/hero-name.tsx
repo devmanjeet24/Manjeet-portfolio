@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { cn } from "@/lib/cn";
+import { EASE } from "@/lib/motion";
 
 interface HeroNameProps {
   /** Everything but the last word. */
@@ -10,11 +11,12 @@ interface HeroNameProps {
   last: string;
   /** Seconds before the first letter appears. */
   delay?: number;
+  /** Letters stay hidden until this turns true (the hero intro gate). */
+  play?: boolean;
   id?: string;
   className?: string;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 const STEP = 0.045;
 
 /**
@@ -22,7 +24,14 @@ const STEP = 0.045;
  * overflow-hidden word. The heading has one accessible label; letters are decoration.
  * (MotionConfig reducedMotion="user" makes the reveal instant for reduced-motion users.)
  */
-export function HeroName({ first, last, delay = 0.3, id, className }: HeroNameProps) {
+export function HeroName({
+  first,
+  last,
+  delay = 0.3,
+  play = true,
+  id,
+  className,
+}: HeroNameProps) {
   const words = [
     ...first
       .split(/\s+/)
@@ -50,7 +59,7 @@ export function HeroName({ first, last, delay = 0.3, id, className }: HeroNamePr
               aria-hidden
               className="inline-block will-change-transform"
               initial={{ y: "118%" }}
-              animate={{ y: 0 }}
+              animate={play ? { y: 0 } : { y: "118%" }}
               transition={{ duration: 1, ease: EASE, delay: delay + i * STEP }}
             >
               {char}

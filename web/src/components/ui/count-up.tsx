@@ -3,6 +3,7 @@
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { EASE, VIEWPORT } from "@/lib/motion";
 
 interface CountUpProps {
   value: number;
@@ -17,7 +18,7 @@ interface CountUpProps {
  */
 export function CountUp({ value, suffix = "", duration = 1.8 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
+  const inView = useInView(ref, VIEWPORT);
   const reduceMotion = usePrefersReducedMotion();
   const count = useMotionValue(0);
   const text = useTransform(count, (v) => Math.round(v).toString());
@@ -28,7 +29,7 @@ export function CountUp({ value, suffix = "", duration = 1.8 }: CountUpProps) {
       count.set(value);
       return;
     }
-    const controls = animate(count, value, { duration, ease: [0.22, 1, 0.36, 1] });
+    const controls = animate(count, value, { duration, ease: EASE });
     return () => controls.stop();
   }, [inView, reduceMotion, count, value, duration]);
 

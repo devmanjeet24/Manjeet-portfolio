@@ -1,12 +1,14 @@
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { SectionDivider } from "@/components/ui/section-divider";
 import { profile } from "@/data/profile";
 import { BackToTop } from "./back-to-top";
 import { FooterMeta } from "./footer-meta";
 
 export function Footer() {
   return (
-    <footer className="border-border mt-auto border-t py-10">
+    <footer className="relative mt-auto py-10">
+      <SectionDivider />
       <Container
         size="wide"
         className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
@@ -20,7 +22,7 @@ export function Footer() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted hover:text-foreground group inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
+                className="link-sweep text-muted hover:text-foreground group inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
               >
                 {label}
                 <ArrowUpRight

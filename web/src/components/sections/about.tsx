@@ -12,8 +12,10 @@ import { profile } from "@/data/profile";
 import { skillCategories } from "@/data/skills";
 import { AboutPortrait } from "./about-portrait";
 import { DownloadResumeButton } from "./download-resume-button";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { DURATION, EASE, VIEWPORT } from "@/lib/motion";
+import { SectionDivider } from "@/components/ui/section-divider";
+import { Reveal } from "@/components/ui/reveal";
+import { Parallax } from "@/components/ui/parallax";
 
 const list: Variants = {
   hidden: {},
@@ -22,10 +24,8 @@ const list: Variants = {
 
 const item: Variants = {
   hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+  show: { opacity: 1, y: 0, transition: { duration: DURATION.slow, ease: EASE } },
 };
-
-const inView = { once: true, margin: "0px 0px -10% 0px" } as const;
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -60,8 +60,9 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-border relative border-t py-24 md:py-36"
+      className="relative py-24 md:py-36"
     >
+      <SectionDivider />
       <Container size="wide">
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left: heading, text, buttons */}
@@ -96,20 +97,17 @@ export function About() {
 
           {/* Right: image frame, facts, "Currently" */}
           <div className="space-y-4 lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={inView}
-              transition={{ duration: 0.9, ease: EASE }}
-            >
-              <AboutPortrait />
-            </motion.div>
+            <Reveal>
+              <Parallax offset={18}>
+                <AboutPortrait />
+              </Parallax>
+            </Reveal>
 
             <motion.dl
               variants={list}
               initial="hidden"
               whileInView="show"
-              viewport={inView}
+              viewport={VIEWPORT}
               className="grid grid-cols-2 gap-3"
             >
               <Stat label="Years of experience">
@@ -128,12 +126,7 @@ export function About() {
               </Stat>
             </motion.dl>
 
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={inView}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-            >
+            <Reveal delay={0.1}>
               <Card className="space-y-4 p-5">
                 <div className="flex items-center gap-2.5">
                   <LiveDot />
@@ -156,7 +149,7 @@ export function About() {
                   </div>
                 </dl>
               </Card>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </Container>

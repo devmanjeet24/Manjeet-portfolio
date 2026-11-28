@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { EASE } from "@/lib/motion";
 
 /** Page transition on arrival: the whole page fades in and slides up a little. */
 export function PageEnter({ children }: { children: ReactNode }) {

@@ -9,10 +9,10 @@ import { Button } from "@/components/ui/button";
 import { contactSchema, type ContactValues } from "@/lib/contact-schema";
 import { FloatingInput, FloatingTextarea } from "./floating-field";
 import { SuccessMark } from "./success-mark";
+import { EASE } from "@/lib/motion";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 const MESSAGE_MAX = 2000;
 
 /** What the visitor sees for each failure the API can report. */

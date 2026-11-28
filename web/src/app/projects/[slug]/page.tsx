@@ -4,6 +4,14 @@ import { ProjectDetail } from "@/components/sections/project-detail";
 import { getNextProject, getProject, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 
+/**
+ * Navigations into a project page may wait for it. The page reads `params` at the top, but every
+ * known slug is prerendered from local data (`generateStaticParams`), so the wait is a static
+ * fetch. This silences the dev-only "params outside <Suspense>" instant-navigation error without
+ * a loading flash between projects.
+ */
+export const instant = false;
+
 /** Every known project is built at deploy time. */
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));

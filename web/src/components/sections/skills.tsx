@@ -9,11 +9,12 @@ import { SectionLabel } from "@/components/ui/section-label";
 import { skillCategories } from "@/data/skills";
 import { cn } from "@/lib/cn";
 import { SkillCard } from "./skill-card";
+import { EASE } from "@/lib/motion";
+import { SectionDivider } from "@/components/ui/section-divider";
 
 /** The category that is highlighted (it is the main differentiator). */
 const HIGHLIGHT_ID = "ai-ml";
 const ALL = "all";
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Skills() {
   const [active, setActive] = useState<string>(ALL);
@@ -50,8 +51,10 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="border-border relative border-t py-24 md:py-36"
+      // overflow-x: clip: the (invisible) hover tooltip of an edge card must not widen the page on phones.
+      className="relative overflow-x-clip py-24 md:py-36"
     >
+      <SectionDivider />
       <Container size="wide" className="space-y-12 md:space-y-16">
         <div className="space-y-6">
           <SectionLabel index="03">Skills</SectionLabel>

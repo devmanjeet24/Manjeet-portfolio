@@ -4,6 +4,12 @@
 
 /* ---------- Design tokens ---------- */
 :root {
+  /* Motion: mirrors src/lib/motion.ts */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.3s;
+  --dur-base: 0.6s;
+  --dur-slow: 0.9s;
+
   color-scheme: light;
   --background: #f6f3ee;
   --surface: #ffffff;
@@ -16,6 +22,7 @@
   --accent-foreground: #ffffff;
   --accent-glow: rgb(217 116 58 / 0.18);
   --grain-opacity: 0.05;
+  --ambient-opacity: 0.7;
   --spotlight: rgb(217 116 58 / 0.06);
 }
 
@@ -80,7 +87,8 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  /* No border-radius here: it reshaped round/pill buttons into squares on focus. The outline
+     already follows each element's own radius. */
 }
 
 /* ---------- Lenis ---------- */
@@ -233,6 +241,108 @@ html.cursor-custom * {
 .cursor-ring[data-state="view"] .cursor-label,
 .cursor-ring[data-state="drag"] .cursor-label {
   opacity: 1;
+}
+
+/* ---------- Preloader: hidden before first paint on repeat visits and with reduced motion ---------- */
+html[data-preloader="skip"] .preloader {
+  display: none;
+}
+
+/* ---------- Ambient background: slow drifting glow blobs (behind everything) ---------- */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-blob {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  /* A soft radial gradient instead of filter: blur(), which is costly to repaint. */
+  background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 62%);
+  opacity: var(--ambient-opacity, 0.9);
+  will-change: transform;
+  animation: ambient-drift 38s var(--ease-out) infinite alternate;
+}
+.ambient-blob:nth-child(1) {
+  top: -35vmax;
+  left: -25vmax;
+}
+.ambient-blob:nth-child(2) {
+  right: -30vmax;
+  bottom: -40vmax;
+  animation-duration: 46s;
+  animation-delay: -12s;
+}
+.ambient-blob:nth-child(3) {
+  top: 30%;
+  left: 40%;
+  width: 45vmax;
+  height: 45vmax;
+  opacity: calc(var(--ambient-opacity, 0.9) * 0.6);
+  animation-duration: 54s;
+  animation-delay: -24s;
+}
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8vmax, 6vmax, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-6vmax, 10vmax, 0) scale(0.94);
+  }
+}
+
+/* ---------- Link hover: underline sweeps in from the left, out to the right ---------- */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition:
+    background-size var(--dur-base) var(--ease-out),
+    color var(--dur-fast) ease;
+}
+.link-sweep:hover,
+.link-sweep:focus-visible,
+.group:hover > .link-sweep,
+.group:focus-visible > .link-sweep,
+.group\/link:hover > .link-sweep,
+.group\/link:focus-visible > .link-sweep {
+  background-position: 0% 100%;
+  background-size: 100% 1px;
+}
+
+/* Underlined text link: a faint track, with the accent line sweeping over it on hover. */
+.link-underline {
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--border-strong), var(--border-strong));
+  background-repeat: no-repeat;
+  background-position:
+    100% 100%,
+    0 100%;
+  background-size:
+    0% 1px,
+    100% 1px;
+  transition:
+    background-size var(--dur-base) var(--ease-out),
+    color var(--dur-fast) ease;
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-position:
+    0 100%,
+    0 100%;
+  background-size:
+    100% 1px,
+    100% 1px;
 }
 
 /* ---------- Cursor spotlight ---------- */

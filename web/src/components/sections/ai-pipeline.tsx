@@ -187,7 +187,8 @@ export function AiPipeline({ steps }: AiPipelineProps) {
       >
         {step ? (
           <>
-            <span className="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+            {/* Fixed width: the description starts at the same x for every step (no layout shift). */}
+            <span className="text-accent w-44 shrink-0 font-mono text-[11px] tracking-[0.22em] uppercase">
               {String(shown + 1).padStart(2, "0")} / {step.title}
             </span>
             <span className="text-foreground/90">{step.description}</span>

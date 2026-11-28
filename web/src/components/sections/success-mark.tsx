@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { EASE } from "@/lib/motion";
 
 /** A circle that draws itself, then a check inside it. Calm and quick: no confetti. */
 export function SuccessMark({ className }: { className?: string }) {
@@ -15,7 +16,7 @@ export function SuccessMark({ className }: { className?: string }) {
         strokeLinecap="round"
         initial={{ pathLength: 0, rotate: -90 }}
         animate={{ pathLength: 1, rotate: -90 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.7, ease: EASE }}
         style={{ transformOrigin: "32px 32px" }}
       />
       <motion.path
@@ -26,7 +27,7 @@ export function SuccessMark({ className }: { className?: string }) {
         strokeLinejoin="round"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.45, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.45, delay: 0.55, ease: EASE }}
       />
     </svg>
   );

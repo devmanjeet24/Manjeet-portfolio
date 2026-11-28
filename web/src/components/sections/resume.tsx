@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { useCallback, useState, type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { FadeIn } from "@/components/ui/fade-in";
+import { Reveal } from "@/components/ui/reveal";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { SectionLabel } from "@/components/ui/section-label";
 import { profile } from "@/data/profile";
@@ -12,6 +12,7 @@ import { trackEvent } from "@/lib/analytics";
 import { DownloadResumeButton } from "./download-resume-button";
 import { ResumePreview } from "./resume-preview";
 import { ResumeViewer } from "./resume-viewer";
+import { SectionDivider } from "@/components/ui/section-divider";
 
 export function Resume() {
   const [open, setOpen] = useState(false);
@@ -32,8 +33,9 @@ export function Resume() {
     <section
       id="resume"
       aria-labelledby="resume-heading"
-      className="border-border relative overflow-hidden border-t py-24 md:py-36"
+      className="relative overflow-hidden py-24 md:py-36"
     >
+      <SectionDivider />
       <Container size="wide" className="space-y-14 md:space-y-20">
         <div className="space-y-6">
           <SectionLabel index="07">Resume</SectionLabel>
@@ -49,14 +51,14 @@ export function Resume() {
         </div>
 
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-          <FadeIn className="flex flex-col items-center gap-5 lg:col-span-5">
+          <Reveal className="flex flex-col items-center gap-5 lg:col-span-5">
             <ResumePreview onOpen={() => view()} />
             <p className="text-muted font-mono text-[10px] tracking-[0.22em] uppercase">
               Preview &middot; click to open
             </p>
-          </FadeIn>
+          </Reveal>
 
-          <FadeIn delay={0.1} className="space-y-10 lg:col-span-7">
+          <Reveal delay={0.1} className="space-y-10 lg:col-span-7">
             <ul aria-label="Highlights" className="space-y-5">
               {profile.resumeHighlights.map((line) => (
                 <li
@@ -83,7 +85,7 @@ export function Resume() {
             <p className="text-muted font-mono text-[10px] tracking-[0.22em] uppercase">
               PDF &middot; opens in this page or a new tab
             </p>
-          </FadeIn>
+          </Reveal>
         </div>
       </Container>
 

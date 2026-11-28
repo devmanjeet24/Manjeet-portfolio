@@ -5,6 +5,7 @@ import { Download, ExternalLink, X } from "lucide-react";
 import { useRef } from "react";
 import { useModal } from "@/hooks/use-modal";
 import { profile } from "@/data/profile";
+import { EASE } from "@/lib/motion";
 
 interface ResumeViewerProps {
   open: boolean;
@@ -38,7 +39,7 @@ export function ResumeViewer({ open, onClose }: ResumeViewerProps) {
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
             className="flex h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#161618]"
           >

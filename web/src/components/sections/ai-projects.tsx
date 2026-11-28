@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
-import { FadeIn } from "@/components/ui/fade-in";
+import { Reveal } from "@/components/ui/reveal";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { SectionLabel } from "@/components/ui/section-label";
 import { aiProjects } from "@/data/aiProjects";
 import { openChat } from "@/lib/chat-events";
 import { AiProjectCard } from "./ai-project-card";
+import { SectionDivider } from "@/components/ui/section-divider";
 
 /** "Try the assistant" line. Opens the chat widget; says so if the widget is not there yet. */
 function ChatPrompt() {
@@ -54,8 +55,9 @@ export function AiProjects() {
     <section
       id="ai"
       aria-labelledby="ai-heading"
-      className="border-border relative isolate overflow-hidden border-t py-24 md:py-36"
+      className="relative isolate overflow-hidden py-24 md:py-36"
     >
+      <SectionDivider />
       {/* Subtle grid and glow behind everything */}
       <div aria-hidden className="ai-grid pointer-events-none absolute inset-0 -z-10" />
       <div
@@ -80,9 +82,9 @@ export function AiProjects() {
         <ul className="space-y-8 md:space-y-12">
           {aiProjects.map((project, i) => (
             <li key={project.slug}>
-              <FadeIn>
+              <Reveal>
                 <AiProjectCard project={project} number={i + 1} />
-              </FadeIn>
+              </Reveal>
             </li>
           ))}
         </ul>

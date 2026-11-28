@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero/hero";
+import { Preloader } from "@/components/layout/preloader";
 import { About } from "@/components/sections/about";
 import { AiProjects } from "@/components/sections/ai-projects";
 import { Contact } from "@/components/sections/contact";
@@ -24,6 +25,7 @@ const BUILT = new Set([
 export default function Home() {
   return (
     <main id="main">
+      <Preloader />
       <Hero />
       <About />
       <Skills />

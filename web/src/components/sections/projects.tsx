@@ -10,6 +10,8 @@ import { MaskedHeading } from "@/components/ui/masked-heading";
 import { SectionLabel } from "@/components/ui/section-label";
 import { projects, type ProjectKind } from "@/data/projects";
 import { ProjectCard, projectItemVariants } from "./project-card";
+import { SectionDivider } from "@/components/ui/section-divider";
+import { VIEWPORT } from "@/lib/motion";
 
 type Filter = "all" | ProjectKind;
 
@@ -51,8 +53,9 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-border relative border-t py-24 md:py-36"
+      className="relative py-24 md:py-36"
     >
+      <SectionDivider />
       <Container size="wide" className="space-y-12 md:space-y-16">
         {/* Header: heading on the left; count, filters and search on the right */}
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
@@ -120,7 +123,7 @@ export function Projects() {
                 variants={projectItemVariants}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+                viewport={VIEWPORT}
                 exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.3 } }}
               >
                 <ProjectCard project={project} number={number} reversed={i % 2 === 1} />
