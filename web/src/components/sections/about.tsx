@@ -110,10 +110,10 @@ export function About() {
               viewport={VIEWPORT}
               className="grid grid-cols-2 gap-3"
             >
-              <Stat label="Years of experience">
-                <CountUp value={profile.stats.yearsOfExperience} suffix="+" />
+              <Stat label="Months of experience">
+                <CountUp value={profile.stats.monthsOfExperience} suffix="+" />
               </Stat>
-              <Stat label="Projects shipped">
+              <Stat label="Projects built">
                 <CountUp value={profile.stats.projectsShipped} suffix="+" />
               </Stat>
               <Stat label="Technologies">

@@ -1,5 +1,4 @@
 /**
- * REPLACE WITH REAL DATA
  * Skill categories shown in the Skills section.
  */
 
@@ -24,29 +23,35 @@ export const skillCategories: SkillCategory[] = [
     id: "frontend",
     title: "Frontend",
     skills: [
-      { name: "React", iconKey: "react", level: 5 },
-      { name: "Next.js", iconKey: "nextjs", level: 5 },
-      { name: "TypeScript", iconKey: "typescript", level: 4 },
-      { name: "Tailwind CSS", iconKey: "tailwind", level: 5 },
-      { name: "Framer Motion", iconKey: "framer-motion", level: 4 },
+      { name: "React", iconKey: "react" },
+      { name: "Next.js", iconKey: "nextjs" },
+      { name: "React Native", iconKey: "react" },
+      { name: "Expo", iconKey: "expo" },
+      { name: "TypeScript", iconKey: "typescript" },
+      { name: "JavaScript", iconKey: "javascript" },
+      { name: "Redux", iconKey: "redux" },
+      { name: "Tailwind CSS", iconKey: "tailwind" },
     ],
   },
   {
     id: "backend",
     title: "Backend",
     skills: [
-      { name: "Node.js", iconKey: "nodejs", level: 5 },
-      { name: "Express", iconKey: "express", level: 5 },
-      { name: "Python", iconKey: "python", level: 4 },
-      { name: "FastAPI", iconKey: "fastapi", level: 4 },
+      { name: "Node.js", iconKey: "nodejs" },
+      { name: "Express", iconKey: "express" },
+      { name: "REST APIs", iconKey: "api" },
+      { name: "Python", iconKey: "python" },
+      { name: "FastAPI", iconKey: "fastapi" },
     ],
   },
   {
     id: "database",
     title: "Database",
     skills: [
-      { name: "MongoDB", iconKey: "mongodb", level: 5 },
-      { name: "PostgreSQL", iconKey: "postgresql", level: 4 },
+      { name: "PostgreSQL", iconKey: "postgresql" },
+      { name: "Supabase", iconKey: "supabase" },
+      { name: "Redis", iconKey: "redis" },
+      { name: "pgvector", iconKey: "vector-db" },
     ],
   },
   {
@@ -54,11 +59,10 @@ export const skillCategories: SkillCategory[] = [
     title: "AI / ML",
     label: "AI/ML",
     skills: [
-      { name: "LangChain", iconKey: "langchain", level: 4 },
-      { name: "RAG", iconKey: "rag", level: 4 },
-      { name: "LLM APIs", iconKey: "llm", level: 4 },
-      { name: "Vector Databases", iconKey: "vector-db", level: 3 },
-      { name: "Prompt Engineering", iconKey: "prompt", level: 4 },
+      { name: "OpenAI API", iconKey: "llm" },
+      { name: "RAG", iconKey: "rag" },
+      { name: "Embeddings", iconKey: "embeddings" },
+      { name: "Vector Search", iconKey: "vector-db" },
     ],
   },
   {
@@ -66,11 +70,15 @@ export const skillCategories: SkillCategory[] = [
     title: "DevOps & Tools",
     label: "Tools",
     skills: [
-      { name: "Git", iconKey: "git", level: 5 },
-      { name: "Docker", iconKey: "docker", level: 3 },
-      { name: "Vercel", iconKey: "vercel", level: 4 },
-      { name: "Render", iconKey: "render", level: 4 },
-      { name: "Postman", iconKey: "postman", level: 4 },
+      { name: "Git", iconKey: "git" },
+      { name: "GitHub", iconKey: "github" },
+      { name: "Docker", iconKey: "docker" },
+      { name: "Vercel", iconKey: "vercel" },
+      { name: "EAS", iconKey: "expo" },
+      { name: "Sentry", iconKey: "sentry" },
+      { name: "RevenueCat", iconKey: "revenuecat" },
+      { name: "Cursor", iconKey: "ai-tool" },
+      { name: "Claude Code", iconKey: "ai-tool" },
     ],
   },
 ];

@@ -1,25 +1,25 @@
-<!-- PLACEHOLDER: made-up example content. Replace it with real information, then run: python -m scripts.ingest
-     The assistant answers ONLY from these files. Anything missing here it will say it does not know.
-     Tips: write facts as full sentences that include the name; keep one topic per section; use "##" and "###" headings, because they are used to find the right passage. HTML comments are ignored. -->
+<!-- The assistant answers ONLY from these files. Anything missing here it will say it does not know.
+     Tips: write facts as full sentences that include the name; keep one topic per section; use "##" and "###" headings, because they are used to find the right passage. HTML comments are ignored.
+     After editing, run: python -m scripts.ingest -->
 
 # About Manjeet Singh
 
 ## Who he is
 
-Manjeet Singh is a full-stack developer based in India. He builds web applications and the backend services behind them, mostly with React, Next.js, Node.js and Python. He likes to own a feature from the database all the way to the screen, and he cares about clean code, fast pages and interfaces that are simple to use.
+Manjeet Singh is an AI full-stack developer based in Dwarka, Delhi, India. He builds web and mobile applications and the backend services behind them, mostly with React, Next.js, React Native, Node.js, TypeScript and Supabase. He also builds AI features such as retrieval-augmented generation (RAG) with OpenAI APIs, embeddings and pgvector. He likes to own a feature from the database all the way to the screen.
 
 ## Background in short
 
-Manjeet has about three years of professional experience. He started with an internship on a product team, did freelance web development for local businesses, and now works full time as a full-stack developer. He has shipped around a dozen projects, from the first conversation with the client to the launch.
+Manjeet works as a junior full-stack developer at Excellence Technosoft Pvt. Ltd. in Noida, a role he started in March 2026. He is also studying for a Bachelor of Computer Applications (BCA) at Mangalayatan University. Much of what he knows comes from building projects end to end, including AI projects that use embeddings and vector search.
 
 ## What he is working on now
 
-Manjeet is currently building a booking app for a local business with Next.js and PostgreSQL. He is also learning Rust, mostly for fun, and reading more about database design.
+Manjeet is currently building AI-powered applications with RAG, pgvector and Supabase, and is learning FastAPI and deeper backend design alongside his BCA. He is also working on new portfolio projects that will be added to this website.
 
 ## Where he is based
 
-Manjeet is based in India (the city is listed on the site). He works with people in other time zones and is used to remote work.
+Manjeet is based in Dwarka, Delhi, India.
 
 ## How to get in touch
 
-The quickest way to reach Manjeet is the contact form on this website, or by email through the address shown in the Contact section. He usually replies within one or two working days.
+The quickest way to reach Manjeet is the contact form on this website, or by email at manjeet9871124@gmail.com. He is also on GitHub (devmanjeet24), LinkedIn (devmanjeet) and X/Twitter (manjeetsin9350). He usually replies within one or two working days.

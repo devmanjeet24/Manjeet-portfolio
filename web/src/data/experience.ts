@@ -1,12 +1,6 @@
 /**
- * REPLACE WITH REAL DATA
- * Placeholder work history: companies, dates and achievements are fictional.
- *
- * Not everything has to be a job. Internships, freelance work, contract work and
- * self-directed projects are all legitimate entries: pick the matching `kind`, and for
- * self-directed work use something honest as the `company`, like "Independent" or
- * "Open source". Keep 2-3 achievements per entry; a short, concrete list reads better
- * than a long one. Order: newest first.
+ * Work history, newest first. Internships, freelance and self-directed work are all valid entries
+ * (pick the matching `kind`). Keep 2-3 achievements per entry.
  */
 
 export type ExperienceKind =
@@ -31,61 +25,19 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Company Name",
-    role: "Full-Stack Developer",
+    company: "Excellence Technosoft Pvt. Ltd.",
+    role: "Junior Full-Stack Developer",
     kind: "Full-time",
-    period: "2024 - Present",
+    period: "Mar 2026 - Present",
     current: true,
-    location: "Remote",
+    location: "Noida, Sector 8",
     description:
-      "Building features and the web applications around them, from the database to the screen.",
+      "Building web and mobile app features, the backend APIs behind them, and AI-powered functionality.",
     achievements: [
-      "Shipped a search feature that cut the time support staff spend looking things up",
-      "Built FastAPI services that stream responses to the web app",
-      "Improved page load times across the main application",
+      "Built and maintained web and mobile features with React Native, Expo and TypeScript",
+      "Developed backend APIs, authentication flows and database operations with Node.js and Supabase (PostgreSQL)",
+      "Integrated OpenAI APIs and implemented RAG for context-aware, AI-driven features",
     ],
-    tech: ["Next.js", "FastAPI", "PostgreSQL", "Docker"],
-  },
-  {
-    company: "Independent",
-    role: "Freelance Web Developer",
-    kind: "Freelance",
-    period: "2023 - 2024",
-    location: "Remote",
-    description:
-      "Built websites and small web apps for local businesses, handling design handoff, development and deployment.",
-    achievements: [
-      "Delivered five client projects from first call to launch",
-      "Set up simple booking and payment flows for two small shops",
-      "Wrote handover notes so clients could update content themselves",
-    ],
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-  },
-  {
-    company: "Company Name",
-    role: "Software Engineering Intern",
-    kind: "Internship",
-    period: "Jun 2022 - Dec 2022",
-    location: "City, India",
-    description:
-      "Worked with a product team on internal tools, fixing bugs and building small features.",
-    achievements: [
-      "Built an admin screen that replaced a weekly spreadsheet",
-      "Added tests around the order flow and caught two regressions before release",
-    ],
-    tech: ["JavaScript", "React", "Node.js", "MySQL"],
-  },
-  {
-    company: "Open source",
-    role: "Self-directed projects",
-    kind: "Self-directed",
-    period: "2021 - 2022",
-    description:
-      "Learned by building: small full-stack apps, shared publicly, with code reviews from the community.",
-    achievements: [
-      "Built and published three apps with working demos",
-      "Had pull requests merged into two open source projects",
-    ],
-    tech: ["JavaScript", "MongoDB", "Git"],
+    tech: ["React Native", "Expo", "TypeScript", "Node.js", "Supabase", "OpenAI"],
   },
 ];

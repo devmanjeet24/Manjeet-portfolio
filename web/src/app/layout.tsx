@@ -34,8 +34,9 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Manjeet Singh",
-  description: "Portfolio of Manjeet Singh, full-stack developer.",
+  title: "Manjeet Singh | AI Full-Stack Developer",
+  description:
+    "Portfolio of Manjeet Singh, an AI full-stack developer from Delhi building web and mobile apps with React, Node.js, Supabase and RAG.",
 };
 
 export const viewport: Viewport = {

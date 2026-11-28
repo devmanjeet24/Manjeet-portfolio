@@ -1,7 +1,4 @@
-/**
- * REPLACE WITH REAL DATA
- * Placeholder education and certifications.
- */
+/** Education and certifications. */
 
 export interface EducationItem {
   institution: string;
@@ -20,19 +17,18 @@ export interface Certification {
 
 export const education: EducationItem[] = [
   {
-    institution: "University Name",
-    degree: "Bachelor of Technology",
-    field: "Computer Science & Engineering",
-    period: "2017 - 2021",
-    description: "Focused on software engineering, data structures and databases.",
+    institution: "Mangalayatan University, Aligarh",
+    degree: "Bachelor of Computer Applications (BCA)",
+    field: "Computer Applications",
+    period: "Jan 2025 - Present",
+    description: "Currently pursuing, alongside full-time work.",
+  },
+  {
+    institution: "Swami Vivekanand Subharti University, Meerut",
+    degree: "Bachelor of Computer Applications (BCA)",
+    field: "Computer Applications",
+    period: "Jan 2021 - Dec 2024",
   },
 ];
 
-export const certifications: Certification[] = [
-  {
-    title: "Certification Title",
-    issuer: "Issuing Organisation",
-    year: 2024,
-    url: "https://example.com/certificate",
-  },
-];
+export const certifications: Certification[] = [];

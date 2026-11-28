@@ -4,9 +4,9 @@
  */
 export const PORTRAIT = {
   src: "/images/portrait.png",
-  aspect: 960 / 825,
+  aspect: 1360 / 1200,
   /** Where the face centre sits across the image (0 = left edge, 1 = right edge). */
-  faceX: 0.58,
+  faceX: 0.51,
 } as const;
 
 /** Hero: the portrait fades out toward the shoulders so the name and text stay readable. */

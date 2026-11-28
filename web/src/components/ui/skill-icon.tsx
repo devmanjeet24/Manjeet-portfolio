@@ -1,8 +1,11 @@
 import {
+  Binary,
   Boxes,
   FileSearch,
   MessageSquareText,
   PenLine,
+  Sparkles,
+  Webhook,
   type LucideIcon,
 } from "lucide-react";
 import { brandIcons } from "@/data/skill-icons";
@@ -14,6 +17,9 @@ const conceptIcons: Record<string, LucideIcon> = {
   llm: MessageSquareText,
   "vector-db": Boxes,
   prompt: PenLine,
+  embeddings: Binary,
+  api: Webhook,
+  "ai-tool": Sparkles,
 };
 
 /** Relative luminance (0-1) of a "RRGGBB" colour. */

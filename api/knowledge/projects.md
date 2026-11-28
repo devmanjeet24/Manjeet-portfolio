@@ -1,60 +1,20 @@
-<!-- PLACEHOLDER: made-up example content. Replace it with real information, then run: python -m scripts.ingest
-     The assistant answers ONLY from these files. Anything missing here it will say it does not know.
-     Tips: write facts as full sentences that include the name; keep one topic per section; use "##" and "###" headings, because they are used to find the right passage. HTML comments are ignored. -->
+<!-- The assistant answers ONLY from these files. After editing, run: python -m scripts.ingest
+     More projects are being built and will be added here when they are ready. -->
 
 # Projects by Manjeet Singh
 
 ## Overview
 
-Manjeet Singh has built several full-stack projects. Four of them use the MERN stack (MongoDB, Express, React, Node.js). The AI projects are described separately in the AI projects document. Each project below lists its purpose, the technologies, and what stands out about it.
+Manjeet Singh has built full-stack and AI projects that combine a web or mobile frontend, a backend API, a database and OpenAI APIs. Two projects from his resume are the AI Meet-Tracker and the Travel Agent Platform. He is currently building more projects, which will be added to this website. Both existing projects use TypeScript, OpenAI, Supabase and pgvector.
 
-## Commerce Platform (2025)
+## AI Meet-Tracker
 
-Commerce Platform is an online shop with a cart, card payments and an admin panel. Manjeet built it as a full-stack developer with React, Node.js, Express, MongoDB and Stripe. It is a MERN project.
+The AI Meet-Tracker is a web application built with Python, TypeScript, React, OpenAI, Supabase and pgvector. Manjeet designed and developed a clean, modern interface using React, TypeScript and CSS, and optimised the site for speed and user experience. He implemented semantic search using embeddings and pgvector to retrieve relevant knowledge-base content, and connected OpenAI APIs to the backend to generate accurate, context-aware chatbot responses.
 
-What stands out:
-- Orders are created from Stripe webhooks, and the code is safe against the same webhook arriving twice.
-- The admin panel shows inventory and sales.
-- Staff accounts have different permissions.
-- Stock is reduced in one atomic step, so the last item is never sold twice.
+## Travel Agent Platform
 
-## Team Workspace (2025)
-
-Team Workspace is a real-time project and task management tool for small teams, with boards, comments and live presence. Manjeet built it with Next.js, TypeScript, Node.js, Express, Socket.IO and MongoDB. It is a MERN project.
-
-What stands out:
-- Changes sync instantly across users over WebSockets.
-- Cards can be dragged between columns.
-- Each change carries a version number so two people editing at once never overwrite each other.
-- The client reconnects by itself and asks for what it missed.
-
-## Analytics Dashboard (2024)
-
-Analytics Dashboard turns raw event data into clear charts. Manjeet built it mostly on the frontend side with React, Node.js, Express, MongoDB and Recharts. It is a MERN project.
-
-What stands out:
-- MongoDB aggregation pipelines keep queries fast.
-- Filters and views can be saved and shared as a link.
-- Data can be exported as CSV or PDF.
-
-## Community Hub (2024)
-
-Community Hub is a social platform with profiles, posts and threaded discussions. Manjeet built it with React, Node.js, Express, MongoDB and Redis. It is a MERN project.
-
-What stands out:
-- The feed uses cursor-based pagination, so infinite scroll never repeats or skips posts.
-- Redis caches the busiest queries.
-- It has notifications and basic moderation tools.
-
-## Booking System (2023)
-
-Booking System is a scheduling app where providers set their availability and customers book time slots. Manjeet built it with Next.js, Node.js, MongoDB and Nodemailer for reminders.
-
-What stands out:
-- The availability logic handles time zones.
-- It sends automatic email reminders.
-- Double bookings are prevented with atomic updates.
+The Travel Agent Platform is a cross-platform mobile app, built with React Native, TypeScript, Python (FastAPI), OpenAI, Supabase and pgvector, that helps users plan trips. It shows destination details and day-wise itinerary suggestions, and has a hotel discovery feature that lists nearby hotels with their distance from the destination. Manjeet created the backend APIs with FastAPI, used Supabase for authentication and database management, and connected OpenAI APIs to generate context-aware chatbot responses.
 
 ## Links
 
-Live demos and source code links for each project are on the Projects section of this website.
+Source code links are on Manjeet's GitHub profile (github.com/devmanjeet24) and in the Projects section of this website.

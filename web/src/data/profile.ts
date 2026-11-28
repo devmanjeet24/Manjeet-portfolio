@@ -1,5 +1,4 @@
 /**
- * REPLACE WITH REAL DATA
  * Personal info used across Home, About, Resume and Contact.
  */
 
@@ -34,7 +33,7 @@ export interface Profile {
   /** Hero, slow marquee strip along the bottom. */
   marquee: string[];
   /** About: counted-up numbers. The technology count is taken from skills.ts. */
-  stats: { yearsOfExperience: number; projectsShipped: number };
+  stats: { monthsOfExperience: number; projectsShipped: number };
   /** About: the "Currently" card. */
   currently: { building: string; learning: string };
   /** Resume section: 3-4 short bullets next to the preview. */
@@ -45,47 +44,51 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Manjeet Singh",
-  role: "Full-Stack Developer",
-  tagline: "Full-stack developer. I build web apps and the backends behind them.",
+  role: "AI Full-Stack Developer",
+  tagline: "I build web and mobile apps, and the AI features that make them smarter.",
   shortBio:
-    "I build web apps and backend services, mostly with React, Node.js and Python.",
+    "AI full-stack developer from Delhi. I build web and mobile apps with React, React Native, Node.js and Supabase, and add retrieval-based AI features on top.",
   longBio: [
-    "I'm a full-stack developer. I work mostly with React, Node.js and Python, and I like owning a feature from the database all the way to the screen.",
-    "I have built web apps, APIs and a few automation tools. I care about code that is easy to read and pages that load fast.",
-    "I care about performance, accessibility and clear code, and I like work where design and engineering meet.",
+    "I'm a full-stack developer based in Delhi, India. I work with React, Next.js, React Native, Node.js and TypeScript, and I like owning a feature from the database to the screen.",
+    "Right now I work as a junior full-stack developer on web and mobile products: APIs, authentication, PostgreSQL on Supabase, in-app subscriptions and release workflows. I also integrate OpenAI APIs and build retrieval-augmented generation (RAG) features with embeddings and pgvector.",
+    "I'm studying for a BCA while I work, and most of what I know comes from building things end to end. I care about code that is easy to read, apps that are fast, and AI features that answer from real data instead of guessing.",
   ],
-  location: "City, India",
-  email: "hello@example.com",
+  location: "Dwarka, Delhi, India",
+  email: "manjeet9871124@gmail.com",
   socials: [
-    { label: "GitHub", url: "https://github.com/your-username", icon: "github" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/your-username", icon: "linkedin" },
-    { label: "Twitter", url: "https://twitter.com/your-username", icon: "twitter" },
+    { label: "GitHub", url: "https://github.com/devmanjeet24", icon: "github" },
+    {
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/devmanjeet/",
+      icon: "linkedin",
+    },
+    { label: "Twitter", url: "https://x.com/manjeetsin9350", icon: "twitter" },
   ],
   resumeUrl: "/resume.pdf",
   availability: "Open to interesting conversations and collaborations.",
-  heroRoleLine: "Developer. Engineer. Builder.",
-  focusAreas: ["Full-stack", "Backend systems", "Product engineering"],
-  heroCaption: "Websites, apps and backends",
+  heroRoleLine: "Full-stack. Mobile. AI.",
+  focusAreas: ["Web and mobile apps", "RAG and AI features", "Backend and APIs"],
+  heroCaption: "Web, mobile and AI features",
   heroDescription:
-    "I build websites, web apps and backend services. I like clean code and interfaces that are simple to use.",
+    "I build web and mobile apps with React, Node.js and Supabase, and add AI features like semantic search and chat on top.",
   marquee: [
     "Full-stack development",
-    "Web apps",
-    "APIs and backends",
-    "Databases",
-    "Clean interfaces",
-    "Fast, accessible sites",
+    "React and React Native",
+    "Node.js and APIs",
+    "PostgreSQL and Supabase",
+    "RAG and embeddings",
+    "OpenAI integrations",
   ],
-  stats: { yearsOfExperience: 3, projectsShipped: 12 },
+  stats: { monthsOfExperience: 8, projectsShipped: 2 },
   currently: {
-    building: "A booking app for a local business, with Next.js and PostgreSQL.",
-    learning: "Rust, mostly for fun, and more about database design.",
+    building: "AI-powered apps with RAG, pgvector and Supabase.",
+    learning: "FastAPI and deeper backend design, alongside my BCA.",
   },
   resumeHighlights: [
-    "Full-stack developer: React, Node.js and Python, from the database to the interface",
-    "3+ years across a full-time job, an internship and client projects",
-    "12+ projects shipped, from the first call to launch",
-    "Happy to own a feature end to end, including tests and deployment",
+    "Junior full-stack developer: React Native, Expo, Node.js and TypeScript",
+    "Backend APIs, authentication and PostgreSQL on Supabase",
+    "OpenAI integrations and RAG with embeddings and pgvector",
+    "Release workflows with Vercel and EAS, subscriptions with RevenueCat",
   ],
   responseTime: "Usually replies within one or two working days.",
 };
