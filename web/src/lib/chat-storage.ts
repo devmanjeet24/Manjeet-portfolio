@@ -49,7 +49,9 @@ export function loadMessages(): ChatMessage[] {
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(isMessage).map((m) =>
       // A reply that was still arriving when the page closed is shown as stopped.
-      m.status === "pending" || m.status === "streaming" ? { ...m, status: "stopped" as const } : m,
+      m.status === "pending" || m.status === "streaming"
+        ? { ...m, status: "stopped" as const }
+        : m,
     );
   } catch {
     return [];

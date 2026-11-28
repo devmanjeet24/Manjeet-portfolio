@@ -1,35 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { X } from "lucide-react";
+import { BotMessageSquare, X } from "lucide-react";
 import { useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/cn";
-
-/** Custom mark: chat orb with a soft AI node — replaces the old sparkle icon. */
-function AssistantMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
-      <path
-        d="M7.5 16.5 5 19v-3.2A6.8 6.8 0 0 1 5 14a7 7 0 1 1 12.8 3.9"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="9.2" cy="12" r="0.9" fill="currentColor" />
-      <circle cx="12" cy="12" r="0.9" fill="currentColor" />
-      <circle cx="14.8" cy="12" r="0.9" fill="currentColor" />
-      <path
-        d="M16.8 7.2 18 5.5l1.2 1.7"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export function FloatingButton({
   open,
@@ -39,8 +14,9 @@ export function FloatingButton({
   onToggle: () => void;
 }) {
   const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const reduceMotion = usePrefersReducedMotion();
-  const showTip = hovered && !open;
+  const showTip = (hovered || focused) && !open;
 
   return (
     <div
@@ -58,13 +34,15 @@ export function FloatingButton({
       <motion.button
         type="button"
         onClick={onToggle}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         aria-label={open ? "Close chat" : "Ask AI about me"}
         aria-expanded={open}
         aria-controls="portfolio-chat-panel"
         whileTap={reduceMotion ? undefined : { scale: 0.94 }}
         className={cn(
           "relative z-10 flex size-14 items-center justify-center rounded-full transition-colors duration-300",
-          "border border-border-strong shadow-glow",
+          "border-border-strong shadow-glow border",
           open
             ? "bg-foreground text-background hover:bg-accent hover:text-accent-foreground"
             : "bg-accent text-accent-foreground hover:brightness-110",
@@ -73,20 +51,22 @@ export function FloatingButton({
         {open ? (
           <X className="size-5" aria-hidden />
         ) : (
-          <AssistantMark className="size-6" />
+          <BotMessageSquare className="size-6" strokeWidth={1.75} aria-hidden />
         )}
       </motion.button>
 
+      {/* Tooltip: to the left of the button, on one line. */}
       <div
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute right-0 bottom-[calc(100%+10px)]",
-          "rounded-full border border-border bg-surface px-3 py-1.5",
-          "font-mono text-[10px] tracking-[0.14em] text-foreground uppercase",
-          "shadow-lg transition-opacity duration-200",
-          showTip ? "opacity-100" : "opacity-0",
+          "pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2",
+          "border-border bg-surface flex items-center gap-2 rounded-full border px-3.5 py-2 whitespace-nowrap",
+          "text-foreground font-mono text-[10px] tracking-[0.16em] uppercase shadow-lg shadow-black/20",
+          "transition-[opacity,translate] duration-200",
+          showTip ? "translate-x-0 opacity-100" : "translate-x-1 opacity-0",
         )}
       >
+        <span aria-hidden className="bg-accent size-1.5 rounded-full" />
         Ask AI about me
       </div>
     </div>

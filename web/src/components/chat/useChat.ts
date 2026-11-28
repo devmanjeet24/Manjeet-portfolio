@@ -35,7 +35,10 @@ export interface UseChatReturn {
 
 let activeController: AbortController | null = null;
 
-function friendlyError(code: string, fallback: string): { kind: ChatErrorKind; message: string } {
+function friendlyError(
+  code: string,
+  fallback: string,
+): { kind: ChatErrorKind; message: string } {
   const known: ChatErrorKind[] = [
     "offline",
     "network",
@@ -55,7 +58,10 @@ function friendlyError(code: string, fallback: string): { kind: ChatErrorKind; m
   if (code === "rate_limited")
     return { kind, message: "Too many messages. Please wait a moment and try again." };
   if (code === "unavailable" || code === "offline")
-    return { kind, message: "The assistant is unavailable right now. Please try again later." };
+    return {
+      kind,
+      message: "The assistant is unavailable right now. Please try again later.",
+    };
   if (code === "forbidden")
     return { kind, message: "This site is not allowed to call the assistant." };
   if (code === "not_configured")
@@ -63,7 +69,10 @@ function friendlyError(code: string, fallback: string): { kind: ChatErrorKind; m
   if (code === "timeout")
     return { kind, message: "The assistant took too long to respond. Please try again." };
   if (code === "network" || code === "offline")
-    return { kind: code === "offline" ? "offline" : "network", message: "Could not reach the assistant. Check your connection." };
+    return {
+      kind: code === "offline" ? "offline" : "network",
+      message: "Could not reach the assistant. Check your connection.",
+    };
   if (fallback && fallback.length < 160 && !fallback.startsWith("{"))
     return { kind, message: fallback };
   return { kind, message: "Something went wrong. Please try again." };
@@ -178,7 +187,9 @@ export function useChat(): UseChatReturn {
       setMessages((prev) => {
         const next = [...prev];
         const idx = next.findLastIndex(
-          (m) => m.role === "assistant" && (m.status === "streaming" || m.status === "pending"),
+          (m) =>
+            m.role === "assistant" &&
+            (m.status === "streaming" || m.status === "pending"),
         );
         if (idx !== -1) {
           next[idx] = {
@@ -198,7 +209,9 @@ export function useChat(): UseChatReturn {
   const sendMessage = useCallback(
     async (text: string) => {
       if (!CHAT_CONFIGURED) {
-        setError("Chat assistant is not configured yet. Set NEXT_PUBLIC_API_URL and try again.");
+        setError(
+          "Chat assistant is not configured yet. Set NEXT_PUBLIC_API_URL and try again.",
+        );
         return;
       }
       const trimmed = text.trim();
@@ -316,7 +329,9 @@ export function useChat(): UseChatReturn {
           setMessages((prev) => {
             const next = [...prev];
             const idx = next.findLastIndex(
-              (m) => m.id === assistantMsg.id || (m.role === "assistant" && m.status === "streaming"),
+              (m) =>
+                m.id === assistantMsg.id ||
+                (m.role === "assistant" && m.status === "streaming"),
             );
             if (idx !== -1) next[idx] = { ...next[idx], ...patch };
             messagesRef.current = next;
@@ -328,9 +343,12 @@ export function useChat(): UseChatReturn {
           setMessages((prev) => {
             const next = [...prev];
             const idx = next.findLastIndex(
-              (m) => m.id === assistantMsg.id || (m.role === "assistant" && m.status === "streaming"),
+              (m) =>
+                m.id === assistantMsg.id ||
+                (m.role === "assistant" && m.status === "streaming"),
             );
-            if (idx !== -1) next[idx] = { ...next[idx], content: next[idx].content + token };
+            if (idx !== -1)
+              next[idx] = { ...next[idx], content: next[idx].content + token };
             messagesRef.current = next;
             return next;
           });
@@ -372,7 +390,8 @@ export function useChat(): UseChatReturn {
                 const next = [...prev];
                 const idx = next.findLastIndex(
                   (m) =>
-                    m.id === assistantMsg.id || (m.role === "assistant" && m.status === "streaming"),
+                    m.id === assistantMsg.id ||
+                    (m.role === "assistant" && m.status === "streaming"),
                 );
                 if (idx !== -1) {
                   next[idx] = {
@@ -419,7 +438,9 @@ export function useChat(): UseChatReturn {
           setMessages((prev) => {
             const next = [...prev];
             const idx = next.findLastIndex(
-              (m) => m.id === assistantMsg.id || (m.role === "assistant" && m.status === "streaming"),
+              (m) =>
+                m.id === assistantMsg.id ||
+                (m.role === "assistant" && m.status === "streaming"),
             );
             if (idx !== -1 && next[idx].status === "streaming") {
               next[idx] = { ...next[idx], status: "done" };

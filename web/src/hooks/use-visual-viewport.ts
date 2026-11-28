@@ -2,6 +2,13 @@
 
 import { useEffect, type RefObject } from "react";
 
+/** Writes the sheet's inline position. A plain helper, so the hook never mutates its argument directly. */
+function setSheetStyle(el: HTMLElement, height: string, bottom: string, top: string) {
+  el.style.height = height;
+  el.style.bottom = bottom;
+  el.style.top = top;
+}
+
 /**
  * On small screens, pin a bottom-sheet panel to the visual viewport so the
  * mobile keyboard does not cover the composer. Desktop is left alone.
@@ -20,15 +27,11 @@ export function useVisualViewportSheet(
     const sync = () => {
       const mobile = window.matchMedia("(max-width: 767px)").matches;
       if (!mobile) {
-        el.style.height = "";
-        el.style.bottom = "";
-        el.style.top = "";
+        setSheetStyle(el, "", "", "");
         return;
       }
       const inset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      el.style.height = `${Math.round(vv.height)}px`;
-      el.style.bottom = `${Math.round(inset)}px`;
-      el.style.top = "auto";
+      setSheetStyle(el, `${Math.round(vv.height)}px`, `${Math.round(inset)}px`, "auto");
     };
 
     sync();
@@ -39,9 +42,7 @@ export function useVisualViewportSheet(
       vv.removeEventListener("resize", sync);
       vv.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
-      el.style.height = "";
-      el.style.bottom = "";
-      el.style.top = "";
+      setSheetStyle(el, "", "", "");
     };
   }, [active, panel]);
 }

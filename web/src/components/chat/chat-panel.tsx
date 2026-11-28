@@ -1,15 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUp,
-  Check,
-  Copy,
-  Minus,
-  Square,
-  Trash2,
-  X,
-} from "lucide-react";
+import { ArrowUp, Check, Copy, Minus, Sparkles, Square, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -29,23 +21,41 @@ function AssistantGlyph({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "bg-accent/15 text-accent flex size-7 shrink-0 items-center justify-center rounded-full",
+        "bg-accent/15 text-accent ring-accent/25 flex size-7 shrink-0 items-center justify-center rounded-full ring-1",
         className,
       )}
       aria-hidden
     >
-      <svg viewBox="0 0 24 24" className="size-3.5" fill="none">
-        <path
-          d="M7.5 16.5 5 19v-3.2A6.8 6.8 0 0 1 5 14a7 7 0 1 1 12.8 3.9"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-        />
-        <circle cx="9.2" cy="12" r="0.85" fill="currentColor" />
-        <circle cx="12" cy="12" r="0.85" fill="currentColor" />
-        <circle cx="14.8" cy="12" r="0.85" fill="currentColor" />
-      </svg>
+      <Sparkles className="size-3.5" strokeWidth={1.75} />
     </span>
+  );
+}
+
+/** Small round icon button for the panel header. */
+function HeaderButton({
+  label,
+  onClick,
+  className,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "text-muted hover:text-foreground hover:bg-foreground/[0.07] inline-flex size-8 items-center justify-center rounded-full transition-colors",
+        className,
+      )}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -70,14 +80,15 @@ function MessageBubble({
   };
 
   if (emptyStream) return null;
+  // Stopped before the first word: show only the "Stopped" note, not an empty bubble.
+  const emptyReply = !isUser && !message.content && !message.error;
 
   return (
-    <div
-      className={cn("flex gap-2.5", isUser ? "justify-end" : "justify-start")}
-    >
+    <div className={cn("flex gap-2.5", isUser ? "justify-end" : "justify-start")}>
       {!isUser ? <AssistantGlyph className="mt-0.5" /> : null}
       <div className={cn("max-w-[88%] space-y-2", isUser && "items-end")}>
         <div
+          hidden={emptyReply}
           className={cn(
             "group relative rounded-2xl px-3.5 py-2.5",
             isUser
@@ -113,6 +124,8 @@ function MessageBubble({
               className={cn(
                 "border-border bg-surface text-muted absolute -top-2 -right-2 rounded-full border p-1.5",
                 "opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100",
+                // Touch screens have no hover: keep the button visible there.
+                "[@media(hover:none)]:opacity-100",
                 "hover:text-foreground",
               )}
             >
@@ -125,28 +138,32 @@ function MessageBubble({
           ) : null}
         </div>
 
+        {!isUser && message.status === "stopped" ? (
+          <p className="text-muted pl-0.5 font-mono text-[10px] tracking-[0.14em] uppercase">
+            Stopped
+          </p>
+        ) : null}
+
         {!isUser &&
         message.status === "done" &&
         message.references &&
         message.references.length > 0 ? (
           <div className="flex flex-wrap gap-1.5 pl-0.5">
-            {toSourceChips(message.references.map((r) => r.source)).map(
-              (chip) => (
-                <button
-                  key={chip.key}
-                  type="button"
-                  onClick={() => {
-                    if (!chip.sectionId) return;
-                    document
-                      .getElementById(chip.sectionId)
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="border-border text-muted hover:border-accent hover:text-accent rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors"
-                >
-                  {chip.label}
-                </button>
-              ),
-            )}
+            {toSourceChips(message.references.map((r) => r.source)).map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => {
+                  if (!chip.sectionId) return;
+                  document
+                    .getElementById(chip.sectionId)
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="border-border text-muted hover:border-accent hover:text-accent rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors"
+              >
+                {chip.label}
+              </button>
+            ))}
           </div>
         ) : null}
 
@@ -265,7 +282,9 @@ export function ChatPanel({
 
   const showTyping =
     isStreaming &&
-    messages.some((m) => m.role === "assistant" && m.status === "streaming" && !m.content);
+    messages.some(
+      (m) => m.role === "assistant" && m.status === "streaming" && !m.content,
+    );
 
   const spring = reduceMotion
     ? { duration: 0.01 }
@@ -281,6 +300,8 @@ export function ChatPanel({
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: 8 }}
           onClick={onMinimizeToggle}
+          aria-label="Restore chat"
+          aria-controls="portfolio-chat-panel"
           className={cn(
             "border-border bg-surface/95 fixed right-4 bottom-24 z-[60] flex w-[min(320px,calc(100vw-2rem))] items-center justify-between gap-3 rounded-2xl border px-4 py-3 shadow-xl backdrop-blur-xl sm:right-6",
           )}
@@ -312,10 +333,11 @@ export function ChatPanel({
             // Mobile: fullscreen bottom sheet
             "inset-x-0 bottom-0 h-[min(100dvh,100%)] rounded-t-3xl",
             // Desktop: 400×600 bottom-right side panel
-            "md:inset-auto md:right-6 md:bottom-24 md:h-[600px] md:w-[400px] md:rounded-3xl",
+            // (capped to the viewport so the header never goes off-screen on short laptop screens)
+            "md:inset-auto md:right-6 md:bottom-24 md:h-[min(600px,calc(100dvh-8rem))] md:w-[400px] md:rounded-3xl",
           )}
         >
-          <header className="border-border flex items-center justify-between gap-3 border-b px-4 py-3">
+          <header className="border-border flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <AssistantGlyph />
               <div className="min-w-0">
@@ -323,39 +345,25 @@ export function ChatPanel({
                   Portfolio Assistant
                 </h2>
                 <p className="text-muted flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] uppercase">
-                  <span
-                    className="size-1.5 rounded-full bg-emerald-500"
-                    aria-hidden
-                  />
+                  <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
                   Online
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-0.5">
-              <button
-                type="button"
-                onClick={clearChat}
-                aria-label="Clear chat"
-                className="text-muted hover:text-foreground rounded-full p-2 transition-colors"
-              >
-                <Trash2 className="size-3.5" aria-hidden />
-              </button>
-              <button
-                type="button"
+            <div className="flex shrink-0 items-center gap-1">
+              <HeaderButton label="Clear chat" onClick={clearChat}>
+                <Trash2 className="size-4" aria-hidden />
+              </HeaderButton>
+              <HeaderButton
+                label="Minimize chat"
                 onClick={onMinimizeToggle}
-                aria-label="Minimize chat"
-                className="text-muted hover:text-foreground hidden rounded-full p-2 transition-colors sm:inline-flex"
+                className="hidden sm:inline-flex"
               >
-                <Minus className="size-3.5" aria-hidden />
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close chat"
-                className="text-muted hover:text-foreground rounded-full p-2 transition-colors"
-              >
-                <X className="size-3.5" aria-hidden />
-              </button>
+                <Minus className="size-4" aria-hidden />
+              </HeaderButton>
+              <HeaderButton label="Close chat" onClick={onClose}>
+                <X className="size-4" aria-hidden />
+              </HeaderButton>
             </div>
           </header>
 
@@ -364,11 +372,13 @@ export function ChatPanel({
             className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4"
             aria-live="polite"
             aria-relevant="additions text"
+            // While tokens stream in, screen readers wait and read the finished answer once.
+            aria-busy={isStreaming}
           >
             {!isConfigured ? (
               <p className="border-border bg-background/50 rounded-2xl border px-3 py-3 font-mono text-[11px] leading-relaxed">
-                The assistant is not configured yet. Set{" "}
-                <code>NEXT_PUBLIC_API_URL</code> after the API is deployed.
+                The assistant is not configured yet. Set <code>NEXT_PUBLIC_API_URL</code>{" "}
+                after the API is deployed.
               </p>
             ) : null}
 
@@ -382,7 +392,7 @@ export function ChatPanel({
                       type="button"
                       disabled={!isConfigured || isStreaming}
                       onClick={() => ask(q)}
-                      className="border-border hover:border-accent hover:text-accent disabled:opacity-50 rounded-full border px-3 py-2 text-left text-[12px] transition-colors"
+                      className="border-border hover:border-accent hover:text-accent rounded-full border px-3 py-2 text-left text-[12px] transition-colors disabled:opacity-50"
                     >
                       {q}
                     </button>
@@ -406,7 +416,8 @@ export function ChatPanel({
               </div>
             ) : null}
 
-            {error ? (
+            {/* Errors of a reply are shown in its bubble; this box is for the rest (e.g. too long). */}
+            {error && !messages.at(-1)?.error ? (
               <p
                 role="alert"
                 className="rounded-2xl border border-red-500/25 bg-red-500/10 px-3 py-2.5 font-mono text-[11px] text-red-400"
@@ -418,9 +429,9 @@ export function ChatPanel({
 
           <form
             onSubmit={onSubmit}
-            className="border-border bg-surface/80 border-t p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+            className="border-border bg-surface/80 shrink-0 border-t p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
-            <div className="border-border bg-background/60 focus-within:border-accent/50 flex items-end gap-2 rounded-2xl border px-2.5 py-2 transition-colors">
+            <div className="border-border bg-background/60 focus-within:border-accent/60 focus-within:ring-accent/15 flex items-end gap-2 rounded-2xl border px-2.5 py-2 transition-[border-color,box-shadow] focus-within:ring-4">
               <textarea
                 ref={inputRef}
                 data-chat-input
@@ -432,7 +443,7 @@ export function ChatPanel({
                 placeholder="Ask a question…"
                 disabled={isStreaming || !isConfigured}
                 aria-label="Message"
-                className="max-h-28 min-h-[40px] flex-1 resize-none bg-transparent px-1.5 py-2 text-sm outline-none disabled:opacity-50"
+                className="max-h-28 min-h-[40px] flex-1 resize-none bg-transparent px-1.5 py-2 text-sm outline-none focus-visible:outline-none! disabled:opacity-50"
               />
               {isStreaming ? (
                 <button

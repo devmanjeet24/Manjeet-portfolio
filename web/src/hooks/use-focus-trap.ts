@@ -6,10 +6,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Keep Tab cycling inside `container` while `active`. Restores focus on cleanup. */
-export function useFocusTrap(
-  container: RefObject<HTMLElement | null>,
-  active: boolean,
-) {
+export function useFocusTrap(container: RefObject<HTMLElement | null>, active: boolean) {
   useEffect(() => {
     if (!active) return;
     const root = container.current;
@@ -24,8 +21,7 @@ export function useFocusTrap(
 
     const first = list()[0];
     // Prefer the composer when present.
-    const preferred =
-      root.querySelector<HTMLElement>("[data-chat-input]") ?? first;
+    const preferred = root.querySelector<HTMLElement>("[data-chat-input]") ?? first;
     preferred?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
