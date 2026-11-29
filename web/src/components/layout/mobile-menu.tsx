@@ -53,7 +53,8 @@ export function MobileMenu({ open, activeId, onClose, onAnchorClick }: MobileMen
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="bg-background/95 fixed inset-0 z-40 flex flex-col justify-center px-8 backdrop-blur-2xl"
+          data-lenis-prevent
+          className="bg-background/95 fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto px-8 pt-24 pb-10 backdrop-blur-2xl"
         >
           <SectionLabel className="mb-8">Navigation</SectionLabel>
           <motion.ul

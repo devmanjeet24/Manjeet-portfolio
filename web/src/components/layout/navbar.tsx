@@ -70,12 +70,12 @@ export function Navbar() {
             href="/#home"
             onClick={(e) => onAnchorClick(e, "home")}
             aria-label="Home"
-            className="font-display text-foreground inline-flex min-h-10 items-center px-3 text-xl md:hidden"
+            className="font-display text-foreground inline-flex min-h-10 items-center px-3 text-xl lg:hidden"
           >
             {initials}
           </Link>
 
-          <ul className="hidden items-center md:flex">
+          <ul className="hidden items-center lg:flex">
             {NAV_LINKS.map(({ id, label }) => {
               const active = activeId === id;
               return (
@@ -110,7 +110,7 @@ export function Navbar() {
             arrow="right"
             magnetic
             onClick={(e) => onAnchorClick(e, "contact")}
-            className={cn("ml-3 hidden md:inline-flex", scrolled ? "h-9" : "h-10")}
+            className={cn("ml-3 hidden lg:inline-flex", scrolled ? "h-9" : "h-10")}
           >
             Let&apos;s talk
           </Button>
@@ -121,7 +121,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((v) => !v)}
-            className="text-foreground inline-flex size-9 items-center justify-center rounded-full md:hidden"
+            className="text-foreground inline-flex size-9 items-center justify-center rounded-full lg:hidden"
           >
             {menuOpen ? (
               <X className="size-5" aria-hidden />
