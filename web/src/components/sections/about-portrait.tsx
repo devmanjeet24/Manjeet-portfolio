@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { profile } from "@/data/profile";
-import { PORTRAIT } from "@/lib/portrait-config";
 
 /**
+ * Shows the original photo (public/images/about-photo.jpg, not the cut-out used by the hero particles).
  * Styled image frame: on devices that can hover, the photo starts as a warm duotone with a
  * halftone dot screen and returns to full colour on hover. Touch devices always show colour.
  */
@@ -15,11 +15,11 @@ export function AboutPortrait() {
         className="absolute inset-0 bg-[radial-gradient(60%_70%_at_55%_30%,var(--accent-glow),transparent_70%)]"
       />
       <Image
-        src={PORTRAIT.src}
+        src="/images/about-photo.jpg"
         alt={`Portrait of ${profile.name}`}
         fill
         sizes="(min-width: 1024px) 520px, 100vw"
-        className="origin-bottom -translate-x-[8%] scale-[1.06] object-contain object-bottom transition-[filter,transform] duration-700 [@media(hover:hover)]:contrast-125 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:scale-[1.12] [@media(hover:hover)]:group-hover:contrast-100 [@media(hover:hover)]:group-hover:grayscale-0"
+        className="object-cover object-[50%_6%] transition-[filter,transform] duration-700 [@media(hover:hover)]:contrast-125 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:scale-105 [@media(hover:hover)]:group-hover:contrast-100 [@media(hover:hover)]:group-hover:grayscale-0"
       />
       {/* Duotone tint + halftone screen: fade away on hover (hover-capable devices only) */}
       <div
