@@ -34,7 +34,7 @@ api/
   scripts/ask.py            ask the assistant from the terminal; run the 10 sample questions
   scripts/sample_questions.py  the 10 questions (and where each answer should come from)
   alembic/                  migrations (0001 also runs CREATE EXTENSION vector)
-  knowledge/                the files the assistant learns from (.md, .txt, .pdf): 7 placeholder files
+  knowledge/                the files the assistant learns from (.md, .txt, .pdf): 7 files, written from the real resume
   tests/                    40 quick tests (no database or key) + 9 database tests (opt in, see below)
 ```
 
@@ -143,8 +143,9 @@ Every answer comes with `sources` (file names) and `references` (file + heading)
 
 ## The knowledge base
 
-Everything the assistant knows comes from the files in `knowledge/`. There are seven, all
-**placeholders** with made-up facts: replace them with real information.
+Everything the assistant knows comes from the files in `knowledge/`. There are seven, written
+from the real resume. `projects.md` and `ai-projects.md` still describe only two projects: update them when the
+real project list is final, then run `python -m scripts.ingest` again.
 
 | File | What it holds |
 |---|---|
@@ -202,9 +203,9 @@ How close is "close enough" depends on the embedding model, so measure it: run
 `python -m scripts.ask --samples --retrieval-only --max-distance 2` (no cut-off) and look at the `d=`
 numbers. Choose a value above your relevant questions and below the off-topic one (the capital of
 France). With `BAAI/bge-small-en-v1.5` I measured relevant questions at 0.2 to 0.5 and the off-topic one
-from 0.62. Every cut-off from 0.45 to 0.60 passed all 10 checks and 0.65 let the off-topic one in, so `0.55`
-sits safely in the middle. For OpenAI or Gemini embeddings the numbers are different and
-**have not been measured here**: do this step once with your real provider.
+from 0.62. With OpenAI `text-embedding-3-small` (the setup in use, `RAG_MAX_DISTANCE=0.80`) relevant
+questions came out at 0.34 to 0.64 and off-topic ones at 0.89 and above. Every cut-off from 0.45 to 0.60 passed all 10 checks and 0.65 let the off-topic one in, so `0.55`
+sits safely in the middle. For any other provider the numbers are different: do this step once with it.
 
 ## API
 
@@ -365,10 +366,14 @@ The 10 sample questions retrieve the right passage (10/10, strict file + heading
 the cut-off as described above. The provider code was checked against a local fake server that
 speaks the Anthropic and OpenAI wire formats (streaming, request shape, error handling).
 
+**Verified on 2026-11-28/29 with real services:** OpenAI chat + `text-embedding-3-small` (1536 dims) and a
+Neon Postgres (pgvector 0.8.x, Singapore). `/health/ready` reports ready, 46 chunks are ingested, the 10
+sample questions retrieve the right passage, and the browser chat answered real questions end to end.
+
 **Not yet tried:**
-- **Real answers.** No real chat model (Anthropic, OpenAI, Groq, Gemini) was called, because no keys were
-  available, so the *quality* of the answers, the tone, whether the model obeys every rule in the prompt
-  (never inventing a salary, steering off-topic questions back) and the condense step with a real model are
-  untested. Run `python -m scripts.ask --samples` with a real key and read the 10 answers.
-- Embeddings from OpenAI or Gemini (so the best `RAG_MAX_DISTANCE` for them is unknown), a real Neon
-  database, the Docker build (Docker was not installed), and a Render deploy.
+- Gemini as the chat model (only `LLM_PROVIDER` / `LLM_API_KEY` change; keep embeddings on OpenAI, because
+  switching embeddings needs a new migration and a re-ingest).
+- The Docker build (Docker was not installed) and a Render deploy.
+- `requirements.txt` pins `numpy==2.5.5`, which needs Python 3.12+. The local venv is Python 3.11 and was
+  installed from an unpinned copy. Use Python 3.13 on Render, or relax the pin.
+- Migrations against Neon: use the **unpooled** URL (`DATABASE_URL_UNPOOLED`); the app itself uses the pooled one.

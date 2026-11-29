@@ -30,8 +30,8 @@ export function AboutPortrait() {
         aria-hidden
         className="pointer-events-none absolute inset-0 hidden [background-image:radial-gradient(circle,rgb(0_0_0/0.85)_0.8px,transparent_1.3px)] [background-size:5px_5px] opacity-25 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0 dark:opacity-40 [@media(hover:hover)]:block"
       />
-      <figcaption className="text-foreground/70 absolute bottom-3 left-4 font-mono text-[10px] tracking-[0.22em] uppercase">
-        <span className="text-accent">Fig. 01</span>
+      <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-xs tracking-[0.22em] text-white/85 uppercase backdrop-blur-sm">
+        <span className="text-[#f0b48a]">Fig. 01</span>
         <span className="hidden [@media(hover:hover)]:inline"> / hover for colour</span>
       </figcaption>
     </figure>

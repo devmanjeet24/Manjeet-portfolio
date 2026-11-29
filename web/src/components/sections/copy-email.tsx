@@ -42,7 +42,7 @@ export function CopyEmail({ email }: { email: string }) {
       </button>
       <a
         href={`mailto:${email}`}
-        className="text-muted hover:text-accent text-sm underline-offset-4 transition-colors hover:underline"
+        className="text-muted hover:text-accent relative text-sm underline-offset-4 transition-colors before:absolute before:-inset-x-2 before:-inset-y-3 before:content-[''] hover:underline"
       >
         Or open it in your mail app
       </a>

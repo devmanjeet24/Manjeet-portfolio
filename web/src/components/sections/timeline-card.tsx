@@ -13,9 +13,17 @@ interface TimelineCardProps {
   reached: boolean;
   /** Narrow layout: one column, line on the left. */
   compact: boolean;
+  /** Only one entry: keep the one-column look with the line on the left, at every width. */
+  stacked?: boolean;
 }
 
-export function TimelineCard({ item, index, reached, compact }: TimelineCardProps) {
+export function TimelineCard({
+  item,
+  index,
+  reached,
+  compact,
+  stacked,
+}: TimelineCardProps) {
   const left = index % 2 === 0;
   const variants: Variants = {
     hidden: { opacity: 0, x: compact ? 0 : left ? -48 : 48, y: compact ? 28 : 12 },
@@ -28,30 +36,36 @@ export function TimelineCard({ item, index, reached, compact }: TimelineCardProp
       initial="hidden"
       animate={reached ? "show" : "hidden"}
       className={cn(
-        "bg-surface-glass relative rounded-2xl border p-6 backdrop-blur-md transition-colors duration-700 md:p-8 lg:max-w-xl",
+        "bg-surface-glass relative rounded-2xl border p-6 backdrop-blur-md transition-colors duration-700 md:p-8",
+        stacked ? "max-w-3xl" : "lg:max-w-xl",
         reached ? "border-accent/40" : "border-border",
-        left ? "lg:col-start-1 lg:mr-16 lg:justify-self-end" : "lg:col-start-2 lg:ml-16",
+        !stacked &&
+          (left
+            ? "lg:col-start-1 lg:mr-16 lg:justify-self-end"
+            : "lg:col-start-2 lg:ml-16"),
       )}
     >
       {/* short branch from the card to its dot */}
       <span
         aria-hidden
         className={cn(
-          "absolute top-11 -left-7 h-px w-7 transition-colors duration-700 lg:hidden",
+          "absolute top-11 -left-7 h-px w-7 transition-colors duration-700",
+          !stacked && "lg:hidden",
           reached ? "bg-accent" : "bg-border-strong",
         )}
       />
       <span
         aria-hidden
         className={cn(
-          "absolute top-11 hidden h-px w-7 transition-colors duration-700 lg:block",
+          "absolute top-11 hidden h-px w-7 transition-colors duration-700",
+          !stacked && "lg:block",
           left ? "-right-7" : "-left-7",
           reached ? "bg-accent" : "bg-border-strong",
         )}
       />
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p className="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+        <p className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
           {item.period}
         </p>
         <Badge variant={item.current ? "accent" : "outline"}>{item.kind}</Badge>
@@ -60,7 +74,7 @@ export function TimelineCard({ item, index, reached, compact }: TimelineCardProp
       <h3 className="font-display mt-4 text-3xl leading-tight tracking-tight md:text-4xl">
         {item.company}
       </h3>
-      <p className="text-muted mt-1 font-mono text-[11px] tracking-[0.14em] uppercase">
+      <p className="text-muted mt-1 font-mono text-xs tracking-[0.14em] uppercase">
         {item.role}
         {item.location ? ` · ${item.location}` : ""}
       </p>

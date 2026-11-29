@@ -29,7 +29,7 @@ function StatusBadge({ status }: { status: AIProjectStatus }) {
   return (
     <span
       className={cn(
-        "border-border inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase",
+        "border-border inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase",
         s.text,
       )}
     >
@@ -51,7 +51,7 @@ function StatusBadge({ status }: { status: AIProjectStatus }) {
 
 function SmallLabel({ children }: { children: string }) {
   return (
-    <p className="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+    <p className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
       {children}
     </p>
   );
@@ -83,7 +83,7 @@ export function AiProjectCard({
         <header className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+              <span className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
                 [{label}]
               </span>
               <StatusBadge status={project.status} />

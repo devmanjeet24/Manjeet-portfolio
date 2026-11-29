@@ -61,7 +61,7 @@ export function FloatingButton({
         className={cn(
           "pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2",
           "border-border bg-surface flex items-center gap-2 rounded-full border px-3.5 py-2 whitespace-nowrap",
-          "text-foreground font-mono text-[10px] tracking-[0.16em] uppercase shadow-lg shadow-black/20",
+          "text-foreground font-mono text-xs tracking-[0.16em] uppercase shadow-lg shadow-black/20",
           "transition-[opacity,translate] duration-200",
           showTip ? "translate-x-0 opacity-100" : "translate-x-1 opacity-0",
         )}

@@ -139,7 +139,7 @@ function MessageBubble({
         </div>
 
         {!isUser && message.status === "stopped" ? (
-          <p className="text-muted pl-0.5 font-mono text-[10px] tracking-[0.14em] uppercase">
+          <p className="text-muted pl-0.5 font-mono text-xs tracking-[0.14em] uppercase">
             Stopped
           </p>
         ) : null}
@@ -159,7 +159,7 @@ function MessageBubble({
                     .getElementById(chip.sectionId)
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="border-border text-muted hover:border-accent hover:text-accent rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors"
+                className="border-border text-muted hover:border-accent hover:text-accent rounded-full border px-2 py-0.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors"
               >
                 {chip.label}
               </button>
@@ -172,7 +172,7 @@ function MessageBubble({
         message.suggestions &&
         message.suggestions.length > 0 ? (
           <div className="space-y-1.5 pt-1">
-            <p className="text-muted font-mono text-[10px] tracking-[0.14em] uppercase">
+            <p className="text-muted font-mono text-xs tracking-[0.14em] uppercase">
               Follow up
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -181,7 +181,7 @@ function MessageBubble({
                   key={q}
                   type="button"
                   onClick={() => onAsk(q)}
-                  className="border-border hover:border-accent hover:text-accent rounded-full border px-2.5 py-1 text-left text-[11px] transition-colors"
+                  className="border-border hover:border-accent hover:text-accent rounded-full border px-2.5 py-1 text-left text-xs transition-colors"
                 >
                   {q}
                 </button>
@@ -308,7 +308,7 @@ export function ChatPanel({
         >
           <span className="flex items-center gap-2">
             <AssistantGlyph />
-            <span className="font-mono text-[11px] tracking-[0.14em] uppercase">
+            <span className="font-mono text-xs tracking-[0.14em] uppercase">
               Assistant
             </span>
           </span>
@@ -344,7 +344,7 @@ export function ChatPanel({
                 <h2 className="font-display text-base leading-tight">
                   Portfolio Assistant
                 </h2>
-                <p className="text-muted flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] uppercase">
+                <p className="text-muted flex items-center gap-1.5 font-mono text-xs tracking-[0.14em] uppercase">
                   <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
                   Online
                 </p>
@@ -369,6 +369,9 @@ export function ChatPanel({
 
           <div
             ref={listRef}
+            // Tells Lenis (smooth scroll) to leave wheel/touch events here alone, so this list scrolls
+            // instead of the page behind it.
+            data-lenis-prevent
             className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4"
             aria-live="polite"
             aria-relevant="additions text"
@@ -376,7 +379,7 @@ export function ChatPanel({
             aria-busy={isStreaming}
           >
             {!isConfigured ? (
-              <p className="border-border bg-background/50 rounded-2xl border px-3 py-3 font-mono text-[11px] leading-relaxed">
+              <p className="border-border bg-background/50 rounded-2xl border px-3 py-3 font-mono text-xs leading-relaxed">
                 The assistant is not configured yet. Set <code>NEXT_PUBLIC_API_URL</code>{" "}
                 after the API is deployed.
               </p>
@@ -410,7 +413,7 @@ export function ChatPanel({
             {isWaking ? (
               <div className="flex gap-2.5" role="status">
                 <AssistantGlyph className="animate-pulse" />
-                <p className="border-border bg-background/70 text-muted rounded-2xl rounded-bl-md border px-3.5 py-2.5 font-mono text-[11px]">
+                <p className="border-border bg-background/70 text-muted rounded-2xl rounded-bl-md border px-3.5 py-2.5 font-mono text-xs">
                   Waking up the assistant…
                 </p>
               </div>
@@ -420,7 +423,7 @@ export function ChatPanel({
             {error && !messages.at(-1)?.error ? (
               <p
                 role="alert"
-                className="rounded-2xl border border-red-500/25 bg-red-500/10 px-3 py-2.5 font-mono text-[11px] text-red-400"
+                className="rounded-2xl border border-red-500/25 bg-red-500/10 px-3 py-2.5 font-mono text-xs text-red-400"
               >
                 {error}
               </p>
@@ -466,7 +469,7 @@ export function ChatPanel({
               )}
             </div>
           </form>
-          <p className="text-muted bg-surface/80 px-4 pb-2 text-center text-[11px] leading-snug">
+          <p className="text-muted bg-surface/80 px-4 pb-2 text-center text-xs leading-snug">
             Messages are stored to improve answers. Please do not share personal or
             sensitive details.
           </p>

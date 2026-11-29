@@ -33,7 +33,7 @@ export function ResumePreview({ onOpen }: { onOpen: () => void }) {
       {/* file tag */}
       <span
         aria-hidden
-        className="bg-background border-border text-muted absolute -top-3 -right-3 rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase"
+        className="bg-background border-border text-muted absolute -top-3 -right-3 rounded-full border px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase"
       >
         PDF
       </span>

@@ -1,6 +1,6 @@
 # Pending work: structure, real content, launch
 
-Last updated: 2026-11-28 (real profile, skills, experience, education, resume and chat knowledge added; projects, portrait and env keys still open).
+Last updated: 2026-11-29 (real content in; chat and contact form work locally; site audit done, see Part D; projects, resume rewrite and deploy still open).
 
 This file is the memory for everything that is still open. Work through it top to bottom
 whenever you come back. Tick a box when it is done.
@@ -11,7 +11,7 @@ copy. Any new dummy content that gets added must be logged in the register in Pa
 
 ---
 
-**Chat backend status (2026-11-29):** Neon project created (Singapore), migration applied (dim 1536), OpenAI keys in `api/.env`, 45 knowledge passages ingested, `RAG_MAX_DISTANCE=0.80` tuned (relevant 0.34-0.64, off-topic 0.89+), 10/10 sample questions retrieved and answered correctly. Still open: browser end-to-end test, Gemini switch later (LLM only: change `LLM_PROVIDER`; keep embeddings on OpenAI), `requirements.txt` pins `numpy==2.5.5` (needs Python 3.12+; local venv is 3.11), production env vars, Render deploy.
+**Chat backend status (2026-11-29):** Neon project created (Singapore), migration applied (dim 1536), OpenAI keys in `api/.env`, 46 knowledge passages ingested, `RAG_MAX_DISTANCE=0.80` tuned (relevant 0.34-0.64, off-topic 0.89+), 10/10 sample questions retrieved and answered correctly. Browser end-to-end test passed (3 questions, no console errors). Still open: Gemini switch later (LLM only: change `LLM_PROVIDER`; keep embeddings on OpenAI), `requirements.txt` pins `numpy==2.5.5` (needs Python 3.12+; local venv is 3.11), production env vars, Render deploy.
 
 ## Deferred setup (do after frontend is complete)
 
@@ -19,22 +19,20 @@ We are finishing **frontend + backend code** first. Do **not** block on these un
 Tracked here so nothing is forgotten.
 
 ### D1. Web env (`web/.env.local` from `web/.env.example`)
-- [ ] `RESEND_API_KEY` + `CONTACT_TO_EMAIL` (contact form email delivery)
-- [ ] Optional `CONTACT_FROM_EMAIL` after verifying a domain in Resend
+- [x] Locally done (2026-11-29): `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`; test mail received
+- [ ] Add the same three on Vercel
 - [ ] `NEXT_PUBLIC_API_URL` (production API URL on Vercel; local falls back to `http://localhost:8000`)
 - [ ] Optional `NEXT_PUBLIC_CHAT_API_KEY` if the API sets `CHAT_API_KEY`
 - [ ] `NEXT_PUBLIC_SITE_URL` (canonical / Open Graph URLs)
 
 ### D2. API env (`api/.env` from `api/.env.example`)
-- [ ] Neon `DATABASE_URL`, then `alembic upgrade head` + `python -m scripts.ingest`
-- [ ] `LLM_PROVIDER` / `LLM_API_KEY` and `EMBEDDING_PROVIDER` / `EMBEDDING_API_KEY`
-  (or `LLM_PROVIDER=mock` + `EMBEDDING_PROVIDER=hash` for offline plumbing checks)
-- [ ] `ALLOWED_ORIGINS=http://localhost:3000` locally (and the real site URL in production)
+- [x] Locally done: Neon `DATABASE_URL`, migration, ingest, OpenAI LLM + embeddings keys
+- [ ] On Render: the same variables, with `ALLOWED_ORIGINS=https://devmanjeet.in`
 - [ ] Production: `APP_ENV=production`, `TRUST_PROXY_HEADERS=true`, real `IP_HASH_SALT`
 
 ### D3. After keys exist
-- [ ] Send a real contact-form message and check inbox/spam
-- [ ] Ask the chat assistant real questions end to end (browser + API)
+- [x] Real contact-form message sent and received (2026-11-29)
+- [x] Chat assistant asked real questions end to end (browser + API)
 - [ ] Deploy web (Vercel) + API (Render) with the env vars above
 
 **Current local status (2026-11-27):** `npm run build` succeeds. `npm run dev` works without
@@ -53,8 +51,11 @@ Contact form shows “not switched on yet” without Resend — expected.
 - [x] SSE stream, stop, waking notice, silent `/health` ping, session + history persistence
 - [x] Theme-aware, Esc + focus trap + aria, no page scroll lock, mobile keyboard via visualViewport
 - [x] `openChat()` for AI Projects; `NEXT_PUBLIC_API_URL` in `.env.example`
-- [ ] Say in the site's privacy text that chat messages are stored (the API logs question + answer)
-- [ ] End-to-end test once API env (D2) is filled in
+- [x] A short "messages are stored" line is shown inside the chat panel (2026-11-29)
+- [ ] Optional: a fuller privacy note on the site (the API logs question + answer)
+- [x] End-to-end test with real keys (2026-11-29)
+- [x] Fixed 2026-11-29: scrolling inside a long chat moved the page instead (Lenis captures the wheel);
+      the message list now has `data-lenis-prevent`. Any new self-scrolling panel needs it too
 
 ### A2. `api/` backend (FastAPI): built, needs real keys and a deploy
 Built and tested (see `api/README.md`): FastAPI + pgvector RAG, Alembic migration, provider-agnostic
@@ -222,3 +223,41 @@ All testing so far was done in headless Chromium on one Mac, with software rende
   never needs a code change, except the few fixed headings and intro lines noted per section
 - The site uses Next.js 16 with Cache Components. Dynamic routes need `generateStaticParams`
   (already there for projects), and unknown project URLs get a real 404 from `src/proxy.ts`
+
+---
+
+## Part D: Site review, 2026-11-29 (desktop 1440 and phone 390, dark and light)
+
+Method: headless Chrome, every section screenshotted, console and horizontal-overflow checks.
+Result: no console errors, no horizontal overflow, light theme and mobile chat look fine.
+
+### Fixed in this review
+- [x] Long chat scrolled the page instead of the chat (see A1)
+- [x] About photo caption "Fig. 01 / hover for colour" was unreadable on the photo: now a dark pill
+
+### Content that is still fake or wrong (visible to visitors)
+- [ ] Projects section: 5 placeholder projects (fake names, no real links, "Live demo" buttons)
+- [ ] AI Projects section: 3 placeholders, a "Live" badge, a code snippet and links that are not real
+- [ ] About shows "2+ Projects built": the owner has 5 to 6, set the real number
+- [ ] Resume preview shows typos ("Univrsity") and "Available for freelance projects" (see Part B)
+- [ ] Experience intro says "Jobs, internships, client work and projects I took on myself": rewrite once
+      there is more than one entry
+
+### Design: done 2026-11-29 (points 1 to 5)
+- [x] Experience with one entry now uses the one-column layout (line on the left, card capped at 3xl)
+- [x] Hero: `photoTint` raised 0.12 to 0.3 (a little more life in the portrait); caption brighter.
+      Still open: a bigger, brighter, face-forward photo (1500px+) would help most
+- [x] Tap targets: invisible 40px+ hit areas on "learn more", "Start a conversation", mail link, footer links;
+      Copy button and mobile Home enlarged. (A size checker still lists these links: it measures the visible text)
+- [x] Tiny text: every `text-[10px]` and `text-[11px]` is now `text-xs` (12px). Contrast of the muted grey checked: fine
+- [x] Resume added to the navbar and highlights on its own
+
+### Design: still open
+- [ ] Projects cards use gradient mock screenshots: replace with real screenshots when projects are real
+- [ ] All sections share one layout; one section with a different rhythm (numbers strip or quote) would add pace
+- [ ] Optional: designed favicon instead of the generated "M"
+- [ ] Experience intro line ("Jobs, internships, client work...") reads generic: rewrite when more entries exist
+
+### Still not verified
+Real phones, Safari and Firefox, Lighthouse, screen reader, real GPU frame rate of the particle portrait.
+

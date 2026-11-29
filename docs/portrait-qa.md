@@ -1,6 +1,6 @@
 # Portrait particles: manual QA checklist
 
-Run `cd web && npm run dev`, then open `http://localhost:3000/`.
+Run `cd web && npm run dev`, then open `http://localhost:3000/`. (The old `/portrait-test` page was deleted on 2026-11-29; use `/?debug=1` instead.)
 
 ## Dev-only switches (ignored in production builds)
 | URL | Effect |

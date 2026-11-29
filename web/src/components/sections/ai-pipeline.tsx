@@ -159,7 +159,7 @@ export function AiPipeline({ steps }: AiPipelineProps) {
                 <div className="min-w-0 lg:text-center">
                   <p
                     className={cn(
-                      "font-mono text-[10px] tracking-[0.14em] uppercase transition-colors duration-500 md:text-[11px]",
+                      "font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-500 md:text-xs",
                       lit ? "text-foreground" : "text-muted",
                     )}
                   >
@@ -188,13 +188,13 @@ export function AiPipeline({ steps }: AiPipelineProps) {
         {step ? (
           <>
             {/* Fixed width: the description starts at the same x for every step (no layout shift). */}
-            <span className="text-accent w-44 shrink-0 font-mono text-[11px] tracking-[0.22em] uppercase">
+            <span className="text-accent w-44 shrink-0 font-mono text-xs tracking-[0.22em] uppercase">
               {String(shown + 1).padStart(2, "0")} / {step.title}
             </span>
             <span className="text-foreground/90">{step.description}</span>
           </>
         ) : (
-          <span className="font-mono text-[11px] tracking-[0.14em] uppercase">
+          <span className="font-mono text-xs tracking-[0.14em] uppercase">
             Scroll, hover or click a step to follow the data
           </span>
         )}

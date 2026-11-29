@@ -53,7 +53,7 @@ export function Resume() {
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="flex flex-col items-center gap-5 lg:col-span-5">
             <ResumePreview onOpen={() => view()} />
-            <p className="text-muted font-mono text-[10px] tracking-[0.22em] uppercase">
+            <p className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
               Preview &middot; click to open
             </p>
           </Reveal>
@@ -82,7 +82,7 @@ export function Resume() {
                 View online
               </Button>
             </div>
-            <p className="text-muted font-mono text-[10px] tracking-[0.22em] uppercase">
+            <p className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
               PDF &middot; opens in this page or a new tab
             </p>
           </Reveal>

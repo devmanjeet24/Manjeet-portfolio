@@ -181,7 +181,7 @@ export function ProjectGallery({ project }: { project: Project }) {
               <Picture item={current} project={project} />
             </motion.div>
 
-            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-[11px] tracking-[0.22em] text-white/70 uppercase">
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs tracking-[0.22em] text-white/70 uppercase">
               {open + 1} / {items.length}
             </p>
             {[

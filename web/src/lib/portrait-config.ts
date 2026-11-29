@@ -37,7 +37,7 @@ export const PORTRAIT_LOOK = {
   /** Strength of the glow pass (0-1). */
   glow: 0.55,
   /** How much of the photo's own colour survives in the warm off-white dark theme (0-1). */
-  photoTint: 0.12,
+  photoTint: 0.3,
   /** Smoothing time constant (s) when the theme switches. */
   themeTau: 0.3,
   /** Progress at or above this means every particle is invisible: rendering is skipped. */

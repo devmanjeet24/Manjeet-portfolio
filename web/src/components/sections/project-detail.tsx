@@ -45,7 +45,7 @@ function Block({
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="space-y-1.5">
-      <dt className="text-muted font-mono text-[10px] tracking-[0.22em] uppercase">
+      <dt className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
         {label}
       </dt>
       <dd className="text-sm md:text-base">{children}</dd>
@@ -130,7 +130,7 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
           </dl>
 
           <div className="space-y-3">
-            <p className="text-muted font-mono text-[10px] tracking-[0.22em] uppercase">
+            <p className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
               Tech stack
             </p>
             <ul aria-label="Tech stack" className="flex flex-wrap gap-2">
@@ -205,7 +205,7 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
             <ol className="space-y-8">
               {project.challenges.map((c, i) => (
                 <li key={c.title} className="grid gap-2 sm:grid-cols-[2rem_1fr] sm:gap-4">
-                  <span className="text-accent font-mono text-[11px] tracking-[0.22em]">
+                  <span className="text-accent font-mono text-xs tracking-[0.22em]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="space-y-2">
@@ -234,7 +234,7 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
             >
               <Container size="wide" className="grid items-center gap-10 lg:grid-cols-12">
                 <div className="space-y-5 lg:col-span-7">
-                  <p className="text-muted font-mono text-[11px] tracking-[0.22em] uppercase">
+                  <p className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
                     Next project
                   </p>
                   <p className="font-display text-5xl leading-[1.02] tracking-tight md:text-7xl">

@@ -11,7 +11,7 @@ export function EducationRow() {
         {education.map((edu) => (
           <li key={`${edu.institution}-${edu.degree}`}>
             <Card className="h-full space-y-3 p-6">
-              <p className="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+              <p className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
                 {edu.period}
               </p>
               <h3 className="font-display text-2xl leading-tight tracking-tight md:text-3xl">
@@ -30,7 +30,7 @@ export function EducationRow() {
         {certifications.length > 0 ? (
           <li>
             <Card className="h-full space-y-4 p-6">
-              <p className="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+              <p className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
                 Certifications
               </p>
               <ul className="space-y-3">
@@ -54,7 +54,7 @@ export function EducationRow() {
                       )}
                       <span className="text-muted block text-sm">{c.issuer}</span>
                     </span>
-                    <span className="text-muted shrink-0 font-mono text-[11px] tracking-[0.14em]">
+                    <span className="text-muted shrink-0 font-mono text-xs tracking-[0.14em]">
                       {c.year}
                     </span>
                   </li>

@@ -205,7 +205,7 @@ export function Hero() {
             {/* Top labels */}
             <motion.div
               style={{ ...labelsFade, ...(still ? {} : labelShift) }}
-              className="flex items-start justify-between gap-6 font-mono text-[10px] tracking-[0.22em] uppercase md:text-[11px]"
+              className="flex items-start justify-between gap-6 font-mono text-xs tracking-[0.22em] uppercase md:text-xs"
             >
               <Intro delay={0.9} className="flex items-center gap-2.5">
                 <span aria-hidden className="bg-accent size-1.5 rounded-full" />
@@ -222,7 +222,7 @@ export function Hero() {
               className="relative hidden flex-1 md:block"
             >
               <Intro delay={1.1} className="absolute top-[22%] left-0 space-y-8">
-                <p className="text-muted font-mono text-[11px] tracking-[0.22em] uppercase">
+                <p className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
                   <span className="text-accent">01</span>
                   <span aria-hidden className="mx-2 opacity-50">
                     /
@@ -231,7 +231,7 @@ export function Hero() {
                 </p>
                 <div className="space-y-4">
                   <Plus aria-hidden className="text-accent size-5" />
-                  <ul className="text-muted space-y-1.5 font-mono text-[11px] tracking-[0.22em] uppercase">
+                  <ul className="text-muted space-y-1.5 font-mono text-xs tracking-[0.22em] uppercase">
                     {profile.focusAreas.map((area) => (
                       <li key={area}>{area}</li>
                     ))}
@@ -249,7 +249,7 @@ export function Hero() {
               >
                 <motion.div style={still ? undefined : nameShift} className="w-full">
                   <Intro delay={0.7}>
-                    <p className="text-foreground/70 mb-3 font-mono text-[10px] tracking-[0.22em] uppercase md:mb-4 md:text-[11px]">
+                    <p className="text-foreground/90 mb-3 font-mono text-xs tracking-[0.22em] uppercase md:mb-4 md:text-xs">
                       {profile.heroCaption}
                     </p>
                   </Intro>
@@ -292,7 +292,7 @@ export function Hero() {
                     variant="link"
                     arrow="up-right"
                     onClick={(e) => onAnchorClick(e, "contact")}
-                    className="text-[11px]"
+                    className="relative text-xs before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-['']"
                   >
                     Start a conversation
                   </Button>
@@ -306,7 +306,7 @@ export function Hero() {
                 delay={1.5}
                 className="border-border flex items-center gap-6 border-t pt-3"
               >
-                <p className="text-muted hidden shrink-0 items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase md:flex">
+                <p className="text-muted hidden shrink-0 items-center gap-2 font-mono text-xs tracking-[0.22em] uppercase md:flex">
                   Scroll to discover
                   <ChevronDown
                     aria-hidden

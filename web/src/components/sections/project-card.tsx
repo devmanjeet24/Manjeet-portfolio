@@ -100,7 +100,7 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
       <div className={cn("space-y-5 md:col-span-5", reversed && "md:order-1")}>
         <motion.div
           variants={rise}
-          className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase"
+          className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.22em] uppercase"
         >
           <span className="text-accent">[{label}]</span>
           <span className="text-muted">{project.year}</span>
@@ -174,7 +174,7 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
           <Link
             href={href}
             aria-label={`${project.title}: learn more`}
-            className="group/link text-muted hover:text-accent inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
+            className="group/link text-muted hover:text-accent relative inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-['']"
           >
             <span className="link-sweep">Learn more</span>
             <span

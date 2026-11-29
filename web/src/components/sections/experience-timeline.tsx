@@ -32,7 +32,8 @@ function buildGeometry(container: HTMLElement): Geometry | null {
 
   const w = container.clientWidth;
   const h = container.clientHeight;
-  const compact = w < COMPACT_BELOW;
+  // One entry would leave half the row empty, so it also uses the one-column layout.
+  const compact = w < COMPACT_BELOW || rows.length === 1;
   const cx = compact ? 12 : w / 2;
   const dots = rows.map((row, i) => ({
     x: compact ? cx : cx + (i % 2 === 0 ? -AMPLITUDE : AMPLITUDE),
@@ -211,9 +212,15 @@ export function ExperienceTimeline({ items }: { items: readonly ExperienceItem[]
           <li
             key={`${item.company}-${item.period}`}
             data-exp-row
-            className="pl-10 lg:grid lg:grid-cols-2 lg:pl-0"
+            className={cn("pl-10", items.length > 1 && "lg:grid lg:grid-cols-2 lg:pl-0")}
           >
-            <TimelineCard item={item} index={i} reached={i < reached} compact={compact} />
+            <TimelineCard
+              item={item}
+              index={i}
+              reached={i < reached}
+              compact={compact}
+              stacked={items.length === 1}
+            />
           </li>
         ))}
       </ol>

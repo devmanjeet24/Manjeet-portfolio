@@ -25,7 +25,7 @@ export function FooterMeta({ name }: { name: string }) {
   const year = useSyncExternalStore(noop, getYear, () => "");
 
   return (
-    <div className="text-muted space-y-1 font-mono text-[11px] tracking-[0.14em] uppercase">
+    <div className="text-muted space-y-1 font-mono text-xs tracking-[0.14em] uppercase">
       <p>
         &copy; {year} {name}
       </p>

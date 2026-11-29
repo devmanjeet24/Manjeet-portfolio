@@ -82,7 +82,7 @@ export function SkillCard({ name, iconKey, category, highlight }: SkillCardProps
         iconKey={iconKey}
         className="text-muted relative size-9 transition-colors duration-300 group-hover:text-[var(--brand)] group-focus-visible:text-[var(--brand)] md:size-10"
       />
-      <span className="text-foreground/85 relative text-center font-mono text-[10px] leading-tight tracking-[0.14em] uppercase md:text-[11px]">
+      <span className="text-foreground/85 relative text-center font-mono text-xs leading-tight tracking-[0.14em] uppercase md:text-xs">
         {name}
       </span>
 
@@ -90,7 +90,7 @@ export function SkillCard({ name, iconKey, category, highlight }: SkillCardProps
       <span
         id={tooltipId}
         role="tooltip"
-        className="border-border-strong bg-background text-foreground pointer-events-none absolute -top-2 left-1/2 z-20 -translate-x-1/2 -translate-y-full rounded-lg border px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap uppercase opacity-0 shadow-lg shadow-black/20 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="border-border-strong bg-background text-foreground pointer-events-none absolute -top-2 left-1/2 z-20 -translate-x-1/2 -translate-y-full rounded-lg border px-3 py-1.5 font-mono text-xs tracking-[0.14em] whitespace-nowrap uppercase opacity-0 shadow-lg shadow-black/20 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
       >
         {name}
         <span className="text-muted"> · {category}</span>

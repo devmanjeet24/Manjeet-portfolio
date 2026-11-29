@@ -14,7 +14,7 @@ const base =
   "peer border-border bg-surface-glass text-foreground block w-full rounded-2xl border px-4 pt-6 pb-2 text-base outline-none backdrop-blur-md transition-colors duration-200 placeholder-transparent hover:border-border-strong focus:border-accent";
 
 const labelBase =
-  "text-muted pointer-events-none absolute left-4 top-[1.05rem] origin-left font-mono text-[11px] tracking-[0.14em] uppercase transition-all duration-200 " +
+  "text-muted pointer-events-none absolute left-4 top-[1.05rem] origin-left font-mono text-xs tracking-[0.14em] uppercase transition-all duration-200 " +
   "peer-focus:top-2 peer-focus:text-[9px] peer-focus:text-accent " +
   "peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[9px]";
 
@@ -105,7 +105,7 @@ export function FloatingTextarea({
           <p
             aria-hidden
             className={cn(
-              "text-muted mt-1.5 ml-auto shrink-0 px-1 font-mono text-[10px] tracking-[0.14em]",
+              "text-muted mt-1.5 ml-auto shrink-0 px-1 font-mono text-xs tracking-[0.14em]",
               count > maxCount && "text-red-600 dark:text-red-400",
             )}
           >

@@ -36,7 +36,7 @@ export function CodeBlock({ code, filename, label, className }: CodeBlockProps) 
       )}
     >
       <figcaption className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
-        <span className="flex min-w-0 items-center gap-3 font-mono text-[11px] tracking-[0.14em] uppercase">
+        <span className="flex min-w-0 items-center gap-3 font-mono text-xs tracking-[0.14em] uppercase">
           <span aria-hidden className="flex gap-1.5">
             <span className="size-2 rounded-full bg-white/20" />
             <span className="size-2 rounded-full bg-white/20" />
@@ -48,7 +48,7 @@ export function CodeBlock({ code, filename, label, className }: CodeBlockProps) 
         <button
           type="button"
           onClick={copy}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-white/70 uppercase transition-colors hover:border-white/40 hover:text-white"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 font-mono text-xs tracking-[0.14em] text-white/70 uppercase transition-colors hover:border-white/40 hover:text-white"
         >
           {copied ? (
             <Check aria-hidden className="size-3.5 text-emerald-400" />

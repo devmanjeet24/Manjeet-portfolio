@@ -59,7 +59,7 @@ export function SectionLabel({
       whileInView="show"
       viewport={VIEWPORT}
       className={cn(
-        "text-muted flex items-center font-mono text-[11px] leading-none tracking-[0.22em] uppercase",
+        "text-muted flex items-center font-mono text-xs leading-none tracking-[0.22em] uppercase",
         className,
       )}
       {...props}

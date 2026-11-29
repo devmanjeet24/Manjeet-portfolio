@@ -17,7 +17,7 @@ export function ChatMarkdown({ text }: { text: string }) {
           return (
             <pre
               key={i}
-              className="border-border bg-background/70 overflow-x-auto rounded-xl border p-3 font-mono text-[11px]"
+              className="border-border bg-background/70 overflow-x-auto rounded-xl border p-3 font-mono text-xs"
             >
               <code>{inner}</code>
             </pre>
@@ -54,10 +54,7 @@ function renderInline(text: string): ReactNode[] {
     if (!token) return null;
     if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
       return (
-        <code
-          key={i}
-          className="bg-foreground/8 rounded px-1 py-0.5 font-mono text-[11px]"
-        >
+        <code key={i} className="bg-foreground/8 rounded px-1 py-0.5 font-mono text-xs">
           {token.slice(1, -1)}
         </code>
       );
