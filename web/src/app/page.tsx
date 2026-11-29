@@ -1,0 +1,49 @@
+import { Hero } from "@/components/hero/hero";
+import { Preloader } from "@/components/layout/preloader";
+import { About } from "@/components/sections/about";
+import { AiProjects } from "@/components/sections/ai-projects";
+import { Contact } from "@/components/sections/contact";
+import { Experience } from "@/components/sections/experience";
+import { Projects } from "@/components/sections/projects";
+import { Resume } from "@/components/sections/resume";
+import { Skills } from "@/components/sections/skills";
+import { SectionPlaceholder } from "@/components/sections/section-placeholder";
+import { SECTIONS } from "@/data/navigation";
+
+/** Sections that already have a real component; the rest are still placeholders. */
+const BUILT = new Set([
+  "home",
+  "about",
+  "skills",
+  "projects",
+  "ai",
+  "experience",
+  "resume",
+  "contact",
+]);
+
+export default function Home() {
+  return (
+    <main id="main">
+      <Preloader />
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <AiProjects />
+      <Experience />
+      <Resume />
+      <Contact />
+      {SECTIONS.map(({ id, label }, i) =>
+        BUILT.has(id) ? null : (
+          <SectionPlaceholder
+            key={id}
+            id={id}
+            index={String(i + 1).padStart(2, "0")}
+            label={label}
+          />
+        ),
+      )}
+    </main>
+  );
+}
