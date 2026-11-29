@@ -44,7 +44,7 @@ export function Contact() {
             </p>
 
             <div className="space-y-3">
-              <p className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
+              <p className="text-accent font-mono text-[13px] tracking-[0.22em] uppercase">
                 Email
               </p>
               <CopyEmail email={profile.email} />
@@ -71,7 +71,7 @@ export function Contact() {
               ))}
             </ul>
 
-            <p className="text-muted flex items-center gap-3 font-mono text-xs tracking-[0.14em] uppercase">
+            <p className="text-muted flex items-center gap-3 font-mono text-[13px] tracking-[0.14em] uppercase">
               <span aria-hidden className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400/70" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />

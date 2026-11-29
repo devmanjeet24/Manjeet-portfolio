@@ -42,7 +42,7 @@ function ChatPrompt() {
       <p
         role="status"
         aria-live="polite"
-        className="text-muted mt-4 min-h-5 font-mono text-xs tracking-[0.14em] uppercase"
+        className="text-muted mt-4 min-h-5 font-mono text-[13px] tracking-[0.14em] uppercase"
       >
         {unavailable ? "The assistant is not available yet. Check back soon." : ""}
       </p>

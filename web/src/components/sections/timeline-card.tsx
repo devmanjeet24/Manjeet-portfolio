@@ -65,7 +65,7 @@ export function TimelineCard({
       />
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
+        <p className="text-accent font-mono text-[13px] tracking-[0.22em] uppercase">
           {item.period}
         </p>
         <Badge variant={item.current ? "accent" : "outline"}>{item.kind}</Badge>
@@ -74,7 +74,7 @@ export function TimelineCard({
       <h3 className="font-display mt-4 text-3xl leading-tight tracking-tight md:text-4xl">
         {item.company}
       </h3>
-      <p className="text-muted mt-1 font-mono text-xs tracking-[0.14em] uppercase">
+      <p className="text-muted mt-1 font-mono text-[13px] tracking-[0.14em] uppercase">
         {item.role}
         {item.location ? ` · ${item.location}` : ""}
       </p>

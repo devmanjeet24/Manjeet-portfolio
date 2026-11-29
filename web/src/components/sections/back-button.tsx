@@ -10,7 +10,7 @@ export function BackButton({ className }: { className?: string }) {
     <Link
       href="/#projects"
       className={cn(
-        "group text-muted hover:text-foreground inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors",
+        "group text-muted hover:text-foreground inline-flex items-center gap-2 font-mono text-[13px] tracking-[0.14em] uppercase transition-colors",
         className,
       )}
     >

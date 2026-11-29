@@ -62,7 +62,7 @@ function SuccessPanel({
       <button
         type="button"
         onClick={onReset}
-        className="text-muted hover:text-accent font-mono text-xs tracking-[0.14em] uppercase underline-offset-4 transition-colors hover:underline"
+        className="text-muted hover:text-accent font-mono text-[13px] tracking-[0.14em] uppercase underline-offset-4 transition-colors hover:underline"
       >
         Send another message
       </button>

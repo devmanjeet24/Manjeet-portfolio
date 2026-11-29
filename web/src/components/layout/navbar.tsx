@@ -85,7 +85,7 @@ export function Navbar() {
                     onClick={(e) => onAnchorClick(e, id)}
                     aria-current={active ? "location" : undefined}
                     className={cn(
-                      "relative block rounded-full px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors",
+                      "relative block rounded-full px-4 py-2 font-mono text-[13px] tracking-[0.14em] uppercase transition-colors",
                       active ? "text-foreground" : "text-muted hover:text-foreground",
                     )}
                   >

@@ -74,7 +74,7 @@ export function Projects() {
               <span className="font-display text-5xl leading-none tracking-tight">
                 {pad(visible.length)}
               </span>
-              <span className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
+              <span className="text-muted font-mono text-[13px] tracking-[0.22em] uppercase">
                 {visible.length === 1 ? "project" : "projects"}
               </span>
             </p>
@@ -97,7 +97,7 @@ export function Projects() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search projects"
-                className="border-border bg-surface-glass placeholder:text-muted focus:border-accent h-11 w-full rounded-full border pr-10 pl-11 font-mono text-xs tracking-[0.14em] uppercase outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="border-border bg-surface-glass placeholder:text-muted focus:border-accent h-11 w-full rounded-full border pr-10 pl-11 font-mono text-[13px] tracking-[0.14em] uppercase outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {query ? (
                 <button

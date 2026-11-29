@@ -20,7 +20,7 @@ export function Toast({ message, show }: { message: string; show: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="border-border-strong bg-background/90 flex items-center gap-2 rounded-full border px-5 py-3 font-mono text-xs tracking-[0.14em] uppercase shadow-lg shadow-black/20 backdrop-blur-xl"
+            className="border-border-strong bg-background/90 flex items-center gap-2 rounded-full border px-5 py-3 font-mono text-[13px] tracking-[0.14em] uppercase shadow-lg shadow-black/20 backdrop-blur-xl"
           >
             <Check aria-hidden className="text-accent size-4" />
             {message}

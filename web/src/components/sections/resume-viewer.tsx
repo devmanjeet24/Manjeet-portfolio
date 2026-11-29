@@ -19,7 +19,7 @@ export function ResumeViewer({ open, onClose }: ResumeViewerProps) {
   useModal({ open, onClose, containerRef: dialogRef, initialFocusRef: closeRef });
 
   const tools =
-    "inline-flex h-9 items-center gap-2 rounded-full border border-white/15 px-4 font-mono text-xs tracking-[0.14em] text-white/80 uppercase transition-colors hover:border-white/40 hover:text-white";
+    "inline-flex h-9 items-center gap-2 rounded-full border border-white/15 px-4 font-mono text-[13px] tracking-[0.14em] text-white/80 uppercase transition-colors hover:border-white/40 hover:text-white";
 
   return (
     <AnimatePresence>
@@ -44,7 +44,7 @@ export function ResumeViewer({ open, onClose }: ResumeViewerProps) {
             className="flex h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#161618]"
           >
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
-              <p className="font-mono text-xs tracking-[0.22em] text-white/70 uppercase">
+              <p className="font-mono text-[13px] tracking-[0.22em] text-white/70 uppercase">
                 Resume
               </p>
               <div className="flex items-center gap-2">

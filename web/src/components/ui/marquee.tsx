@@ -52,7 +52,7 @@ export function Marquee({
         "overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]",
         large
           ? "font-display text-foreground/80 text-4xl tracking-tight md:text-5xl"
-          : "text-muted font-mono text-xs tracking-[0.22em] uppercase",
+          : "text-muted font-mono text-[13px] tracking-[0.22em] uppercase",
         pauseOnHover && "marquee-pausable",
         className,
       )}

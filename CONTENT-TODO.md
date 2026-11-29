@@ -252,6 +252,14 @@ Result: no console errors, no horizontal overflow, light theme and mobile chat l
 - [x] Tiny text: every `text-[10px]` and `text-[11px]` is now `text-xs` (12px). Contrast of the muted grey checked: fine
 - [x] Resume added to the navbar and highlights on its own
 
+### Second pass (2026-11-29)
+- [x] Navbar overflowed at 768px after Resume was added: hamburger menu now shows up to 1024px
+- [x] Mobile menu label no longer hides under the header pill; the menu scrolls on short screens
+- [x] Preloader capped at 2.5s (was 4.5s; the portrait waits for WebGL, slow on software rendering). Repeat visits skip it
+- [x] Mono labels raised from 12px to 13px (chat, code blocks, badges and the About caption stay at 12px)
+- [x] Experience intro reworded: "Where I have worked and studied so far, newest first."
+- [ ] Preloader length on a real GPU / phone is unverified: check it on your own devices
+
 ### Design: still open
 - [ ] Projects cards use gradient mock screenshots: replace with real screenshots when projects are real
 - [ ] All sections share one layout; one section with a different rhythm (numbers strip or quote) would add pace

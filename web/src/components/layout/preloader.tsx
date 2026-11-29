@@ -16,7 +16,7 @@ import { useSmoothScroll } from "./smooth-scroll-provider";
 /** Never shorter than this (no flash on fast loads)… */
 const MIN_MS = 1400;
 /** …and never longer, even if the portrait is slow or WebGL is missing. */
-const MAX_MS = 4500;
+const MAX_MS = 2500;
 
 type Phase = "loading" | "exit" | "gone";
 

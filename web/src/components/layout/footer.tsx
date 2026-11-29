@@ -22,7 +22,7 @@ export function Footer() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-sweep text-muted hover:text-foreground group relative inline-flex items-center gap-1 font-mono text-xs tracking-[0.14em] uppercase transition-colors before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-['']"
+                className="link-sweep text-muted hover:text-foreground group relative inline-flex items-center gap-1 font-mono text-[13px] tracking-[0.14em] uppercase transition-colors before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-['']"
               >
                 {label}
                 <ArrowUpRight

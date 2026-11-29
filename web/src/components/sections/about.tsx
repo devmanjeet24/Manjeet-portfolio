@@ -31,7 +31,7 @@ function Stat({ label, children }: { label: string; children: React.ReactNode })
   return (
     <motion.div variants={item}>
       <Card className="flex h-full flex-col-reverse justify-end gap-2 p-5">
-        <dt className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
+        <dt className="text-muted font-mono text-[13px] tracking-[0.22em] uppercase">
           {label}
         </dt>
         <dd className="font-display text-5xl leading-none tracking-tight md:text-6xl">
@@ -130,19 +130,19 @@ export function About() {
               <Card className="space-y-4 p-5">
                 <div className="flex items-center gap-2.5">
                   <LiveDot />
-                  <p className="text-muted font-mono text-xs tracking-[0.22em] uppercase">
+                  <p className="text-muted font-mono text-[13px] tracking-[0.22em] uppercase">
                     Currently
                   </p>
                 </div>
                 <dl className="space-y-3 text-sm leading-relaxed">
                   <div>
-                    <dt className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
+                    <dt className="text-accent font-mono text-[13px] tracking-[0.22em] uppercase">
                       Building
                     </dt>
                     <dd className="mt-1">{profile.currently.building}</dd>
                   </div>
                   <div>
-                    <dt className="text-accent font-mono text-xs tracking-[0.22em] uppercase">
+                    <dt className="text-accent font-mono text-[13px] tracking-[0.22em] uppercase">
                       Learning
                     </dt>
                     <dd className="mt-1">{profile.currently.learning}</dd>

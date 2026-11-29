@@ -24,7 +24,7 @@ export function Experience() {
             className="text-5xl md:text-7xl lg:text-8xl"
           />
           <p className="text-muted max-w-xl text-base leading-relaxed md:text-lg">
-            Jobs, internships, client work and projects I took on myself, newest first.
+            Where I have worked and studied so far, newest first.
           </p>
         </div>
 

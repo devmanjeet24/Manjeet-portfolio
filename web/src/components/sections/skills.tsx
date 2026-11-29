@@ -86,7 +86,7 @@ export function Skills() {
                   aria-pressed={selected}
                   onClick={() => setActive(chip.id)}
                   className={cn(
-                    "relative inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-300",
+                    "relative inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[13px] tracking-[0.14em] uppercase transition-colors duration-300",
                     selected
                       ? "text-background border-transparent"
                       : "border-border text-muted hover:border-border-strong hover:text-foreground",
