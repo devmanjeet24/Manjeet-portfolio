@@ -37,6 +37,13 @@ export const metadata: Metadata = {
   title: "Manjeet Singh | AI Full-Stack Developer",
   description:
     "Portfolio of Manjeet Singh, an AI full-stack developer from Delhi building web and mobile apps with React, Node.js, Supabase and RAG.",
+  openGraph: {
+    type: "website",
+    title: "Manjeet Singh | AI Full-Stack Developer",
+    description:
+      "AI full-stack developer from Delhi building web and mobile apps with React, Node.js, Supabase and RAG.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

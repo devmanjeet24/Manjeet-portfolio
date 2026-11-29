@@ -466,6 +466,10 @@ export function ChatPanel({
               )}
             </div>
           </form>
+          <p className="text-muted bg-surface/80 px-4 pb-2 text-center text-[11px] leading-snug">
+            Messages are stored to improve answers. Please do not share personal or
+            sensitive details.
+          </p>
         </motion.section>
       ) : null}
     </AnimatePresence>

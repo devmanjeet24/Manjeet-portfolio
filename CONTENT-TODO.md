@@ -87,15 +87,15 @@ rate limit, structured logging, Dockerfile, 31 tests.
 - [ ] Decide the model for production. `claude-opus-5-5` is the default but a smaller model is cheaper and
       plenty for short answers (`LLM_MODEL`)
 
-### A3. Site-wide SEO and polish files (none exist yet)
-- [ ] Favicon and app icons (replace `src/app/favicon.ico`; add `icon.png` / `apple-icon.png` if wanted)
-- [ ] Social share image (Open Graph / Twitter card) for the home page. Project pages only
-      get one if the project has an `image`
-- [ ] `src/app/robots.ts` and `src/app/sitemap.ts` (not created yet)
-- [ ] Final site title and description in `src/app/layout.tsx` (currently "Manjeet Singh" and
-      "Portfolio of Manjeet Singh, full-stack developer.")
-- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real address. Without it canonical and share URLs
-      point to `http://localhost:3000`
+### A3. Site-wide SEO and polish files (done 2026-11-29, one item left)
+- [x] Favicon: generated `src/app/icon.tsx` (an "M" on dark); the default `favicon.ico` was removed.
+      Swap it for a designed icon later if you want one
+- [x] Social share image: `src/app/opengraph-image.tsx` (name, role, location), plus Open Graph and
+      Twitter card metadata in `layout.tsx`
+- [x] `src/app/robots.ts` and `src/app/sitemap.ts` (sitemap lists `/`, `/projects` and every project slug)
+- [x] Site title and description set
+- [ ] Set `NEXT_PUBLIC_SITE_URL=https://devmanjeet.in` on Vercel. Without it canonical, sitemap and share
+      URLs point to `http://localhost:3000`
 
 ### A4. Analytics (optional)
 - [ ] `trackEvent("resume_download" | "resume_view")` in `src/lib/analytics.ts` does nothing yet.
@@ -125,6 +125,12 @@ details the owner gave in chat.
       **Run `python -m scripts.ingest` once the API env is set** (nothing is ingested yet)
 
 ### Still to do (needs the owner)
+- [ ] **Resume rewrite (owner, deferred).** Show at most 3 projects on the resume (the owner has 5 to 6 in
+      total). Also edit the "Available for freelance projects" line and the "Univrsity"/"Shubharti" typos.
+      Then replace `web/public/resume.pdf` and re-run `web/scripts/prepare-resume-preview.py`; the preview
+      image needs a new file name (Next caches images by URL)
+- [ ] **Projects: the owner has 5 to 6 real projects**, not 2. The site should show all of them. Needs per
+      project the details listed below; then set `stats.projectsShipped` in `profile.ts` to the real count
 - [ ] **Projects** (`projects.ts`, 5 entries) are still placeholders (fake titles, `your-username` links,
       "Docs Search"). Owner is still building them. Two real ones exist on the resume:
       *AI Meet-Tracker* and *Travel Agent Platform* (both have source-code links on the resume; ask for them).
@@ -153,9 +159,9 @@ well-lit, face-forward photo (1500px+) would still look sharper.
       `PORTRAIT_FADE_BOTTOM` in `web/src/lib/portrait-config.ts` if needed
 
 ### Contact (`components/sections/contact.tsx`, `app/api/contact/route.ts`)
-- [ ] **Make the form work.** Resend account + `RESEND_API_KEY`, `CONTACT_TO_EMAIL` in `web/.env.local` and on Vercel
-- [ ] Verify your domain in Resend for your own sender (`CONTACT_FROM_EMAIL`)
-- [ ] After setting the keys, send yourself a real message and check inbox and spam
+- [x] Works locally (2026-11-29): Resend key in `web/.env.local`, domain `devmanjeet.in` verified in Resend
+      (DKIM, SPF as 2 CNAMEs, DMARC in Namecheap BasicDNS), `CONTACT_FROM_EMAIL` set, test mail received
+- [ ] Put `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` on Vercel too
 - [ ] Rate limit is in memory per instance (speed bump, not a hard cap)
 
 ### Chat assistant knowledge base
@@ -168,9 +174,7 @@ well-lit, face-forward photo (1500px+) would still look sharper.
 ## Part C: Before launch
 
 ### Remove temporary things
-- [ ] Delete the `/design-test` page (`web/src/app/design-test/`)
-- [ ] Delete the `/portrait-test` page (`web/src/app/portrait-test/` and
-      `web/src/components/hero/portrait-test-view.tsx`)
+- [x] `/design-test` and `/portrait-test` (and `portrait-test-view.tsx`) deleted on 2026-11-29
 - [ ] The dev-only switches `/?debug=1`, `&minfps=500` and `?webgl=off` are already ignored in
       production builds (checked). Remove the code only if you want it gone
 - [ ] Remove the original photo in `web/scripts/source/portrait-original.png` if you do not want
@@ -179,7 +183,12 @@ well-lit, face-forward photo (1500px+) would still look sharper.
 ### Deploy
 - [ ] Web on Vercel, API on Render. Set the env vars from `web/.env.example`
       on Vercel, plus `NEXT_PUBLIC_SITE_URL`
-- [ ] Connect the real domain; then set `NEXT_PUBLIC_SITE_URL` and verify the domain in Resend
+- [ ] Connect `devmanjeet.in` to the new Vercel project. First remove the domain from the OLD portfolio
+      (Netlify and/or Vercel; the Namecheap `@` and `www` records already point to Vercel). Keep the Namecheap
+      `send`, `rsend`, `resend._domainkey` and `_dmarc` records: they are for Resend
+- [ ] On Render set `APP_ENV=production`, `TRUST_PROXY_HEADERS=true`, a real `IP_HASH_SALT`,
+      `ALLOWED_ORIGINS=https://devmanjeet.in`; fix the `numpy==2.5.5` pin (needs Python 3.12+) or use Python 3.13
+- [ ] Chat privacy line added to the chat panel (messages are stored); add a short privacy note on the site if wanted
 
 ### Git
 - [ ] All work so far is committed on the local `dev` branch. Check what is not on GitHub yet
