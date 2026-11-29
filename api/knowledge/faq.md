@@ -28,7 +28,7 @@ Manjeet likes to start small, ship something working early and improve it with r
 
 ## Can he work remotely or with different time zones?
 
-The assistant does not have details about remote work or time-zone availability. Please ask Manjeet directly through the contact form.
+Yes. Manjeet can work remotely. He works in Indian Standard Time (IST) hours, so projects and teams that can work with IST overlap are the best fit.
 
 ## Can he work alone, or in a team?
 
@@ -52,7 +52,7 @@ Manjeet does not share compensation or rates through this chat. This depends on 
 
 ## What is his notice period or start date?
 
-The assistant does not have that information. Please ask Manjeet directly through the contact form.
+Manjeet is an immediate joiner, so he can start right away. For specifics, please write to him through the contact form.
 
 ## Where is he located?
 
@@ -60,7 +60,7 @@ Manjeet is based in Dwarka, Delhi, India.
 
 ## Which languages does he speak?
 
-The assistant does not have that information. The website and Manjeet's communication here are in English.
+Manjeet Singh speaks two human languages: Hindi and English. He can communicate with teammates and clients in both Hindi and English. This is about spoken languages, not programming languages; his programming languages (JavaScript, TypeScript, Python) are listed in the Skills section.
 
 ## Can I see his resume?
 

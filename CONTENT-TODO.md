@@ -11,6 +11,8 @@ copy. Any new dummy content that gets added must be logged in the register in Pa
 
 ---
 
+**Chat backend status (2026-11-29):** Neon project created (Singapore), migration applied (dim 1536), OpenAI keys in `api/.env`, 45 knowledge passages ingested, `RAG_MAX_DISTANCE=0.80` tuned (relevant 0.34-0.64, off-topic 0.89+), 10/10 sample questions retrieved and answered correctly. Still open: browser end-to-end test, Gemini switch later (LLM only: change `LLM_PROVIDER`; keep embeddings on OpenAI), `requirements.txt` pins `numpy==2.5.5` (needs Python 3.12+; local venv is 3.11), production env vars, Render deploy.
+
 ## Deferred setup (do after frontend is complete)
 
 We are finishing **frontend + backend code** first. Do **not** block on these until the UI is done.
@@ -139,8 +141,7 @@ details the owner gave in chat.
 - [ ] The resume PDF says "Available for freelance projects". The site avoids that wording, so consider
       editing the PDF summary line to a neutral one
 - [ ] Resume spells the first university "Shubharti"; the data uses the official "Subharti". Confirm
-- [ ] Facts the chatbot does not know (it says "ask Manjeet"): remote / time zone availability,
-      languages spoken, notice period, certifications. Add to `api/knowledge/faq.md` if you want it to answer
+- [x] FAQ answered (2026-11-29): remote work in IST hours, Hindi + English, immediate joiner. Certifications: none listed
 - [ ] Twitter/X link is set. Remove it from `socials` in `profile.ts` if you do not use that account
 - [ ] `level` on skills was dropped (unused). `featured` on projects is still unused
 
