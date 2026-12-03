@@ -27,6 +27,7 @@ export const SECTIONS: readonly PageSection[] = [
   { id: "about", label: "About", navId: "about" },
   { id: "skills", label: "Skills", navId: "skills" },
   { id: "projects", label: "Projects", navId: "projects" },
+  { id: "process", label: "Process", navId: "projects" },
   { id: "ai", label: "AI Projects", navId: "projects" },
   { id: "experience", label: "Experience", navId: "experience" },
   { id: "resume", label: "Resume", navId: "resume" },

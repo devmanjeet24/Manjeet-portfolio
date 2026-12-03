@@ -573,6 +573,109 @@ html[data-preloader="skip"] .preloader {
   animation-delay: 0.85s;
 }
 
+/* ---------- Process section (pinned scrollytelling) ---------- */
+:root {
+  --process-1: #d9743a;
+  --process-2: #7c5cdc;
+  --process-3: #3b6fe0;
+  --process-4: #1f9d68;
+}
+.dark {
+  --process-1: #e8a87c;
+  --process-2: #a78bfa;
+  --process-3: #7aa7ff;
+  --process-4: #6fd3a0;
+}
+.pc-text {
+  color: var(--chapter);
+}
+.pc-solid {
+  background: var(--chapter);
+}
+.pc-bg {
+  background: color-mix(in srgb, var(--chapter) 16%, transparent);
+}
+.pc-border {
+  border-color: color-mix(in srgb, var(--chapter) 45%, transparent);
+}
+.ghost-number {
+  color: transparent;
+  -webkit-text-stroke: 1.5px
+    color-mix(in srgb, var(--chapter, var(--accent)) 70%, transparent);
+}
+.process-stage {
+  aspect-ratio: 1 / 1;
+}
+@media (min-width: 640px) {
+  .process-stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+.process-numroll,
+.process-rail {
+  display: none;
+}
+/* Desktop with motion: one viewport tall, chapters stacked on top of each other. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .process-section {
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    padding-top: 7rem;
+    padding-bottom: 2rem;
+  }
+  .process-body {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    position: relative;
+  }
+  .process-chapters {
+    --num-size: clamp(5rem, 15vh, 9.5rem);
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    margin-top: 1.5rem;
+  }
+  .process-chapter {
+    position: absolute;
+    inset: 0;
+    align-items: center;
+  }
+  .process-chapter:not(:first-child) {
+    visibility: hidden;
+  }
+  .process-text {
+    align-self: start;
+    padding-top: calc(var(--num-size) + 1.25rem);
+  }
+  .process-num {
+    display: none;
+  }
+  .process-stage-wrap {
+    height: 100%;
+  }
+  .process-stage {
+    height: 100%;
+    max-height: 34rem;
+    aspect-ratio: auto;
+  }
+  .process-numroll {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1em;
+    overflow: hidden;
+    line-height: 1;
+    font-size: var(--num-size);
+  }
+  .process-rail {
+    display: flex;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

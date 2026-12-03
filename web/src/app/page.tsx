@@ -4,6 +4,7 @@ import { About } from "@/components/sections/about";
 import { AiProjects } from "@/components/sections/ai-projects";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
+import { Process } from "@/components/sections/process/process";
 import { Projects } from "@/components/sections/projects";
 import { Resume } from "@/components/sections/resume";
 import { Skills } from "@/components/sections/skills";
@@ -16,6 +17,7 @@ const BUILT = new Set([
   "about",
   "skills",
   "projects",
+  "process",
   "ai",
   "experience",
   "resume",
@@ -30,6 +32,7 @@ export default function Home() {
       <About />
       <Skills />
       <Projects />
+      <Process />
       <AiProjects />
       <Experience />
       <Resume />

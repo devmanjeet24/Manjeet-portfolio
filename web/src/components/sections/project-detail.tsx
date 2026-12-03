@@ -73,7 +73,8 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="space-y-6 lg:col-span-8">
               <SectionLabel>
-                Project{project.mern ? " / MERN stack" : ""} / {project.category}
+                {project.origin === "work" ? "Work project" : "Personal project"}
+                {project.mern ? " / MERN stack" : ""} / {project.category}
               </SectionLabel>
               <MaskedHeading
                 as="h1"

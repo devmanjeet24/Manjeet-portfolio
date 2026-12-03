@@ -38,7 +38,7 @@ export function Resume() {
       <SectionDivider />
       <Container size="wide" className="space-y-14 md:space-y-20">
         <div className="space-y-6">
-          <SectionLabel index="07">Resume</SectionLabel>
+          <SectionLabel index="08">Resume</SectionLabel>
           <MaskedHeading
             id="resume-heading"
             before="The short"

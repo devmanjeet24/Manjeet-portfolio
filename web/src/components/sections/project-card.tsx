@@ -104,6 +104,15 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
         >
           <span className="text-accent">[{label}]</span>
           <span className="text-muted">{project.year}</span>
+          <Badge
+            title={
+              project.origin === "work"
+                ? "Built for a job or a client"
+                : "Built on my own"
+            }
+          >
+            {project.origin === "work" ? "Work" : "Personal"}
+          </Badge>
           {project.mern ? (
             <Badge
               variant="accent"

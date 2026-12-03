@@ -8,7 +8,8 @@ import { Container } from "@/components/ui/container";
 import { FilterChips } from "@/components/ui/filter-chips";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { SectionLabel } from "@/components/ui/section-label";
-import { projects, type ProjectKind } from "@/data/projects";
+import { SegmentedToggle } from "@/components/ui/segmented-toggle";
+import { projects, type ProjectKind, type ProjectOrigin } from "@/data/projects";
 import { ProjectCard, projectItemVariants } from "./project-card";
 import { SectionDivider } from "@/components/ui/section-divider";
 import { VIEWPORT } from "@/lib/motion";
@@ -22,15 +23,35 @@ const CHIPS: readonly { id: Filter; label: string }[] = [
   { id: "ai", label: "AI" },
 ];
 
+const ORIGIN_NOTE: Record<ProjectOrigin, string> = {
+  personal: "Projects I built on my own, for learning and side ideas.",
+  work: "Projects built as part of my job or for clients. Details are kept general.",
+};
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
+const ORIGIN_OPTIONS: readonly { id: ProjectOrigin; label: string; count: number }[] = [
+  {
+    id: "personal",
+    label: "Personal",
+    count: projects.filter((p) => p.origin === "personal").length,
+  },
+  {
+    id: "work",
+    label: "Work",
+    count: projects.filter((p) => p.origin === "work").length,
+  },
+];
+
 export function Projects() {
+  const [origin, setOrigin] = useState<ProjectOrigin>("personal");
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects
+      .filter((project) => project.origin === origin)
       .map((project, index) => ({ project, number: index + 1 }))
       .filter(({ project }) => filter === "all" || project.kinds.includes(filter))
       .filter(
@@ -42,7 +63,7 @@ export function Projects() {
             .toLowerCase()
             .includes(q),
       );
-  }, [filter, query]);
+  }, [origin, filter, query]);
 
   const reset = () => {
     setFilter("all");
@@ -113,6 +134,24 @@ export function Projects() {
           </div>
         </div>
 
+        {/* Personal / Work switch, with a line that says what the current tab holds */}
+        <div className="flex flex-col items-start gap-4">
+          <SegmentedToggle
+            options={ORIGIN_OPTIONS}
+            value={origin}
+            onChange={(id) => {
+              setOrigin(id as ProjectOrigin);
+              setFilter("all");
+              setQuery("");
+            }}
+            groupId="projects-origin"
+            ariaLabel="Show personal or work projects"
+          />
+          <p className="text-muted max-w-xl text-base leading-relaxed">
+            {ORIGIN_NOTE[origin]}
+          </p>
+        </div>
+
         {/* Alternating large rows; they reorder smoothly when the filter changes */}
         <motion.ul layout className="flex flex-col gap-6 md:gap-10">
           <AnimatePresence mode="popLayout">
@@ -135,7 +174,11 @@ export function Projects() {
         {visible.length === 0 ? (
           <div className="border-border flex flex-col items-start gap-4 rounded-3xl border p-8">
             <p className="font-display text-3xl">Nothing matches that.</p>
-            <p className="text-muted">Try another filter or a different word.</p>
+            <p className="text-muted">
+              {query || filter !== "all"
+                ? "Try another filter or a different word."
+                : `There are no ${origin} projects here yet.`}
+            </p>
             <Button variant="secondary" onClick={reset}>
               Show all projects
             </Button>
@@ -144,7 +187,8 @@ export function Projects() {
 
         {/* Screen readers: announce what the filter or search shows */}
         <p className="sr-only" role="status" aria-live="polite">
-          Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
+          Showing {visible.length} {origin}{" "}
+          {visible.length === 1 ? "project" : "projects"}
         </p>
       </Container>
     </section>
