@@ -23,7 +23,7 @@ export function Contact() {
       <SectionDivider />
       <div
         aria-hidden
-        className="bg-accent/10 pointer-events-none absolute -bottom-40 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full blur-[140px]"
+        className="bg-accent/10 pointer-events-none absolute -bottom-28 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full blur-[140px]"
       />
       <Container size="wide" className="relative space-y-14 md:space-y-20">
         <div className="space-y-6">

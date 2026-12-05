@@ -30,11 +30,11 @@ const item: Variants = {
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <motion.div variants={item}>
-      <Card className="flex h-full flex-col-reverse justify-end gap-2 p-5">
-        <dt className="text-muted font-mono text-[13px] tracking-[0.22em] uppercase">
+      <Card className="flex h-full flex-col-reverse justify-end gap-3 p-4 md:p-5">
+        <dt className="text-muted font-mono text-xs tracking-[0.12em] uppercase">
           {label}
         </dt>
-        <dd className="font-display text-5xl leading-none tracking-tight md:text-6xl">
+        <dd className="font-display text-4xl leading-none tracking-tight md:text-5xl">
           {children}
         </dd>
       </Card>
@@ -93,41 +93,8 @@ export function About() {
                 </Button>
               ) : null}
             </div>
-          </div>
-
-          {/* Right: image frame, facts, "Currently" */}
-          <div className="space-y-4 lg:col-span-5">
-            <Reveal>
-              <Parallax offset={18}>
-                <AboutPortrait />
-              </Parallax>
-            </Reveal>
-
-            <motion.dl
-              variants={list}
-              initial="hidden"
-              whileInView="show"
-              viewport={VIEWPORT}
-              className="grid grid-cols-2 gap-3"
-            >
-              <Stat label="Months of experience">
-                <CountUp value={profile.stats.monthsOfExperience} suffix="+" />
-              </Stat>
-              <Stat label="Projects built">
-                <CountUp value={profile.stats.projectsShipped} suffix="+" />
-              </Stat>
-              <Stat label="Technologies">
-                <CountUp value={technologies} />
-              </Stat>
-              <Stat label="Based in">
-                <span className="text-3xl leading-tight md:text-4xl">
-                  {profile.location}
-                </span>
-              </Stat>
-            </motion.dl>
-
-            <Reveal delay={0.1}>
-              <Card className="space-y-4 p-5">
+            <Reveal delay={0.1} className="pt-6">
+              <Card className="max-w-2xl space-y-4 p-5">
                 <div className="flex items-center gap-2.5">
                   <LiveDot />
                   <p className="text-muted font-mono text-[13px] tracking-[0.22em] uppercase">
@@ -150,6 +117,33 @@ export function About() {
                 </dl>
               </Card>
             </Reveal>
+          </div>
+
+          {/* Right: image frame and facts (stays in view while the text scrolls) */}
+          <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
+            <Reveal>
+              <Parallax offset={18}>
+                <AboutPortrait />
+              </Parallax>
+            </Reveal>
+
+            <motion.dl
+              variants={list}
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT}
+              className="grid grid-cols-3 gap-3"
+            >
+              <Stat label="Months of experience">
+                <CountUp value={profile.stats.monthsOfExperience} suffix="+" />
+              </Stat>
+              <Stat label="Projects built">
+                <CountUp value={profile.stats.projectsShipped} suffix="+" />
+              </Stat>
+              <Stat label="Technologies">
+                <CountUp value={technologies} />
+              </Stat>
+            </motion.dl>
           </div>
         </div>
       </Container>

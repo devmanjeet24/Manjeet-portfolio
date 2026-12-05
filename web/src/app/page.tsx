@@ -8,6 +8,7 @@ import { Process } from "@/components/sections/process/process";
 import { Projects } from "@/components/sections/projects";
 import { Resume } from "@/components/sections/resume";
 import { Skills } from "@/components/sections/skills";
+import { Statement } from "@/components/sections/statement";
 import { SectionPlaceholder } from "@/components/sections/section-placeholder";
 import { SECTIONS } from "@/data/navigation";
 
@@ -31,6 +32,7 @@ export default function Home() {
       <Hero />
       <About />
       <Skills />
+      <Statement />
       <Projects />
       <Process />
       <AiProjects />
