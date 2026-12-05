@@ -1,5 +1,6 @@
 /**
- * The "How I build" section: four chapters, in order. Text here is also what screen readers get.
+ * The "How I build" section: four chapters, in order, told through one real example: the chat
+ * assistant on this site. Text here is also what screen readers get.
  */
 
 export type ProcessVisual = "understand" | "design" | "build" | "ship";
@@ -11,9 +12,16 @@ export interface ProcessChapter {
   title: string;
   /** Two short lines. */
   description: string;
-  /** Three short chips. */
-  tech: [string, string, string];
+  /** What this step hands to the next one. */
+  output: string;
+  /** Short, plain list of what I use. */
+  tools: string;
+  /** Small caption on the figure, right side. */
+  caption: string;
 }
+
+export const processIntro =
+  "One real example: how the chat assistant on this site went from an idea to a live feature.";
 
 export const processChapters: readonly ProcessChapter[] = [
   {
@@ -21,31 +29,39 @@ export const processChapters: readonly ProcessChapter[] = [
     number: "01",
     title: "Understand",
     description:
-      "I start with the problem, the people who will use the product and the limits we work within. A short, clear brief beats a long guess.",
-    tech: ["User flows", "Requirements", "Constraints"],
+      "Before any code I write down who it is for, what it must do and what it must not do. Here: answer questions about me, only from facts I wrote myself.",
+    output: "A one-page brief",
+    tools: "Notes, user flows",
+    caption: "brief.md",
   },
   {
     id: "design",
     number: "02",
     title: "Design",
     description:
-      "Architecture, data model and a UI plan, sketched before any code is written, so the build has a clear shape from the first commit.",
-    tech: ["System design", "PostgreSQL schema", "Wireframes"],
+      "Sketch the moving parts and the data before building them. One rule shaped the rest: if nothing in the knowledge base is close enough, say so.",
+    output: "Architecture and schema",
+    tools: "System design, PostgreSQL",
+    caption: "architecture",
   },
   {
     id: "build",
     number: "03",
     title: "Build",
     description:
-      "React and Next.js in front, FastAPI and PostgreSQL behind, with retrieval and language-model features where they actually help.",
-    tech: ["Next.js", "FastAPI", "pgvector"],
+      "Small, readable pieces. Passages come from pgvector by distance, anything too far away is dropped, and the model only sees what is left.",
+    output: "A working feature in the repo",
+    tools: "Next.js, FastAPI, pgvector",
+    caption: "api/app/services/rag.py",
   },
   {
     id: "ship",
     number: "04",
     title: "Ship",
     description:
-      "Deploy to Vercel and Render, keep an eye on logs and errors, then improve the product in small, regular releases.",
-    tech: ["Vercel", "Render", "Iterate"],
+      "Web on Vercel, API on Render. I check a readiness endpoint, not only the home page, then fix what real use shows in small releases.",
+    output: "A live site with a health check",
+    tools: "Vercel, Render, Docker",
+    caption: "GET /health/ready",
   },
 ];
