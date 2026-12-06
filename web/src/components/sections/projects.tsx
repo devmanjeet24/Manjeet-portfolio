@@ -25,7 +25,7 @@ const CHIPS: readonly { id: Filter; label: string }[] = [
 
 const ORIGIN_NOTE: Record<ProjectOrigin, string> = {
   personal: "Projects I built on my own, for learning and side ideas.",
-  work: "Projects built as part of my job or for clients. Details are kept general.",
+  work: "Projects built at work or for clients. The code is private and stays on the client’s GitHub, so there are no source links, and details are kept general.",
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");

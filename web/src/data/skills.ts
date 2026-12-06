@@ -26,6 +26,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "React", iconKey: "react" },
       { name: "Next.js", iconKey: "nextjs" },
       { name: "React Native", iconKey: "react" },
+      { name: "Flutter", iconKey: "flutter" },
+      { name: "Dart", iconKey: "dart" },
       { name: "Expo", iconKey: "expo" },
       { name: "TypeScript", iconKey: "typescript" },
       { name: "JavaScript", iconKey: "javascript" },

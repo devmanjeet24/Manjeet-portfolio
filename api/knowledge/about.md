@@ -10,11 +10,11 @@ Manjeet Singh is an AI full-stack developer based in Dwarka, Delhi, India. He bu
 
 ## Background in short
 
-Manjeet works as a junior full-stack developer at Excellence Technosoft Pvt. Ltd. in Noida, a role he started in March 2026. He is also studying for a Bachelor of Computer Applications (BCA) at Mangalayatan University. Much of what he knows comes from building projects end to end, including AI projects that use embeddings and vector search.
+Manjeet works as a junior full-stack developer at Excellence Technosoft Pvt. Ltd. in Noida, a role he started in March 2026. He is also studying for a Master of Computer Applications (MCA) at Mangalayatan University. Much of what he knows comes from building projects end to end, including AI projects that use embeddings and vector search.
 
 ## What he is working on now
 
-Manjeet is currently building AI-powered applications with RAG, pgvector and Supabase, and is learning FastAPI and deeper backend design alongside his BCA. He is also working on new portfolio projects that will be added to this website.
+Manjeet is currently building AI-powered applications with RAG, pgvector and Supabase, and is learning FastAPI and deeper backend design alongside his MCA. He is also working on new portfolio projects that will be added to this website.
 
 ## Where he is based
 

@@ -8,7 +8,7 @@ Manjeet Singh is an AI full-stack developer. His main tools are React, Next.js, 
 
 ## Frontend
 
-Manjeet works with React.js, Next.js, React Native and Expo, plus Redux, Tailwind CSS and Bootstrap. His languages are JavaScript (ES6+), TypeScript, HTML5 and CSS3.
+Manjeet works with React.js, Next.js, React Native and Expo, and also Flutter (Dart), plus Redux, Tailwind CSS and Bootstrap. His languages are JavaScript (ES6+), TypeScript, HTML5 and CSS3.
 
 ## Backend
 

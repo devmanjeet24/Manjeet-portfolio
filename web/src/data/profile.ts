@@ -60,7 +60,7 @@ export const profile: Profile = {
   longBio: [
     "I'm a full-stack developer based in Delhi, India. I work with React, Next.js, React Native, Node.js and TypeScript, and I like owning a feature from the database to the screen.",
     "Right now I work as a junior full-stack developer on web and mobile products: APIs, authentication, PostgreSQL on Supabase, in-app subscriptions and release workflows. I also integrate OpenAI APIs and build retrieval-augmented generation (RAG) features with embeddings and pgvector.",
-    "I'm studying for a BCA while I work, and most of what I know comes from building things end to end.",
+    "I'm studying for an MCA while I work, and most of what I know comes from building things end to end.",
   ],
   location: "Dwarka, Delhi, India",
   email: "manjeet9871124@gmail.com",
@@ -91,7 +91,7 @@ export const profile: Profile = {
   stats: { monthsOfExperience: 8, projectsShipped: 2 },
   currently: {
     building: "AI-powered apps with RAG, pgvector and Supabase.",
-    learning: "FastAPI and deeper backend design, alongside my BCA.",
+    learning: "FastAPI and deeper backend design, alongside my MCA.",
   },
   resumeHighlights: [
     "Junior full-stack developer: React Native, Expo, Node.js and TypeScript",

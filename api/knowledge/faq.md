@@ -20,7 +20,7 @@ Manjeet's current role is Junior Full-Stack Developer at Excellence Technosoft P
 
 ## What did Manjeet study, and where?
 
-Manjeet completed a Bachelor of Computer Applications (BCA) at Swami Vivekanand Subharti University, Meerut (2021 to 2024), and is pursuing a further BCA at Mangalayatan University, Aligarh (since January 2025).
+Manjeet completed a Bachelor of Computer Applications (BCA) at Swami Vivekanand Subharti University, Meerut (2021 to 2024), and is pursuing a Master of Computer Applications (MCA) at Mangalayatan University, Aligarh (since January 2025).
 
 ## What is his work style?
 

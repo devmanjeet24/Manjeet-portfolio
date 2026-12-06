@@ -18,7 +18,7 @@ export interface Certification {
 export const education: EducationItem[] = [
   {
     institution: "Mangalayatan University, Aligarh",
-    degree: "Bachelor of Computer Applications (BCA)",
+    degree: "Master of Computer Applications (MCA)",
     field: "Computer Applications",
     period: "Jan 2025 - Present",
     description: "Currently pursuing, alongside full-time work.",

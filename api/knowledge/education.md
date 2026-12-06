@@ -4,7 +4,7 @@
 
 ## Degree and where he studied
 
-Manjeet Singh completed a Bachelor of Computer Applications (BCA) at Swami Vivekanand Subharti University in Meerut, Uttar Pradesh, between January 2021 and December 2024. Since January 2025 he has been pursuing a further BCA at Mangalayatan University in Aligarh, Uttar Pradesh, alongside his full-time work.
+Manjeet Singh completed a Bachelor of Computer Applications (BCA) at Swami Vivekanand Subharti University in Meerut, Uttar Pradesh, between January 2021 and December 2024. Since January 2025 he has been pursuing a Master of Computer Applications (MCA) at Mangalayatan University in Aligarh, Uttar Pradesh, alongside his full-time work.
 
 ## Certifications
 
