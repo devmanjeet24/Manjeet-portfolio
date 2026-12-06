@@ -27,7 +27,7 @@ export function Contact() {
       />
       <Container size="wide" className="relative space-y-14 md:space-y-20">
         <div className="space-y-6">
-          <SectionLabel index="09">Contact</SectionLabel>
+          <SectionLabel index="10">Contact</SectionLabel>
           <MaskedHeading
             id="contact-heading"
             before="Let's build something"

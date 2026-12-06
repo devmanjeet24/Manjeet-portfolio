@@ -3,6 +3,7 @@ import { Preloader } from "@/components/layout/preloader";
 import { About } from "@/components/sections/about";
 import { AiProjects } from "@/components/sections/ai-projects";
 import { Contact } from "@/components/sections/contact";
+import { GithubActivity } from "@/components/sections/github-activity";
 import { Experience } from "@/components/sections/experience";
 import { Process } from "@/components/sections/process/process";
 import { Projects } from "@/components/sections/projects";
@@ -20,6 +21,7 @@ const BUILT = new Set([
   "projects",
   "process",
   "ai",
+  "github",
   "experience",
   "resume",
   "contact",
@@ -36,6 +38,7 @@ export default function Home() {
       <Projects />
       <Process />
       <AiProjects />
+      <GithubActivity />
       <Experience />
       <Resume />
       <Contact />
