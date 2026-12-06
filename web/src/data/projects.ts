@@ -8,6 +8,9 @@
 
 export type ProjectKind = "full-stack" | "frontend" | "ai";
 
+/** "personal" = built on my own; "work" = built for a job or a client. */
+export type ProjectOrigin = "personal" | "work";
+
 export interface Project {
   slug: string;
   title: string;
@@ -21,6 +24,8 @@ export interface Project {
   featured: boolean;
   year: number;
   category: "Web App" | "E-commerce" | "SaaS" | "Dashboard" | "Social" | "AI Tool";
+  /** Which tab of the Projects section it belongs to. */
+  origin: ProjectOrigin;
   /** Which filter chips the project appears under. */
   kinds: ProjectKind[];
   /** Built with the MERN stack: gets a "MERN" badge. */
@@ -44,6 +49,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "commerce-platform",
+    origin: "work",
     title: "Commerce Platform",
     shortDescription:
       "A full-featured storefront with cart, checkout and an admin panel.",
@@ -92,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     slug: "team-workspace",
+    origin: "work",
     title: "Team Workspace",
     shortDescription: "Real-time project and task management for small teams.",
     longDescription:
@@ -139,6 +146,7 @@ export const projects: Project[] = [
   },
   {
     slug: "analytics-dashboard",
+    origin: "personal",
     title: "Analytics Dashboard",
     shortDescription: "Interactive dashboard turning raw event data into clear insights.",
     longDescription:
@@ -186,6 +194,7 @@ export const projects: Project[] = [
   },
   {
     slug: "community-hub",
+    origin: "personal",
     title: "Community Hub",
     shortDescription: "A social platform with profiles, posts and threaded discussions.",
     longDescription:
@@ -232,6 +241,7 @@ export const projects: Project[] = [
   },
   {
     slug: "docs-search",
+    origin: "personal",
     title: "Docs Search",
     shortDescription:
       "Ask questions about a set of PDFs and get answers that point to the source page.",

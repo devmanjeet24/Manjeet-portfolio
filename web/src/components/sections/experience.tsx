@@ -16,7 +16,7 @@ export function Experience() {
       <SectionDivider />
       <Container size="wide" className="space-y-16 md:space-y-24">
         <div className="space-y-6">
-          <SectionLabel index="06">Experience</SectionLabel>
+          <SectionLabel index="08">Experience</SectionLabel>
           <MaskedHeading
             id="experience-heading"
             before="The path so"

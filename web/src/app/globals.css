@@ -573,6 +573,60 @@ html[data-preloader="skip"] .preloader {
   animation-delay: 0.85s;
 }
 
+/* ---------- Process section (pinned scrollytelling) ---------- */
+.process-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.process-rail {
+  display: none;
+}
+/*
+ * Tall desktop screens with motion: one viewport tall, chapters stacked on top of each other and
+ * switched by the timeline. Everywhere else the chapters simply stack in the page.
+ * (Keep the media query in sync with DESKTOP in process-scrolly.tsx.)
+ */
+@media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+  .process-section {
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    padding-top: 6rem;
+    padding-bottom: 1.5rem;
+  }
+  .process-body {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+  .process-chapters {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    margin-top: 1.5rem;
+  }
+  .process-chapter {
+    position: absolute;
+    inset: 0;
+    align-items: center;
+  }
+  .process-chapter:not(:first-child) {
+    opacity: 0;
+  }
+  .process-stage-wrap {
+    height: 100%;
+  }
+  .process-stage {
+    height: 100%;
+    min-height: 0;
+    max-height: 34rem;
+  }
+  .process-rail {
+    display: grid;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

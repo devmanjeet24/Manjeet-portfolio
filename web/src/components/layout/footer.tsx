@@ -7,7 +7,7 @@ import { FooterMeta } from "./footer-meta";
 
 export function Footer() {
   return (
-    <footer className="relative mt-auto py-10">
+    <footer className="relative mt-auto overflow-hidden py-10">
       <SectionDivider />
       <Container
         size="wide"

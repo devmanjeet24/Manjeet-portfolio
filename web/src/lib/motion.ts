@@ -32,3 +32,20 @@ export const REVEAL_DISTANCE = 28;
 
 /** In-view trigger: fires a little before the element is fully on screen, only once. */
 export const VIEWPORT = { once: true, margin: "0px 0px -12% 0px" } as const;
+
+/** GSAP easing for ScrollTrigger timelines (the same curve family as EASE above). */
+export const GSAP_EASE = "power3.out";
+export const GSAP_EASE_INOUT = "power3.inOut";
+
+/**
+ * Pinned "Process" section. Timeline units: chapter `i` is current at time `i`, the whole
+ * timeline is `chapters` long and the pinned scroll distance is 100% of the viewport per chapter.
+ */
+export const PROCESS_MOTION = {
+  /** Half-width of a chapter change, in timeline units. */
+  transition: 0.2,
+  /** How long text lines take to slide through their masks. */
+  textDuration: 0.25,
+  /** Scrub smoothing, in seconds. */
+  scrub: 1,
+} as const;

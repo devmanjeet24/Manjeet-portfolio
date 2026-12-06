@@ -67,7 +67,7 @@ export function AiProjects() {
 
       <Container size="wide" className="space-y-12 md:space-y-16">
         <div className="space-y-6">
-          <SectionLabel index="05">AI Projects</SectionLabel>
+          <SectionLabel index="06">AI Projects</SectionLabel>
           <MaskedHeading
             id="ai-heading"
             before="Under the"
