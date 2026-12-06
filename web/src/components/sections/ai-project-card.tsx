@@ -142,8 +142,8 @@ export function AiProjectCard({
         </section>
 
         {/* Problem, approach, tech + the FastAPI endpoint */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-8 lg:col-span-5">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 space-y-8 lg:col-span-5">
             <div className="space-y-3">
               <SmallLabel>The problem</SmallLabel>
               <p className="text-muted leading-relaxed">{project.problem}</p>
@@ -164,7 +164,7 @@ export function AiProjectCard({
             </div>
           </div>
 
-          <div className="space-y-3 lg:col-span-7">
+          <div className="min-w-0 space-y-3 lg:col-span-7">
             <SmallLabel>Backend: FastAPI</SmallLabel>
             <CodeBlock
               code={project.code.snippet}

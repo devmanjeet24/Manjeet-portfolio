@@ -329,7 +329,11 @@ export function buildPinned(section: HTMLElement, opts: PinnedOptions): () => vo
   return () => cleanups.forEach((fn) => fn());
 }
 
-/** Small or short screens (motion allowed): no pin, each chapter fades up once as it arrives. */
+/**
+ * Small or short screens (motion allowed): no pin. Each chapter fades up as it arrives, and its
+ * figure then plays once by itself (rows written in, arrows drawn, code typed, checks ticked).
+ * It is not tied to the scroll position, so it stays light and reliable on touch screens.
+ */
 export function buildStacked(section: HTMLElement): void {
   all("[data-chapter]", section).forEach((chapter) => {
     gsap.from(chapter, {
@@ -339,5 +343,24 @@ export function buildStacked(section: HTMLElement): void {
       ease: GSAP_EASE,
       scrollTrigger: { trigger: chapter, start: "top 85%", once: true },
     });
+
+    const figure = FIGURES[chapter.dataset.chapter ?? ""];
+    const stage = chapter.querySelector<HTMLElement>("[data-stage]");
+    if (!figure || !stage) return;
+
+    // The figure functions are written in "chapter units" (one unit is about one screen of
+    // scrolling on desktop); timeScale turns that into roughly two seconds of playback.
+    const tl = gsap.timeline({
+      paused: true,
+      defaults: { ease: GSAP_EASE },
+      scrollTrigger: {
+        trigger: stage,
+        start: "top 80%",
+        once: true,
+        onEnter: () => void tl.play(),
+      },
+    });
+    tl.timeScale(0.55);
+    figure(tl, chapter, 0);
   });
 }

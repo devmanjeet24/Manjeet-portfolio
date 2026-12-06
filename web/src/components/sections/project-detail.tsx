@@ -100,7 +100,11 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
                   Live Demo
                 </Button>
               ) : null}
-              {project.githubUrl ? (
+              {project.origin === "work" ? (
+                <span className="text-muted font-mono text-xs tracking-[0.08em]">
+                  Client code is private
+                </span>
+              ) : project.githubUrl ? (
                 <Button
                   href={project.githubUrl}
                   target="_blank"
