@@ -41,6 +41,10 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      # Next generates the global PageProps / LayoutProps types; a fresh checkout does not have them.
+      - name: Generate Next.js types
+        run: npx next typegen
+
       - name: TypeScript
         run: npx tsc --noEmit
 

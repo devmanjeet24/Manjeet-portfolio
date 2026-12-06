@@ -81,7 +81,11 @@ SAMPLES: list[Sample] = [
         "expect": [("ai-projects.md", "")],
         "history": [
             ("user", "Does he have experience with AI or RAG?"),
-            ("assistant", "Yes. He built the AI Meet-Tracker, which uses semantic search with embeddings and pgvector, and an AI chatbot inside the Travel Agent Platform."),
+            (
+                "assistant",
+                "Yes. He built the AI Meet-Tracker, which uses semantic search with "
+                "embeddings and pgvector, and an AI chatbot inside the Travel Agent Platform.",
+            ),
         ],
         "note": "follow-up: needs the earlier turn",
     },
