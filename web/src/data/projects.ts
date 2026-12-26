@@ -1,6 +1,7 @@
 /**
  * REPLACE WITH REAL DATA
- * Placeholder projects: titles, text and links are all fictional.
+ * AI Meeting Tracker is real. The other projects are placeholders: titles, text and links are
+ * fictional.
  *
  * Images: leave `image` out and the site draws a generated mock screenshot. When you have a
  * real screenshot, put it in public/images/projects/ and set `image` to its path.
@@ -30,6 +31,8 @@ export interface Project {
   kinds: ProjectKind[];
   /** Built with the MERN stack: gets a "MERN" badge. */
   mern: boolean;
+  /** Stack badge for a project that is not MERN, e.g. "React + Flask". */
+  stack?: { label: string; title: string };
   highlights: string[];
   // ---- Detail page (/projects/[slug]) ----
   /** Your part in it, e.g. "Full-stack developer". */
@@ -145,51 +148,63 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "analytics-dashboard",
+    slug: "ai-meeting-tracker",
     origin: "personal",
-    title: "Analytics Dashboard",
-    shortDescription: "Interactive dashboard turning raw event data into clear insights.",
+    title: "AI Meeting Tracker",
+    shortDescription:
+      "Turns meeting notes or audio into a summary, decisions and action items.",
     longDescription:
-      "A data dashboard with filterable charts, saved views and CSV export, backed by aggregation pipelines for responsive queries on large datasets.",
-    tech: ["React", "Node.js", "Express", "MongoDB", "Recharts"],
-    githubUrl: "https://github.com/your-username/analytics-dashboard",
-    liveUrl: "https://example.com/analytics-dashboard",
+      "A team workspace where notes, transcripts or recordings become a summary, decisions and tasks. Meetings can also be scheduled, searched and asked about in plain language.",
+    tech: ["React", "Flask", "MongoDB", "Groq", "Tailwind CSS"],
+    githubUrl: "https://github.com/devmanjeet24/AI_meeting_tracker",
+    liveUrl: "https://ai-meeting-tracker-pi.vercel.app",
     featured: true,
-    year: 2024,
-    category: "Dashboard",
-    kinds: ["frontend", "full-stack"],
-    mern: true,
-    role: "Full-stack developer, mostly frontend",
+    year: 2026,
+    category: "AI Tool",
+    kinds: ["ai", "full-stack", "frontend"],
+    mern: false,
+    stack: { label: "React + Flask", title: "Built with React, Flask and MongoDB" },
+    image: "/images/projects/ai-meeting-tracker/dashboard.webp",
+    gallery: [
+      "/images/projects/ai-meeting-tracker/action-items.webp",
+      "/images/projects/ai-meeting-tracker/meeting-history.webp",
+      "/images/projects/ai-meeting-tracker/ask-ai.webp",
+      "/images/projects/ai-meeting-tracker/my-tasks.webp",
+      "/images/projects/ai-meeting-tracker/calendar.webp",
+      "/images/projects/ai-meeting-tracker/team.webp",
+      "/images/projects/ai-meeting-tracker/profile.webp",
+    ],
+    role: "Full-stack developer",
     problem:
-      'Event data sat in raw collections, so answering a simple question like "how many sign-ups this week?" meant asking a developer to run a query.',
+      "Decisions and tasks get buried in long meeting notes, so finding out who agreed to do what, and by when, means reading everything again.",
     approach:
-      "I worked backwards from the questions people ask most and built charts for those. The heavy lifting is done by MongoDB aggregation pipelines, with results cached for a short time, so filters feel instant. Every view can be saved and shared as a link.",
+      "I ask a Groq model for one fixed JSON format: summary, decisions, risks and action items. The Flask API cleans each reply before saving it to MongoDB. Permissions are checked on the server, so members only see meetings they organise or attend.",
     features: [
-      "Line, bar and table views for the same data",
-      "Date range and segment filters",
-      "Saved views with shareable links",
-      "CSV and PDF export",
-      "Loading and empty states that explain themselves",
-      "Dark and light themes",
+      "Notes from text, PDF or recorded audio",
+      "Summary, decisions, risks and action items",
+      "Questions across all your meetings",
+      "Drag-and-drop task board",
+      "Scheduling with Google Meet links",
+      "Team roles and invite links",
     ],
     challenges: [
       {
-        title: "Queries that got slower with data",
-        text: "The first pipelines scanned whole collections. Adding the right indexes and filtering as early as possible in the pipeline brought them back to well under a second.",
+        title: "AI replies in the wrong shape",
+        text: "Unexpected JSON from the model could cause a server error after a meeting was saved. Every reply is now converted to one fixed shape first.",
       },
       {
-        title: "Charts with thousands of points",
-        text: "Drawing every point made the page sluggish. The server now groups data into buckets that fit the chart's width.",
+        title: "Keeping private meetings private",
+        text: "A question across meetings must not expose someone else's notes. Access is filtered before the search, so only permitted meetings reach the model.",
       },
       {
-        title: "Making filters shareable",
-        text: "Filter state lives in the URL, so a link recreates the exact view, and the back button works the way people expect.",
+        title: "When Google does not respond",
+        text: "Creating a Google Meet link can fail or lose its permission. The meeting is still scheduled without a link, and the app explains why.",
       },
     ],
     highlights: [
-      "MongoDB aggregation pipelines for fast queries",
-      "Saved filters and shareable views",
-      "CSV and PDF export",
+      "AI summary, decisions and action items from notes or audio",
+      "Role-based access checked on the server",
+      "Scheduling with Google Meet links",
     ],
   },
   {

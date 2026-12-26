@@ -77,7 +77,8 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
             <div className="space-y-6 lg:col-span-8">
               <SectionLabel>
                 {project.origin === "work" ? "Work project" : "Personal project"}
-                {project.mern ? " / MERN stack" : ""} / {project.category}
+                {project.mern ? " / MERN stack" : ""}
+                {project.stack ? ` / ${project.stack.label}` : ""} / {project.category}
               </SectionLabel>
               <MaskedHeading
                 as="h1"
@@ -131,6 +132,10 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
                 <Badge variant="accent" title="MongoDB, Express, React and Node.js">
                   MERN
                 </Badge>
+              ) : project.stack ? (
+                <Badge variant="accent" title={project.stack.title}>
+                  {project.stack.label}
+                </Badge>
               ) : (
                 "Custom stack"
               )}
@@ -161,7 +166,7 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
           ) : (

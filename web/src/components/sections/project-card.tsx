@@ -123,6 +123,10 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
             >
               MERN
             </Badge>
+          ) : project.stack ? (
+            <Badge variant="accent" title={project.stack.title}>
+              {project.stack.label}
+            </Badge>
           ) : null}
         </motion.div>
 
