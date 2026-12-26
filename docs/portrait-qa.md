@@ -41,8 +41,8 @@ Run `cd web && npm run dev`, then open `http://localhost:3000/`. (The old `/port
 
 **Fallbacks and loading**
 - [ ] `/?webgl=off`: plain portrait with a soft bottom fade, same size as the particle version.
-- [ ] DevTools > Network > Slow 3G (or block `portrait.png`): a soft head-and-shoulders shimmer holds the space, then the portrait appears with no layout jump.
-- [ ] Block `portrait.png` entirely: hero text and buttons stay intact, no errors.
+- [ ] DevTools > Network > Slow 3G (preloader already seen): the plain photo shows first, then the particle portrait replaces it with no layout jump.
+- [ ] Block `portrait.webp` entirely: hero text and buttons stay intact, no errors.
 
 **Tab and lifecycle**
 - [ ] Switch to another tab and back: animation resumes, no jump.

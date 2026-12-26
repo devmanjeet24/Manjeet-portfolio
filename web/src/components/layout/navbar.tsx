@@ -38,15 +38,17 @@ export function Navbar() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // Lock page scroll while the mobile menu is open.
+  // Lock page scroll while the mobile menu is open; the flag hides the floating chat button.
   useEffect(() => {
     if (!menuOpen) return;
     stop();
     const html = document.documentElement;
     const previous = html.style.overflow;
     html.style.overflow = "hidden";
+    html.dataset.menuOpen = "true";
     return () => {
       html.style.overflow = previous;
+      delete html.dataset.menuOpen;
       start();
     };
   }, [menuOpen, stop, start]);

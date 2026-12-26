@@ -39,9 +39,11 @@ export const GSAP_EASE_INOUT = "power3.inOut";
 
 /**
  * Pinned "Process" section. Timeline units: chapter `i` is current at time `i`, the whole
- * timeline is `chapters` long and the pinned scroll distance is 100% of the viewport per chapter.
+ * timeline is `chapters` long and is pinned for `scrollPerChapter` of scrolling per chapter.
  */
 export const PROCESS_MOTION = {
+  /** Pinned scroll distance per chapter, in % of the viewport height. */
+  scrollPerChapter: 55,
   /** Half-width of a chapter change, in timeline units. */
   transition: 0.2,
   /** How long text lines take to slide through their masks. */

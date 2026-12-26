@@ -48,7 +48,7 @@ function Connector({ on, animate }: { on: boolean; animate: boolean }) {
     <li
       aria-hidden
       role="presentation"
-      className="relative ml-[27px] h-9 w-0.5 shrink-0 lg:mt-[27px] lg:ml-0 lg:h-0.5 lg:w-auto lg:flex-1"
+      className="relative ml-[27px] h-6 w-0.5 shrink-0 lg:mt-[27px] lg:ml-0 lg:h-0.5 lg:w-auto lg:flex-1"
     >
       {/* vertical (phones and tablets) */}
       <span

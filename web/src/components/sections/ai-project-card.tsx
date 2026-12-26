@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
 import type { AIProject, AIProjectStatus } from "@/data/aiProjects";
 import { cn } from "@/lib/cn";
+import { realUrl } from "@/lib/real-url";
 import { AiPipeline } from "./ai-pipeline";
 
 const STATUS: Record<
@@ -12,13 +13,13 @@ const STATUS: Record<
   Live: {
     dot: "bg-emerald-500",
     ping: "bg-emerald-400/70",
-    text: "text-emerald-400",
+    text: "text-emerald-800 dark:text-emerald-400",
     pulse: true,
   },
   "In progress": {
     dot: "bg-amber-400",
     ping: "bg-amber-300/70",
-    text: "text-amber-400",
+    text: "text-amber-800 dark:text-amber-400",
     pulse: true,
   },
   Prototype: { dot: "bg-muted", ping: "bg-muted/50", text: "text-muted", pulse: false },
@@ -65,9 +66,12 @@ export function AiProjectCard({
   number: number;
 }) {
   const label = `AI-${String(number).padStart(2, "0")}`;
+  const demoUrl = realUrl(project.demoUrl);
+  const githubUrl = realUrl(project.githubUrl);
+  const apiDocsUrl = realUrl(project.apiDocsUrl);
 
   return (
-    <article className="border-accent/30 bg-surface-glass relative overflow-hidden rounded-3xl border p-6 shadow-[0_0_60px_-30px_var(--accent-glow)] backdrop-blur-md md:p-10">
+    <article className="border-accent/30 bg-surface-glass relative overflow-hidden rounded-3xl border p-5 shadow-[0_0_60px_-30px_var(--accent-glow)] backdrop-blur-md md:p-8">
       {/* glowing top edge and corner light */}
       <span
         aria-hidden
@@ -78,7 +82,7 @@ export function AiProjectCard({
         className="bg-accent/10 pointer-events-none absolute -top-24 -right-24 size-72 rounded-full blur-3xl"
       />
 
-      <div className="relative space-y-10 md:space-y-14">
+      <div className="relative space-y-8 md:space-y-10">
         {/* Header */}
         <header className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-5">
@@ -86,7 +90,10 @@ export function AiProjectCard({
               <span className="text-accent font-mono text-[13px] tracking-[0.22em] uppercase">
                 [{label}]
               </span>
-              <StatusBadge status={project.status} />
+              {/* "Live" is only true when there is a demo to open. */}
+              {project.status !== "Live" || demoUrl ? (
+                <StatusBadge status={project.status} />
+              ) : null}
             </div>
             <h3 className="font-display text-4xl leading-[1.02] tracking-tight text-balance md:text-6xl">
               {project.title}
@@ -96,10 +103,10 @@ export function AiProjectCard({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-            {project.demoUrl ? (
+          <div className="flex flex-wrap items-center gap-3 empty:hidden lg:justify-end">
+            {demoUrl ? (
               <Button
-                href={project.demoUrl}
+                href={demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 arrow="up-right"
@@ -108,9 +115,9 @@ export function AiProjectCard({
                 Live Demo
               </Button>
             ) : null}
-            {project.githubUrl ? (
+            {githubUrl ? (
               <Button
-                href={project.githubUrl}
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
@@ -120,9 +127,9 @@ export function AiProjectCard({
                 GitHub
               </Button>
             ) : null}
-            {project.apiDocsUrl ? (
+            {apiDocsUrl ? (
               <Button
-                href={project.apiDocsUrl}
+                href={apiDocsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
@@ -170,6 +177,7 @@ export function AiProjectCard({
               code={project.code.snippet}
               filename={project.code.filename}
               label="FastAPI"
+              collapsible
             />
           </div>
         </div>

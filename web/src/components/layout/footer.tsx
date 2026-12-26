@@ -7,11 +7,12 @@ import { FooterMeta } from "./footer-meta";
 
 export function Footer() {
   return (
-    <footer className="relative mt-auto overflow-hidden py-10">
+    <footer className="relative mt-auto overflow-hidden pt-10 pb-24 lg:pb-10">
       <SectionDivider />
       <Container
         size="wide"
-        className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
+        // Room for the floating chat button: below the content on phones, to its right from lg.
+        className="flex flex-col gap-8 min-[1560px]:pr-10 lg:flex-row lg:items-center lg:justify-between lg:pr-28"
       >
         <FooterMeta name={profile.name} />
 

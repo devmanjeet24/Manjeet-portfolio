@@ -21,7 +21,7 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/cn";
 import { getDeviceTier, type DeviceTier } from "@/lib/device-tier";
 import { subscribePointer } from "@/lib/pointer";
-import { DISINTEGRATE, FPS_GUARD, PORTRAIT_LOOK } from "@/lib/portrait-config";
+import { DISINTEGRATE, FPS_GUARD, PORTRAIT, PORTRAIT_LOOK } from "@/lib/portrait-config";
 import { samplePortrait, type PortraitSample } from "@/lib/portrait-sampler";
 import { portraitFragmentShader, portraitVertexShader } from "@/lib/portrait-shaders";
 import { PortraitSkeleton } from "./portrait-skeleton";
@@ -540,12 +540,12 @@ function FallbackPortrait({
 /**
  * Particle portrait. Fills its parent: give the parent the image's aspect ratio.
  *
- * - Shows a silhouette shimmer until the image is decoded and the first frame is drawn.
+ * - Shows the plain photo until the first frame is drawn.
  * - Falls back to a plain faded <Image> if WebGL or the image is unavailable.
  * - Reduced motion: a static portrait, no scatter and no tilt.
  */
 export function PortraitParticles({
-  src = "/images/portrait.png",
+  src = PORTRAIT.src,
   alt,
   shape = "round",
   progress,
@@ -627,7 +627,7 @@ export function PortraitParticles({
       aria-label={alt}
       className={cn("group relative size-full", className)}
     >
-      <PortraitSkeleton className="absolute inset-0 transition-opacity duration-700 group-data-[ready=true]:opacity-0" />
+      <PortraitSkeleton className="absolute inset-0 transition-opacity delay-300 duration-700 group-data-[ready=true]:opacity-0" />
       <div
         ref={hostRef}
         className="absolute inset-0 opacity-0 transition-opacity duration-1000 group-data-[ready=true]:opacity-100"

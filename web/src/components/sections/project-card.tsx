@@ -12,6 +12,7 @@ import type { Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
 import { ProjectMock } from "./project-mock";
 import { EASE } from "@/lib/motion";
+import { realUrl } from "@/lib/real-url";
 
 /** Applied by the parent <li>; the children below inherit and stagger. */
 export const projectItemVariants: Variants = {
@@ -38,6 +39,8 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
   const router = useRouter();
+  const liveUrl = realUrl(project.liveUrl);
+  const githubUrl = realUrl(project.githubUrl);
   const href = `/projects/${project.slug}`;
 
   // The whole card opens the detail page. Done with a click handler (not an overlay link)
@@ -64,14 +67,14 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
       data-cursor="view"
       onPointerMove={trackGlow}
       onClick={open}
-      className="group border-border bg-surface-glass relative grid cursor-pointer items-center gap-6 rounded-3xl border p-4 backdrop-blur-md md:grid-cols-12 md:gap-10 md:p-6"
+      className="group border-border bg-surface-glass relative grid cursor-pointer items-center gap-6 rounded-3xl border p-4 backdrop-blur-md md:p-6 lg:grid-cols-12 lg:gap-10"
     >
       <span aria-hidden className="glow-border" />
 
       {/* Image: zoom and a slight tilt on hover */}
       <motion.div
         variants={rise}
-        className={cn("md:col-span-7", reversed && "md:order-2")}
+        className={cn("lg:col-span-7", reversed && "lg:order-2")}
       >
         <TiltCard
           max={5}
@@ -85,7 +88,7 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
                   src={project.image}
                   alt={`Screenshot of ${project.title}`}
                   fill
-                  sizes="(min-width: 768px) 700px, 100vw"
+                  sizes="(min-width: 1024px) 700px, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -97,7 +100,7 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
       </motion.div>
 
       {/* Details */}
-      <div className={cn("space-y-5 md:col-span-5", reversed && "md:order-1")}>
+      <div className={cn("space-y-5 lg:col-span-5", reversed && "lg:order-1")}>
         <motion.div
           variants={rise}
           className="flex flex-wrap items-center gap-3 font-mono text-[13px] tracking-[0.22em] uppercase"
@@ -151,11 +154,11 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
 
         <motion.div
           variants={rise}
-          className="relative z-10 flex flex-wrap items-center gap-3 pt-1"
+          className="relative z-10 flex flex-wrap items-center gap-3 pt-1 empty:hidden"
         >
-          {project.liveUrl ? (
+          {liveUrl ? (
             <Button
-              href={project.liveUrl}
+              href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               arrow="up-right"
@@ -168,9 +171,9 @@ export function ProjectCard({ project, number, reversed }: ProjectCardProps) {
             <span className="text-muted font-mono text-xs tracking-[0.08em]">
               Client code is private
             </span>
-          ) : project.githubUrl ? (
+          ) : githubUrl ? (
             <Button
-              href={project.githubUrl}
+              href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"

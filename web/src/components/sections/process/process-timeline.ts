@@ -194,7 +194,7 @@ export function buildPinned(section: HTMLElement, opts: PinnedOptions): () => vo
     scrollTrigger: {
       trigger: section,
       start: "top top",
-      end: `+=${n * 100}%`,
+      end: `+=${n * PROCESS_MOTION.scrollPerChapter}%`,
       pin: true,
       scrub,
       anticipatePin: 1,

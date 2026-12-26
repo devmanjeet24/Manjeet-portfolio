@@ -74,10 +74,10 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative py-24 md:py-36"
+      className="relative py-16 md:py-24"
     >
       <SectionDivider />
-      <Container size="wide" className="space-y-12 md:space-y-16">
+      <Container size="wide" className="space-y-10 md:space-y-12">
         {/* Header: heading on the left; count, filters and search on the right */}
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-6">

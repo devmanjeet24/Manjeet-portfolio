@@ -11,7 +11,7 @@ interface ScrollRevealTextProps {
 }
 
 /**
- * Paragraphs that light up word by word (opacity 0.2 -> 1) as they scroll through the
+ * Paragraphs that light up word by word (opacity 0.72 -> 1, so it is readable from the start) as they scroll through the
  * viewport. One scroll value drives a single CSS variable on the container (no React
  * re-render); each word turns that into its own opacity (see `.reveal-word` in globals.css).
  * The text is always fully readable by screen readers, and fully lit with reduced motion.
@@ -19,7 +19,7 @@ interface ScrollRevealTextProps {
 export function ScrollRevealText({ paragraphs, className }: ScrollRevealTextProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = usePrefersReducedMotion();
-  const progress = useViewportProgress(ref, { start: 0.88, end: 0.4 });
+  const progress = useViewportProgress(ref, { start: 0.98, end: 0.7 });
 
   useEffect(() => {
     const el = ref.current;

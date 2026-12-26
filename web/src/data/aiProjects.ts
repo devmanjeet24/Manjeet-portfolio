@@ -142,76 +142,76 @@ async def ask(q: Question):
     slug: "ai-chatbot",
     title: "AI Chatbot",
     summary:
-      "A chat assistant that remembers the conversation and answers from a knowledge base.",
+      "A chat app that remembers, searches your documents and shows how each answer was made.",
     status: "Live",
     problem:
-      "Static FAQs and rule-based bots fail on open-ended questions, and forget what was said a minute ago.",
+      "A plain chat model forgets what you told it, cannot read your own files and gives no clue how it reached an answer.",
     solution:
-      "A streaming chatbot that keeps the conversation, looks things up in a knowledge base when needed, and can call tools for live actions.",
+      "A FastAPI backend runs every message through six visible steps. Memory can be a buffer, a summary, a list of entities, a knowledge graph or a hybrid of the last three. Documents are searched with embeddings in PostgreSQL. Gemini writes the answer and may ask for a tool: calculator, date and time, memory search or document search, at most three per message. The server checks and runs each one. The pipeline and the tool loop are plain Python.",
     steps: [
       {
         title: "Message",
-        description: "The user's message arrives over a WebSocket.",
+        description: "Save the question before any model is called.",
         icon: "message",
       },
       {
         title: "Context",
-        description: "Load the recent conversation for this session.",
+        description: "Gather the persona, recent messages and the chat's memory.",
         icon: "history",
       },
       {
         title: "Lookup",
-        description: "Search the knowledge base for anything relevant to the question.",
+        description: "Search your uploaded documents by meaning with pgvector.",
         icon: "search",
       },
       {
         title: "Reason",
-        description: "The model decides: answer directly, or call a tool first.",
+        description: "Gemini answers directly or asks the server to run a tool.",
         icon: "cpu",
       },
       {
         title: "Stream",
-        description: "Send the reply back token by token as it is written.",
+        description: "Send the answer piece by piece over Server-Sent Events.",
         icon: "send",
       },
       {
         title: "Remember",
-        description: "Save the exchange so the next message has context.",
+        description: "Save the exchange and update memory for the next message.",
         icon: "save",
       },
     ],
     tech: [
       "Python",
       "FastAPI",
-      "LangChain",
-      "PostgreSQL",
-      "WebSockets",
-      "Claude API",
       "React",
+      "PostgreSQL",
+      "pgvector",
+      "SQLAlchemy",
+      "Alembic",
+      "Server-Sent Events",
+      "Gemini",
+      "Groq",
+      "RAG",
+      "Tool calling",
     ],
-    githubUrl: "https://github.com/your-username/ai-chatbot",
-    demoUrl: "https://example.com/ai-chatbot",
-    apiDocsUrl: "https://api.example.com/chat/docs",
+    githubUrl: "https://github.com/devmanjeet24/conversational-ai",
+    demoUrl: "https://conversational-ai-beta-nine.vercel.app/",
     code: {
-      filename: "app/routes/chat.py",
-      snippet: `from fastapi import FastAPI, WebSocket
-
-app = FastAPI(title="Chat")
-
-
-@app.websocket("/chat/{session_id}")
-async def chat(ws: WebSocket, session_id: str):
-    await ws.accept()
-    history = await memory.load(session_id)
-
-    while True:
-        message = await ws.receive_text()
-
-        # stream the reply as it is generated
-        async for token in llm.stream(history, message):
-            await ws.send_text(token)
-
-        await memory.save(session_id, message)`,
+      filename: "backend/app/routers/messages.py",
+      snippet: `yield _stage("message", f"{count_tokens(user_query):,} tokens received")
+# ...
+        if waiter.done():
+            name, detail, ok = waiter.result()
+            yield _stage(name, detail, ok)
+            continue
+# ...
+        accumulated_tokens.append(token_chunk)
+        yield f"data: {json.dumps({'type': 'token', 'token': token_chunk})}\\n\\n"
+# ...
+yield _stage("stream", f"{words:,} word{'s' if words != 1 else ''} streamed")
+# ...
+    remember_ok, remember_line = remember_status(post_update_result.get("memory_update"))
+    yield _stage("remember", remember_line, ok=remember_ok)`,
     },
   },
   {

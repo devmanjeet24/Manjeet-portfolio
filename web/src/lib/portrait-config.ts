@@ -1,16 +1,17 @@
 /**
  * Single place to update when the portrait photo changes.
- * `aspect` = width / height of public/images/portrait.png (after prepare-portrait.py).
+ * `aspect` = width / height of public/images/portrait.webp (made from
+ * scripts/source/portrait-cutout.png, the output of prepare-portrait.py).
  */
 export const PORTRAIT = {
-  src: "/images/portrait.png",
-  aspect: 1360 / 1200,
+  src: "/images/portrait.webp",
+  aspect: 1156 / 1037,
   /** Where the face centre sits across the image (0 = left edge, 1 = right edge). */
   faceX: 0.51,
 } as const;
 
-/** Hero: the portrait fades out toward the shoulders so the name and text stay readable. */
-export const PORTRAIT_FADE_BOTTOM = [0.12, -0.3] as const;
+/** Hero: the portrait bottom edge fades out softly instead of ending in a cut. */
+export const PORTRAIT_FADE_BOTTOM = [0.12, -0.26] as const;
 
 /** Tuning for the scroll-driven disintegration (see lib/portrait-sampler.ts and portrait-shaders.ts). */
 export const DISINTEGRATE = {

@@ -179,7 +179,7 @@ const DISTANCES = [
 function BuildVisual() {
   return (
     <div className="flex size-full flex-col justify-center gap-3 px-4 py-4 sm:px-7">
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0c0c0e] text-[#e7e2d9]">
+      <div className="on-dark overflow-hidden rounded-xl border border-white/10 bg-[#0c0c0e] text-[#e7e2d9]">
         <div className="flex items-center gap-3 border-b border-white/10 px-3 py-2">
           <span aria-hidden className="flex gap-1.5">
             <span className="size-2 rounded-full bg-white/20" />
@@ -187,7 +187,7 @@ function BuildVisual() {
             <span className="size-2 rounded-full bg-white/20" />
           </span>
           <span className="truncate font-mono text-xs text-white/60">
-            rag.py <span className="text-white/30">(trimmed)</span>
+            rag.py <span className="text-white/60">(trimmed)</span>
           </span>
         </div>
         <pre className="overflow-x-auto py-3 font-mono text-xs leading-6">
@@ -196,7 +196,7 @@ function BuildVisual() {
               <span key={i} data-b-line className="block px-3 whitespace-pre">
                 <span
                   aria-hidden
-                  className="mr-3 inline-block w-4 text-right text-white/25"
+                  className="mr-3 inline-block w-4 text-right text-white/50"
                 >
                   {i + 1}
                 </span>
@@ -247,7 +247,7 @@ const STEPS = [
 function ShipVisual() {
   return (
     <div className="flex size-full flex-col justify-center gap-3 px-4 py-4 sm:px-7">
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0c0c0e] p-3 font-mono text-xs leading-6 text-[#e7e2d9] sm:p-4 sm:text-[13px] sm:leading-7">
+      <div className="on-dark overflow-x-auto rounded-xl border border-white/10 bg-[#0c0c0e] p-3 font-mono text-xs leading-6 text-[#e7e2d9] sm:p-4 sm:text-[13px] sm:leading-7">
         <p data-s-step className="text-white/60">
           <span className="text-accent">$</span> git push origin main
         </p>

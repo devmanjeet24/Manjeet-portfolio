@@ -38,11 +38,11 @@ export function Statement() {
   const hasArt = Boolean(art.avatar || art.lottieData);
 
   return (
-    <section aria-label="What I care about" className="relative py-28 md:py-44">
+    <section aria-label="What I care about" className="relative py-16 md:py-24">
       <SectionDivider />
-      <Container size="wide" className="space-y-14">
+      <Container size="wide" className="space-y-10">
         <SectionLabel>What I care about</SectionLabel>
-        <div className="grid items-center gap-14 lg:grid-cols-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
           <ScrollRevealText
             paragraphs={[profile.statement]}
             className={

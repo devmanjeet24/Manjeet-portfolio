@@ -54,47 +54,57 @@ export function MobileMenu({ open, activeId, onClose, onAnchorClick }: MobileMen
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           data-lenis-prevent
-          className="bg-background/95 fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto px-8 pt-24 pb-10 backdrop-blur-2xl"
+          className="bg-background/95 fixed inset-0 z-40 overflow-y-auto overscroll-contain backdrop-blur-2xl"
         >
-          <SectionLabel className="mb-8">Navigation</SectionLabel>
-          <motion.ul
-            variants={list}
-            initial="hidden"
-            animate="show"
-            className="space-y-1"
-          >
-            {NAV_LINKS.map(({ id, label }) => (
-              <motion.li key={id} variants={item}>
-                <Link
-                  href={`/#${id}`}
-                  onClick={(e) => {
-                    onAnchorClick(e, id, { delay: SCROLL_DELAY });
-                    onClose();
-                  }}
-                  aria-current={activeId === id ? "location" : undefined}
-                  className={cn(
-                    "font-display block text-6xl leading-[1.1] tracking-tight transition-colors",
-                    activeId === id ? "text-accent italic" : "text-foreground",
-                  )}
-                >
-                  {label}
-                </Link>
-              </motion.li>
-            ))}
-          </motion.ul>
-          <motion.div variants={item} initial="hidden" animate="show" className="mt-12">
-            <Button
-              href="/#contact"
-              arrow="right"
-              size="lg"
-              onClick={(e) => {
-                onAnchorClick(e, "contact", { delay: SCROLL_DELAY });
-                onClose();
-              }}
+          {/* min-h-full + centring: centred when it fits, scrolls from the top when it does not. */}
+          <div className="flex min-h-full flex-col justify-center px-8 pt-24 pb-8">
+            <SectionLabel className="mb-[clamp(1rem,3.5svh,2rem)] shrink-0">
+              Navigation
+            </SectionLabel>
+            <motion.ul
+              variants={list}
+              initial="hidden"
+              animate="show"
+              className="space-y-1"
             >
-              Let&apos;s talk
-            </Button>
-          </motion.div>
+              {NAV_LINKS.map(({ id, label }) => (
+                <motion.li key={id} variants={item}>
+                  <Link
+                    href={`/#${id}`}
+                    onClick={(e) => {
+                      onAnchorClick(e, id, { delay: SCROLL_DELAY });
+                      onClose();
+                    }}
+                    aria-current={activeId === id ? "location" : undefined}
+                    className={cn(
+                      "font-display block text-[clamp(2.25rem,7.4svh,3.75rem)] leading-[1.1] tracking-tight transition-colors",
+                      activeId === id ? "text-accent italic" : "text-foreground",
+                    )}
+                  >
+                    {label}
+                  </Link>
+                </motion.li>
+              ))}
+            </motion.ul>
+            <motion.div
+              variants={item}
+              initial="hidden"
+              animate="show"
+              className="mt-[clamp(1.25rem,4.5svh,3rem)]"
+            >
+              <Button
+                href="/#contact"
+                arrow="right"
+                size="lg"
+                onClick={(e) => {
+                  onAnchorClick(e, "contact", { delay: SCROLL_DELAY });
+                  onClose();
+                }}
+              >
+                Let&apos;s talk
+              </Button>
+            </motion.div>
+          </div>
         </motion.div>
       ) : null}
     </AnimatePresence>

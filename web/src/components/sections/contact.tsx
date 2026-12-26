@@ -18,14 +18,14 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden py-24 md:py-36"
+      className="relative overflow-hidden py-16 md:py-24"
     >
       <SectionDivider />
       <div
         aria-hidden
         className="bg-accent/10 pointer-events-none absolute -bottom-28 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full blur-[140px]"
       />
-      <Container size="wide" className="relative space-y-14 md:space-y-20">
+      <Container size="wide" className="relative space-y-10 md:space-y-14">
         <div className="space-y-6">
           <SectionLabel index="10">Contact</SectionLabel>
           <MaskedHeading
@@ -36,7 +36,7 @@ export function Contact() {
           />
         </div>
 
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-20">
           <div className="space-y-10 lg:col-span-5">
             <p className="text-muted max-w-md text-lg leading-relaxed">
               Have a project in mind, a question, or just want to say hello? Write to me

@@ -66,7 +66,7 @@ export function SkillCard({ name, iconKey, category, highlight }: SkillCardProps
         } as unknown as CSSProperties
       }
       className={cn(
-        "group border-border bg-surface-glass relative flex aspect-[5/4] flex-col items-center justify-center gap-3 rounded-2xl border p-3 backdrop-blur-md transition-[border-color,box-shadow] duration-300 outline-none",
+        "group border-border bg-surface-glass relative flex min-h-16 items-center gap-3 rounded-2xl border p-3 backdrop-blur-md transition-[border-color,box-shadow] duration-300 outline-none min-[420px]:aspect-[5/4] min-[420px]:flex-col min-[420px]:justify-center",
         "hover:border-border-strong focus-visible:border-border-strong",
         highlight &&
           "border-accent/40 hover:border-accent/70 focus-visible:border-accent/70",
@@ -80,9 +80,9 @@ export function SkillCard({ name, iconKey, category, highlight }: SkillCardProps
       />
       <SkillIcon
         iconKey={iconKey}
-        className="text-muted relative size-9 transition-colors duration-300 group-hover:text-[var(--brand)] group-focus-visible:text-[var(--brand)] md:size-10"
+        className="text-muted relative size-7 shrink-0 transition-colors duration-300 group-hover:text-[var(--brand)] group-focus-visible:text-[var(--brand)] min-[420px]:size-9 md:size-10"
       />
-      <span className="text-foreground/85 relative text-center font-mono text-[13px] leading-tight tracking-[0.14em] uppercase md:text-[13px]">
+      <span className="text-foreground/85 relative min-w-0 font-mono text-xs leading-tight uppercase min-[420px]:text-center min-[420px]:text-[13px] md:tracking-[0.14em]">
         {name}
       </span>
 

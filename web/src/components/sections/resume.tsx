@@ -33,10 +33,10 @@ export function Resume() {
     <section
       id="resume"
       aria-labelledby="resume-heading"
-      className="relative overflow-hidden py-24 md:py-36"
+      className="relative overflow-hidden py-16 md:py-24"
     >
       <SectionDivider />
-      <Container size="wide" className="space-y-14 md:space-y-20">
+      <Container size="wide" className="space-y-10 md:space-y-14">
         <div className="space-y-6">
           <SectionLabel index="09">Resume</SectionLabel>
           <MaskedHeading
@@ -50,7 +50,7 @@ export function Resume() {
           </p>
         </div>
 
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-20">
           <Reveal className="flex flex-col items-center gap-5 lg:col-span-5">
             <ResumePreview onOpen={() => view()} />
             <p className="text-muted font-mono text-[13px] tracking-[0.22em] uppercase">

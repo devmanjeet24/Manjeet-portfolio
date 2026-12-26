@@ -42,7 +42,7 @@ export function ProcessScrolly({ header }: { header: ReactNode }) {
       ref={sectionRef}
       id="process"
       aria-labelledby="process-heading"
-      className="process-section relative isolate overflow-hidden py-24 md:py-32"
+      className="process-section relative isolate overflow-hidden py-16 md:py-20"
     >
       {/* One quiet glow, the same accent as the rest of the site */}
       <div
@@ -53,7 +53,7 @@ export function ProcessScrolly({ header }: { header: ReactNode }) {
       <Container size="wide" data-process-body className="process-body relative">
         {header}
 
-        <div className="process-chapters mt-12 space-y-20 lg:space-y-0">
+        <div className="process-chapters mt-10 space-y-14 lg:space-y-0">
           {processChapters.map((chapter) => {
             const Visual = PROCESS_VISUALS[chapter.id];
             return (

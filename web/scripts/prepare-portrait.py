@@ -8,7 +8,10 @@ Setup (once, Python 3.13 recommended):
 
 Usage:
     .venv/bin/python scripts/prepare-portrait.py \
-        scripts/source/portrait-original.png public/images/portrait.png
+        scripts/source/portrait-original.png scripts/source/portrait-cutout.png
+
+The site serves a WebP made from that file (1156 px wide, quality 82):
+    node -e "require('sharp')('scripts/source/portrait-cutout.png').resize(1156).webp({quality:82,alphaQuality:90,effort:6}).toFile('public/images/portrait.webp')"
 
 Crop / fade values are in ORIGINAL-photo pixels. Adjust them for a new photo
 (see --help). The first run downloads the ~170 MB segmentation model.
