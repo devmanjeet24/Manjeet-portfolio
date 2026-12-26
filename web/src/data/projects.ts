@@ -1,7 +1,7 @@
 /**
  * REPLACE WITH REAL DATA
- * AI Meeting Tracker is real. The other projects are placeholders: titles, text and links are
- * fictional.
+ * Kinnli and AI Meeting Tracker are real. The other projects are placeholders: titles, text and
+ * links are fictional.
  *
  * Images: leave `image` out and the site draws a generated mock screenshot. When you have a
  * real screenshot, put it in public/images/projects/ and set `image` to its path.
@@ -24,7 +24,14 @@ export interface Project {
   image?: string;
   featured: boolean;
   year: number;
-  category: "Web App" | "E-commerce" | "SaaS" | "Dashboard" | "Social" | "AI Tool";
+  category:
+    | "Web App"
+    | "E-commerce"
+    | "SaaS"
+    | "Dashboard"
+    | "Social"
+    | "AI Tool"
+    | "Mobile App + Admin Portal";
   /** Which tab of the Projects section it belongs to. */
   origin: ProjectOrigin;
   /** Which filter chips the project appears under. */
@@ -50,6 +57,85 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "kinnli",
+    origin: "work",
+    title: "Kinnli",
+    shortDescription:
+      "A week-by-week pregnancy and birth-preparation app with a custom admin portal to manage its content and users.",
+    longDescription:
+      "Kinnli guides expecting parents through pregnancy with structured lessons they can read or listen to. The admin portal manages content, onboarding, users and promotions from one place without code changes.",
+    tech: [
+      "React Native",
+      "React",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "ElevenLabs",
+      "Quill",
+      "Font Awesome",
+      "Google Sheets/Drive sync",
+    ],
+    featured: true,
+    year: 2026,
+    category: "Mobile App + Admin Portal",
+    kinds: ["full-stack"],
+    mern: false,
+    stack: {
+      label: "React Native",
+      title: "Built with React Native, React, Node.js, Express.js and Supabase",
+    },
+    image: "/images/projects/kinnli/dashboard.webp",
+    gallery: [
+      "/images/projects/kinnli/content.webp",
+      "/images/projects/kinnli/baby-size.webp",
+      "/images/projects/kinnli/app-tour.webp",
+      "/images/projects/kinnli/whats-new.webp",
+      "/images/projects/kinnli/customers.webp",
+      "/images/projects/kinnli/settings.webp",
+      "/images/projects/kinnli/sign-in.webp",
+    ],
+    role: "Full Stack Developer",
+    problem:
+      "Pregnancy information is overwhelming, often contradictory and rarely matched to the parent's current stage. Managing hundreds of lessons, audio files and weekly data by hand is slow and error-prone.",
+    approach:
+      "I organised content as Topics, Modules and Lessons, mapped to pregnancy weeks, and gave lessons a Read mode and a Listen mode. I made the home feed, baby size data and onboarding editable from the portal, and synced lessons from Google Sheets and Drive to reduce manual entry.",
+    features: [
+      "Content management for 10 topics, 40+ modules and 270+ lessons",
+      "Rich-text editor with separate Read and Listen content",
+      "AI voice narration with multiple voice options",
+      "Baby size data for weeks 4 to 40 in three themes",
+      "User progress tracking, partner invites and CSV export",
+      "Promo codes, admin invites and email template with live preview",
+    ],
+    challenges: [
+      {
+        title: "Challenge: safe content sync",
+        text: "Syncing content without overwriting or restoring lessons edited or deleted in the portal.",
+      },
+      {
+        title: "Challenge: lesson audio at scale",
+        text: "Generating and tracking audio for hundreds of lessons.",
+      },
+      {
+        title: "Challenge: API key security",
+        text: "Keeping API keys secure on the server side.",
+      },
+      {
+        title: "Learning: structure first",
+        text: "Designing the content structure early makes later features easier.",
+      },
+      {
+        title: "Learning: previews and safe defaults",
+        text: "Admin tools need previews and safe defaults, because changes reach real users.",
+      },
+    ],
+    highlights: [
+      "Lessons with a Read mode and a Listen mode",
+      "Admin portal for content, onboarding, users and promotions",
+      "Lesson sync from Google Sheets and Drive",
+    ],
+  },
   {
     slug: "commerce-platform",
     origin: "work",
