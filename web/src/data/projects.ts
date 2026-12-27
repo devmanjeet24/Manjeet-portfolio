@@ -1,6 +1,6 @@
 /**
  * REPLACE WITH REAL DATA
- * Kinnli and AI Meeting Tracker are real. The other projects are placeholders: titles, text and
+ * Kinnli, Kinnli Mobile App and AI Meeting Tracker are real. The other projects are placeholders: titles, text and
  * links are fictional.
  *
  * Images: leave `image` out and the site draws a generated mock screenshot. When you have a
@@ -31,6 +31,7 @@ export interface Project {
     | "Dashboard"
     | "Social"
     | "AI Tool"
+    | "Mobile App"
     | "Mobile App + Admin Portal";
   /** Which tab of the Projects section it belongs to. */
   origin: ProjectOrigin;
@@ -134,6 +135,76 @@ export const projects: Project[] = [
       "Lessons with a Read mode and a Listen mode",
       "Admin portal for content, onboarding, users and promotions",
       "Lesson sync from Google Sheets and Drive",
+    ],
+  },
+  {
+    slug: "kinnli-mobile-app",
+    origin: "work",
+    title: "Kinnli Mobile App",
+    shortDescription:
+      "A week-by-week pregnancy companion with lessons, AI chat, birth planning and personal tools, built for iPhone and Android.",
+    longDescription:
+      "Kinnli helps expecting parents understand each stage of pregnancy and feel prepared for birth. I built the app from development through store submission, for a client who owns the product.",
+    tech: ["React Native", "Supabase", "ElevenLabs", "SMTP email"],
+    image: "/images/projects/kinnli-mobile-app/cover.webp",
+    gallery: [
+      "/images/projects/kinnli-mobile-app/opening-home-ai.webp",
+      "/images/projects/kinnli-mobile-app/learn.webp",
+      "/images/projects/kinnli-mobile-app/programs-my-stuff.webp",
+    ],
+    featured: true,
+    year: 2026,
+    category: "Mobile App",
+    kinds: ["full-stack", "ai"],
+    mern: false,
+    stack: {
+      label: "React Native",
+      title: "Built with React Native and Supabase for iOS and Android",
+    },
+    role: "Full Stack Developer (built the app end to end)",
+    problem:
+      "Parents face too much scattered and conflicting pregnancy information. They need guidance that matches their current week, plus one place for their plans, questions and reminders.",
+    approach:
+      "I built one React Native codebase for iOS and Android, with Supabase as the backend. Lessons are organised week by week so parents see what is relevant now, and a custom admin portal updates content without code changes. I also handled Apple Developer and Google Play Console setup and submission, age ratings, content setup, and testing with invited testers, which I managed as admin.",
+    features: [
+      "Week-by-week Learn tab with read and listen modes",
+      "AI chat that can also produce a birth plan",
+      "Birth plan tools",
+      "My Stuff tab for notes, questions and reminders",
+      "Invite a secondary parent by email",
+      "Light and dark mode",
+      "Animated opening experience",
+    ],
+    challenges: [
+      {
+        title: "Challenge: a smooth start",
+        text: "Removing the white screen between the opening animation and the home screen, so Home loads quickly.",
+      },
+      {
+        title: "Challenge: arranging the lessons",
+        text: "Deciding how a large set of lessons should be arranged across weeks, including week 0.",
+      },
+      {
+        title: "Challenge: invitation emails",
+        text: "Replacing Twilio with SMTP email for invitations.",
+      },
+      {
+        title: "Learning: startup matters",
+        text: "Smooth startup matters as much as the animation itself.",
+      },
+      {
+        title: "Learning: plan content early",
+        text: "Content structure needs to be planned early.",
+      },
+      {
+        title: "Learning: shipping is more than code",
+        text: "Shipping an app includes store setup, ratings and testing, not only code.",
+      },
+    ],
+    highlights: [
+      "One React Native codebase for iOS and Android",
+      "AI chat that can also produce a birth plan",
+      "Built from development through store submission",
     ],
   },
   {
