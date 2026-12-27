@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { profile } from "@/data/profile";
 
 /**
@@ -25,7 +26,6 @@ export interface GithubActivity {
   days: ContributionDay[];
 }
 
-const REVALIDATE = 60 * 60;
 const GITHUB_HEADERS = { Accept: "application/vnd.github+json" } as const;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -37,7 +37,6 @@ const isCount = (v: unknown): v is number =>
 async function getJson(url: string, headers?: HeadersInit): Promise<unknown> {
   const res = await fetch(url, {
     headers,
-    next: { revalidate: REVALIDATE },
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
@@ -84,7 +83,20 @@ function topLanguage(raw: unknown): string | null {
   return best;
 }
 
+/**
+ * The whole result is cached, a failure included. Caching only the requests is not enough: a
+ * refused one (GitHub limits shared CI and hosting addresses) is never stored, which makes the
+ * home page dynamic and stops the build.
+ */
 export async function getGithubActivity(): Promise<GithubActivity | null> {
+  "use cache";
+  const activity = await loadGithubActivity();
+  if (activity) cacheLife("hours");
+  else cacheLife("minutes"); // try again soon
+  return activity;
+}
+
+async function loadGithubActivity(): Promise<GithubActivity | null> {
   const username = usernameFromProfile();
   if (!username) return null;
   try {
