@@ -11,10 +11,10 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative overflow-hidden py-24 md:py-36"
+      className="relative overflow-hidden py-16 md:py-24"
     >
       <SectionDivider />
-      <Container size="wide" className="space-y-16 md:space-y-24">
+      <Container size="wide" className="space-y-10 md:space-y-14">
         <div className="space-y-6">
           <SectionLabel index="08">Experience</SectionLabel>
           <MaskedHeading

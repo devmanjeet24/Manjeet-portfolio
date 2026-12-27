@@ -22,7 +22,7 @@ function Label({ id, label, optional }: Pick<FieldProps, "id" | "label" | "optio
   return (
     <label htmlFor={id} className={labelBase}>
       {label}
-      {optional ? <span className="opacity-60"> (optional)</span> : null}
+      {optional ? <span> (optional)</span> : null}
     </label>
   );
 }

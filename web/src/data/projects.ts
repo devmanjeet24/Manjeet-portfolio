@@ -1,6 +1,7 @@
 /**
  * REPLACE WITH REAL DATA
- * Placeholder projects: titles, text and links are all fictional.
+ * Kinnli Admin Portal, Kinnli Mobile App and AI Meeting Tracker are real. The other projects are
+ * placeholders: titles, text and links are fictional.
  *
  * Images: leave `image` out and the site draws a generated mock screenshot. When you have a
  * real screenshot, put it in public/images/projects/ and set `image` to its path.
@@ -23,13 +24,23 @@ export interface Project {
   image?: string;
   featured: boolean;
   year: number;
-  category: "Web App" | "E-commerce" | "SaaS" | "Dashboard" | "Social" | "AI Tool";
+  category:
+    | "Web App"
+    | "E-commerce"
+    | "SaaS"
+    | "Dashboard"
+    | "Social"
+    | "AI Tool"
+    | "Mobile App"
+    | "Admin Portal";
   /** Which tab of the Projects section it belongs to. */
   origin: ProjectOrigin;
   /** Which filter chips the project appears under. */
   kinds: ProjectKind[];
   /** Built with the MERN stack: gets a "MERN" badge. */
   mern: boolean;
+  /** Stack badge for a project that is not MERN, e.g. "React + Flask". */
+  stack?: { label: string; title: string };
   highlights: string[];
   // ---- Detail page (/projects/[slug]) ----
   /** Your part in it, e.g. "Full-stack developer". */
@@ -47,6 +58,154 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "kinnli-admin-portal",
+    origin: "work",
+    title: "Kinnli Admin Portal",
+    shortDescription:
+      "A custom admin portal to manage the content and users of a week-by-week pregnancy and birth-preparation app.",
+    longDescription:
+      "Kinnli guides expecting parents through pregnancy with structured lessons they can read or listen to. The admin portal manages content, onboarding, users and promotions from one place without code changes.",
+    tech: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "ElevenLabs",
+      "Quill",
+      "Font Awesome",
+      "Google Sheets/Drive sync",
+    ],
+    featured: true,
+    year: 2026,
+    category: "Admin Portal",
+    kinds: ["full-stack"],
+    mern: false,
+    stack: {
+      label: "React + Node.js",
+      title: "Built with React, Node.js, Express.js and Supabase",
+    },
+    image: "/images/projects/kinnli-admin-portal/dashboard.webp",
+    gallery: [
+      "/images/projects/kinnli-admin-portal/content.webp",
+      "/images/projects/kinnli-admin-portal/baby-size.webp",
+      "/images/projects/kinnli-admin-portal/app-tour.webp",
+      "/images/projects/kinnli-admin-portal/whats-new.webp",
+      "/images/projects/kinnli-admin-portal/customers.webp",
+      "/images/projects/kinnli-admin-portal/settings.webp",
+      "/images/projects/kinnli-admin-portal/sign-in.webp",
+    ],
+    role: "Full Stack Developer",
+    problem:
+      "Pregnancy information is overwhelming, often contradictory and rarely matched to the parent's current stage. Managing hundreds of lessons, audio files and weekly data by hand is slow and error-prone.",
+    approach:
+      "I organised content as Topics, Modules and Lessons, mapped to pregnancy weeks, and gave lessons a Read mode and a Listen mode. I made the home feed, baby size data and onboarding editable from the portal, and synced lessons from Google Sheets and Drive to reduce manual entry.",
+    features: [
+      "Content management for 10 topics, 40+ modules and 270+ lessons",
+      "Rich-text editor with separate Read and Listen content",
+      "AI voice narration with multiple voice options",
+      "Baby size data for weeks 4 to 40 in three themes",
+      "User progress tracking, partner invites and CSV export",
+      "Promo codes, admin invites and email template with live preview",
+    ],
+    challenges: [
+      {
+        title: "Challenge: safe content sync",
+        text: "Syncing content without overwriting or restoring lessons edited or deleted in the portal.",
+      },
+      {
+        title: "Challenge: lesson audio at scale",
+        text: "Generating and tracking audio for hundreds of lessons.",
+      },
+      {
+        title: "Challenge: API key security",
+        text: "Keeping API keys secure on the server side.",
+      },
+      {
+        title: "Learning: structure first",
+        text: "Designing the content structure early makes later features easier.",
+      },
+      {
+        title: "Learning: previews and safe defaults",
+        text: "Admin tools need previews and safe defaults, because changes reach real users.",
+      },
+    ],
+    highlights: [
+      "Lessons with a Read mode and a Listen mode",
+      "Admin portal for content, onboarding, users and promotions",
+      "Lesson sync from Google Sheets and Drive",
+    ],
+  },
+  {
+    slug: "kinnli-mobile-app",
+    origin: "work",
+    title: "Kinnli Mobile App",
+    shortDescription:
+      "A week-by-week pregnancy companion with lessons, AI chat, birth planning and personal tools, built for iPhone and Android.",
+    longDescription:
+      "Kinnli helps expecting parents understand each stage of pregnancy and feel prepared for birth. I built the app from development through store submission, for a client who owns the product.",
+    tech: ["React Native", "Supabase", "ElevenLabs", "SMTP email"],
+    image: "/images/projects/kinnli-mobile-app/cover.webp",
+    gallery: [
+      "/images/projects/kinnli-mobile-app/opening-home-ai.webp",
+      "/images/projects/kinnli-mobile-app/learn.webp",
+      "/images/projects/kinnli-mobile-app/programs-my-stuff.webp",
+    ],
+    featured: true,
+    year: 2026,
+    category: "Mobile App",
+    kinds: ["full-stack", "ai"],
+    mern: false,
+    stack: {
+      label: "React Native",
+      title: "Built with React Native and Supabase for iOS and Android",
+    },
+    role: "Full Stack Developer (built the app end to end)",
+    problem:
+      "Parents face too much scattered and conflicting pregnancy information. They need guidance that matches their current week, plus one place for their plans, questions and reminders.",
+    approach:
+      "I built one React Native codebase for iOS and Android, with Supabase as the backend. Lessons are organised week by week so parents see what is relevant now, and a custom admin portal updates content without code changes. I also handled Apple Developer and Google Play Console setup and submission, age ratings, content setup, and testing with invited testers, which I managed as admin.",
+    features: [
+      "Week-by-week Learn tab with read and listen modes",
+      "AI chat that can also produce a birth plan",
+      "Birth plan tools",
+      "My Stuff tab for notes, questions and reminders",
+      "Invite a secondary parent by email",
+      "Light and dark mode",
+      "Animated opening experience",
+    ],
+    challenges: [
+      {
+        title: "Challenge: a smooth start",
+        text: "Removing the white screen between the opening animation and the home screen, so Home loads quickly.",
+      },
+      {
+        title: "Challenge: arranging the lessons",
+        text: "Deciding how a large set of lessons should be arranged across weeks, including week 0.",
+      },
+      {
+        title: "Challenge: invitation emails",
+        text: "Replacing Twilio with SMTP email for invitations.",
+      },
+      {
+        title: "Learning: startup matters",
+        text: "Smooth startup matters as much as the animation itself.",
+      },
+      {
+        title: "Learning: plan content early",
+        text: "Content structure needs to be planned early.",
+      },
+      {
+        title: "Learning: shipping is more than code",
+        text: "Shipping an app includes store setup, ratings and testing, not only code.",
+      },
+    ],
+    highlights: [
+      "One React Native codebase for iOS and Android",
+      "AI chat that can also produce a birth plan",
+      "Built from development through store submission",
+    ],
+  },
   {
     slug: "commerce-platform",
     origin: "work",
@@ -145,51 +304,63 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "analytics-dashboard",
+    slug: "ai-meeting-tracker",
     origin: "personal",
-    title: "Analytics Dashboard",
-    shortDescription: "Interactive dashboard turning raw event data into clear insights.",
+    title: "AI Meeting Tracker",
+    shortDescription:
+      "Turns meeting notes or audio into a summary, decisions and action items.",
     longDescription:
-      "A data dashboard with filterable charts, saved views and CSV export, backed by aggregation pipelines for responsive queries on large datasets.",
-    tech: ["React", "Node.js", "Express", "MongoDB", "Recharts"],
-    githubUrl: "https://github.com/your-username/analytics-dashboard",
-    liveUrl: "https://example.com/analytics-dashboard",
+      "A team workspace where notes, transcripts or recordings become a summary, decisions and tasks. Meetings can also be scheduled, searched and asked about in plain language.",
+    tech: ["React", "Flask", "MongoDB", "Groq", "Tailwind CSS"],
+    githubUrl: "https://github.com/devmanjeet24/AI_meeting_tracker",
+    liveUrl: "https://ai-meeting-tracker-pi.vercel.app",
     featured: true,
-    year: 2024,
-    category: "Dashboard",
-    kinds: ["frontend", "full-stack"],
-    mern: true,
-    role: "Full-stack developer, mostly frontend",
+    year: 2026,
+    category: "AI Tool",
+    kinds: ["ai", "full-stack", "frontend"],
+    mern: false,
+    stack: { label: "React + Flask", title: "Built with React, Flask and MongoDB" },
+    image: "/images/projects/ai-meeting-tracker/dashboard.webp",
+    gallery: [
+      "/images/projects/ai-meeting-tracker/action-items.webp",
+      "/images/projects/ai-meeting-tracker/meeting-history.webp",
+      "/images/projects/ai-meeting-tracker/ask-ai.webp",
+      "/images/projects/ai-meeting-tracker/my-tasks.webp",
+      "/images/projects/ai-meeting-tracker/calendar.webp",
+      "/images/projects/ai-meeting-tracker/team.webp",
+      "/images/projects/ai-meeting-tracker/profile.webp",
+    ],
+    role: "Full-stack developer",
     problem:
-      'Event data sat in raw collections, so answering a simple question like "how many sign-ups this week?" meant asking a developer to run a query.',
+      "Decisions and tasks get buried in long meeting notes, so finding out who agreed to do what, and by when, means reading everything again.",
     approach:
-      "I worked backwards from the questions people ask most and built charts for those. The heavy lifting is done by MongoDB aggregation pipelines, with results cached for a short time, so filters feel instant. Every view can be saved and shared as a link.",
+      "I ask a Groq model for one fixed JSON format: summary, decisions, risks and action items. The Flask API cleans each reply before saving it to MongoDB. Permissions are checked on the server, so members only see meetings they organise or attend.",
     features: [
-      "Line, bar and table views for the same data",
-      "Date range and segment filters",
-      "Saved views with shareable links",
-      "CSV and PDF export",
-      "Loading and empty states that explain themselves",
-      "Dark and light themes",
+      "Notes from text, PDF or recorded audio",
+      "Summary, decisions, risks and action items",
+      "Questions across all your meetings",
+      "Drag-and-drop task board",
+      "Scheduling with Google Meet links",
+      "Team roles and invite links",
     ],
     challenges: [
       {
-        title: "Queries that got slower with data",
-        text: "The first pipelines scanned whole collections. Adding the right indexes and filtering as early as possible in the pipeline brought them back to well under a second.",
+        title: "AI replies in the wrong shape",
+        text: "Unexpected JSON from the model could cause a server error after a meeting was saved. Every reply is now converted to one fixed shape first.",
       },
       {
-        title: "Charts with thousands of points",
-        text: "Drawing every point made the page sluggish. The server now groups data into buckets that fit the chart's width.",
+        title: "Keeping private meetings private",
+        text: "A question across meetings must not expose someone else's notes. Access is filtered before the search, so only permitted meetings reach the model.",
       },
       {
-        title: "Making filters shareable",
-        text: "Filter state lives in the URL, so a link recreates the exact view, and the back button works the way people expect.",
+        title: "When Google does not respond",
+        text: "Creating a Google Meet link can fail or lose its permission. The meeting is still scheduled without a link, and the app explains why.",
       },
     ],
     highlights: [
-      "MongoDB aggregation pipelines for fast queries",
-      "Saved filters and shareable views",
-      "CSV and PDF export",
+      "AI summary, decisions and action items from notes or audio",
+      "Role-based access checked on the server",
+      "Scheduling with Google Meet links",
     ],
   },
   {

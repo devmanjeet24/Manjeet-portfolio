@@ -30,11 +30,11 @@ const item: Variants = {
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <motion.div variants={item}>
-      <Card className="flex h-full flex-col-reverse justify-end gap-3 p-4 md:p-5">
-        <dt className="text-muted font-mono text-xs tracking-[0.12em] uppercase">
+      <Card className="flex h-full flex-col-reverse justify-end gap-3 p-3 @max-sm:flex-row-reverse @max-sm:items-center @max-sm:justify-between @max-sm:px-4 @lg:p-5">
+        <dt className="text-muted font-mono text-xs tracking-[0.02em] uppercase @lg:tracking-[0.1em]">
           {label}
         </dt>
-        <dd className="font-display text-4xl leading-none tracking-tight md:text-5xl">
+        <dd className="font-display text-4xl leading-none tracking-tight @lg:text-5xl">
           {children}
         </dd>
       </Card>
@@ -60,11 +60,11 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative py-24 md:py-36"
+      className="relative py-16 md:py-24"
     >
       <SectionDivider />
       <Container size="wide">
-        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left: heading, text, buttons */}
           <div className="space-y-8 lg:col-span-7">
             <SectionLabel index="02">About</SectionLabel>
@@ -127,23 +127,25 @@ export function About() {
               </Parallax>
             </Reveal>
 
-            <motion.dl
-              variants={list}
-              initial="hidden"
-              whileInView="show"
-              viewport={VIEWPORT}
-              className="grid grid-cols-3 gap-3"
-            >
-              <Stat label="Months of experience">
-                <CountUp value={profile.stats.monthsOfExperience} suffix="+" />
-              </Stat>
-              <Stat label="Projects built">
-                <CountUp value={profile.stats.projectsShipped} suffix="+" />
-              </Stat>
-              <Stat label="Technologies">
-                <CountUp value={technologies} />
-              </Stat>
-            </motion.dl>
+            <div className="@container">
+              <motion.dl
+                variants={list}
+                initial="hidden"
+                whileInView="show"
+                viewport={VIEWPORT}
+                className="grid gap-3 @sm:grid-cols-3"
+              >
+                <Stat label="Months of experience">
+                  <CountUp value={profile.stats.monthsOfExperience} suffix="+" />
+                </Stat>
+                <Stat label="Projects built">
+                  <CountUp value={profile.stats.projectsShipped} suffix="+" />
+                </Stat>
+                <Stat label="Technologies">
+                  <CountUp value={technologies} />
+                </Stat>
+              </motion.dl>
+            </div>
           </div>
         </div>
       </Container>

@@ -15,6 +15,7 @@ import { ProjectGallery } from "./project-gallery";
 import { ProjectMock } from "./project-mock";
 import { SectionDivider } from "@/components/ui/section-divider";
 import { SplitText } from "@/components/ui/split-text";
+import { realUrl } from "@/lib/real-url";
 
 /** One content block: a label column on the left, the text on the right. */
 function Block({
@@ -62,6 +63,8 @@ interface ProjectDetailProps {
 export function ProjectDetail({ project, next }: ProjectDetailProps) {
   const words = project.title.trim().split(/\s+/);
   const last = words.pop() ?? project.title;
+  const liveUrl = realUrl(project.liveUrl);
+  const githubUrl = realUrl(project.githubUrl);
 
   return (
     <PageEnter>
@@ -74,7 +77,8 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
             <div className="space-y-6 lg:col-span-8">
               <SectionLabel>
                 {project.origin === "work" ? "Work project" : "Personal project"}
-                {project.mern ? " / MERN stack" : ""} / {project.category}
+                {project.mern ? " / MERN stack" : ""}
+                {project.stack ? ` / ${project.stack.label}` : ""} / {project.category}
               </SectionLabel>
               <MaskedHeading
                 as="h1"
@@ -88,10 +92,10 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
-              {project.liveUrl ? (
+            <div className="flex flex-wrap items-center gap-3 empty:hidden lg:col-span-4 lg:justify-end">
+              {liveUrl ? (
                 <Button
-                  href={project.liveUrl}
+                  href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   size="lg"
@@ -104,9 +108,9 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
                 <span className="text-muted font-mono text-xs tracking-[0.08em]">
                   Client code is private
                 </span>
-              ) : project.githubUrl ? (
+              ) : githubUrl ? (
                 <Button
-                  href={project.githubUrl}
+                  href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="secondary"
@@ -127,6 +131,10 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
               {project.mern ? (
                 <Badge variant="accent" title="MongoDB, Express, React and Node.js">
                   MERN
+                </Badge>
+              ) : project.stack ? (
+                <Badge variant="accent" title={project.stack.title}>
+                  {project.stack.label}
                 </Badge>
               ) : (
                 "Custom stack"
@@ -158,7 +166,7 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
           ) : (

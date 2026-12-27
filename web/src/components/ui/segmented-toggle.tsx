@@ -61,7 +61,7 @@ export function SegmentedToggle({
               ) : null}
               <span className="relative">{option.label}</span>
               {option.count !== undefined ? (
-                <span className="relative opacity-70">{option.count}</span>
+                <span className="relative">{option.count}</span>
               ) : null}
             </button>
           );

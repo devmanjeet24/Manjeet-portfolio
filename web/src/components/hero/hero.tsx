@@ -81,10 +81,10 @@ export function Hero() {
   const reduceMotion = usePrefersReducedMotion();
   const finePointer = useFinePointer();
   const onAnchorClick = useAnchorNavigation();
-  const scroll = useSectionProgress(sectionRef);
+  const scroll = useSectionProgress(sectionRef, { untilGone: !reduceMotion });
 
   // ---- Particle progress: max(intro assembly, scroll scatter), in ONE stable MotionValue.
-  const scrollMapped = useTransform(scroll, [0.1, 0.85], [0, 1], { clamp: true });
+  const scrollMapped = useTransform(scroll, [0.04, 0.6], [0, 1], { clamp: true });
   const intro = useMotionValue(1); // 1 = scattered, animates to 0 once particles are ready
   const progress = useMotionValue(1);
   const debugOwns = useRef(false);
@@ -116,14 +116,26 @@ export function Hero() {
   // The intro (text + particle assembly) waits for the preloader's curtain, so nothing plays
   // unseen behind it. Without a preloader this fires straight away.
   const [playing, setPlaying] = useState(false);
-  useEffect(() => onIntroDone(() => setPlaying(true)), []);
+  const portraitReady = useRef(false);
+  useEffect(
+    () =>
+      onIntroDone(() => {
+        setPlaying(true);
+        // The plain photo is already on screen: particles take its place assembled, instead of
+        // making the face vanish and fly in again.
+        if (!portraitReady.current) intro.set(0);
+      }),
+    [intro],
+  );
   const unsubscribeReady = useRef<() => void>(() => {});
   useEffect(() => () => unsubscribeReady.current(), []);
   const onPortraitReady = useCallback(() => {
+    portraitReady.current = true;
     markPortraitReady();
+    if (intro.get() === 0) return;
     unsubscribeReady.current();
     unsubscribeReady.current = onIntroDone(startIntro);
-  }, [startIntro]);
+  }, [intro, startIntro]);
 
   // ---- Mouse parallax: each layer sits at its own depth.
   const mouse = useMousePosition();
@@ -145,10 +157,10 @@ export function Hero() {
   const still = reduceMotion || !finePointer;
 
   // ---- Scroll: text drifts up at different speeds and fades as the particles scatter.
-  const labelsFade = useFade(scroll, [0.02, 0.18]);
-  const nameFade = useFade(scroll, [0.06, 0.4]);
-  const textFade = useFade(scroll, [0.03, 0.28]);
-  const barFade = useFade(scroll, [0.1, 0.4]);
+  const labelsFade = useFade(scroll, [0.03, 0.2]);
+  const nameFade = useFade(scroll, [0.12, 0.45]);
+  const textFade = useFade(scroll, [0.08, 0.36]);
+  const barFade = useFade(scroll, [0.08, 0.3]);
   const nameY = useTransform(scroll, [0, 0.45], [0, -120]);
   const textY = useTransform(scroll, [0, 0.4], [0, -70]);
 
@@ -162,7 +174,7 @@ export function Hero() {
         ref={sectionRef}
         id="home"
         aria-labelledby="home-heading"
-        className={cn("relative", reduceMotion ? "min-h-screen" : "h-[260vh]")}
+        className={cn("relative", reduceMotion ? "min-h-screen" : "h-[135vh]")}
       >
         {/* overflow-x: clip keeps the oversized particle canvas from widening the page on phones
           (a body-level clip does not stop mobile browsers from growing the layout viewport). */}
@@ -172,32 +184,7 @@ export function Hero() {
             !reduceMotion && "sticky top-0",
           )}
         >
-          {/* Layer 0: particle portrait, behind everything. */}
-          <motion.div
-            style={still ? undefined : portraitShift}
-            className="pointer-events-none absolute inset-x-0 top-[10svh] z-0 flex h-[50svh] justify-center md:top-[11svh] md:h-[66svh]"
-          >
-            <div
-              // Not clamped to the viewport: on phones the photo's empty left side runs off-screen,
-              // so the face can be larger.
-              className="h-full max-w-none shrink-0"
-              style={{
-                aspectRatio: PORTRAIT.aspect,
-                // Centre the face (not the image) above the name.
-                translate: `${(0.5 - PORTRAIT.faceX) * 100}% 0`,
-              }}
-            >
-              <PortraitParticlesLazy
-                alt={`Particle portrait of ${profile.name}`}
-                src={PORTRAIT.src}
-                progress={progress}
-                fadeBottom={PORTRAIT_FADE_BOTTOM}
-                onReady={onPortraitReady}
-              />
-            </div>
-          </motion.div>
-
-          {/* Layer 1: labels, name, copy, bottom bar. */}
+          {/* Labels, portrait, name, copy, bottom bar. */}
           <Container
             size="wide"
             className="relative z-10 flex h-full flex-col pt-24 pb-3 md:pt-28"
@@ -214,6 +201,32 @@ export function Hero() {
               <Intro delay={1.0} className="text-muted hidden text-right md:block">
                 Based in {profile.location}
               </Intro>
+            </motion.div>
+
+            {/* Particle portrait, behind everything. On phones it fills the space between the top label
+                and the name; from md it is a free layer and the name overlaps its shoulders. */}
+            <motion.div
+              style={still ? undefined : portraitShift}
+              className="pointer-events-none relative -z-10 mt-3 -mb-[17svh] flex min-h-0 flex-1 justify-center md:absolute md:inset-x-0 md:top-[9svh] md:m-0 md:h-[74svh] lg:h-[78svh]"
+            >
+              <div
+                // Not clamped to the viewport: on phones the photo's empty left side runs off-screen,
+                // so the face can be larger.
+                className="h-full max-w-none shrink-0"
+                style={{
+                  aspectRatio: PORTRAIT.aspect,
+                  // Centre the face (not the image) above the name.
+                  translate: `${(0.5 - PORTRAIT.faceX) * 100}% 0`,
+                }}
+              >
+                <PortraitParticlesLazy
+                  alt={`Particle portrait of ${profile.name}`}
+                  src={PORTRAIT.src}
+                  progress={progress}
+                  fadeBottom={PORTRAIT_FADE_BOTTOM}
+                  onReady={onPortraitReady}
+                />
+              </div>
             </motion.div>
 
             {/* Left vertical list (desktop) */}
@@ -239,7 +252,6 @@ export function Hero() {
                 </div>
               </Intro>
             </motion.div>
-            <div className="flex-1 md:hidden" />
 
             {/* Name + copy, centred at the bottom; the name overlaps the portrait's shoulders. */}
             <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
@@ -249,7 +261,7 @@ export function Hero() {
               >
                 <motion.div style={still ? undefined : nameShift} className="w-full">
                   <Intro delay={0.7}>
-                    <p className="text-foreground/90 mb-3 font-mono text-[13px] tracking-[0.22em] uppercase md:mb-4 md:text-[13px]">
+                    <p className="text-foreground mb-3 font-mono text-[13px] tracking-[0.22em] uppercase [text-shadow:0_0_6px_var(--background),0_0_12px_var(--background),0_0_20px_var(--background)] md:mb-4">
                       {profile.heroCaption}
                     </p>
                   </Intro>
@@ -304,7 +316,7 @@ export function Hero() {
             <motion.div style={barFade} className="mt-6 md:mt-8">
               <Intro
                 delay={1.5}
-                className="border-border flex items-center gap-6 border-t pt-3"
+                className="border-border flex items-center gap-6 border-t pt-3 pr-16 min-[1560px]:pr-0"
               >
                 <p className="text-muted hidden shrink-0 items-center gap-2 font-mono text-[13px] tracking-[0.22em] uppercase md:flex">
                   Scroll to discover

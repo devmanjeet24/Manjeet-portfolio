@@ -27,10 +27,10 @@ export async function GithubActivity() {
     <section
       id="github"
       aria-labelledby="github-heading"
-      className="relative overflow-hidden py-24 md:py-36"
+      className="relative overflow-hidden py-16 md:py-24"
     >
       <SectionDivider />
-      <Container size="wide" className="space-y-12 md:space-y-16">
+      <Container size="wide" className="space-y-10 md:space-y-12">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="space-y-6">
             <SectionLabel index="07">GitHub</SectionLabel>

@@ -17,8 +17,11 @@
   --border: rgb(20 18 14 / 0.1);
   --border-strong: rgb(20 18 14 / 0.2);
   --foreground: #14120e;
-  --muted: #6b6a70;
+  /* 4.5:1 or better on the page and on tinted cards. */
+  --muted: #56555b;
   --accent: #d9743a;
+  /* The accent used for text: darker than the fill so small labels pass WCAG AA. */
+  --accent-text: #a2480f;
   --accent-foreground: #ffffff;
   --accent-glow: rgb(217 116 58 / 0.18);
   --grain-opacity: 0.05;
@@ -34,8 +37,9 @@
   --border: rgb(255 255 255 / 0.08);
   --border-strong: rgb(255 255 255 / 0.18);
   --foreground: #f4f1ec;
-  --muted: #8a8a93;
+  --muted: #a3a3ac;
   --accent: #e8a87c;
+  --accent-text: #e8a87c;
   --accent-foreground: #0a0a0b;
   --accent-glow: rgb(232 168 124 / 0.16);
   --grain-opacity: 0.07;
@@ -51,6 +55,8 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  /* `text-accent` only; `bg-accent` and `border-accent` keep the brighter fill. */
+  --text-color-accent: var(--accent-text);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-glow: var(--accent-glow);
 
@@ -543,11 +549,16 @@ html[data-preloader="skip"] .preloader {
   }
 }
 
+/* Panels that stay dark in both themes (code, terminal, PDF viewer). */
+.on-dark {
+  --accent-text: #e8a87c;
+}
+
 /* ---------- Word-by-word scroll reveal (see ScrollRevealText) ---------- */
 .reveal-word {
   /* Word i is fully lit once progress has passed it by a few words. */
   opacity: calc(
-    0.2 + 0.8 * clamp(0, (var(--p, 1) * (var(--n, 1) + 6) - var(--i, 0)) / 6, 1)
+    0.72 + 0.28 * clamp(0, (var(--p, 1) * (var(--n, 1) + 6) - var(--i, 0)) / 6, 1)
   );
 }
 

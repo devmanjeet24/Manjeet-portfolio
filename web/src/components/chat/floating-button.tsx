@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { BotMessageSquare, X } from "lucide-react";
 import { useState } from "react";
+import { useChatButtonHidden } from "@/hooks/use-chat-button-hidden";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/cn";
 
@@ -16,11 +17,17 @@ export function FloatingButton({
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reduceMotion = usePrefersReducedMotion();
+  // Out of the way while reading down the page; keyboard focus always brings it back.
+  const tucked = useChatButtonHidden() && !open && !focused;
   const showTip = (hovered || focused) && !open;
 
   return (
     <div
-      className="fixed right-4 bottom-4 z-[60] sm:right-6 sm:bottom-6"
+      className={cn(
+        "[html[data-menu-open]_&]:hidden",
+        "fixed right-4 bottom-4 z-[60] transition-[translate,opacity] duration-300 ease-out sm:right-6 sm:bottom-6",
+        tucked && "pointer-events-none translate-y-24 opacity-0",
+      )}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >

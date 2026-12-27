@@ -5,7 +5,7 @@ import { certifications, education } from "@/data/education";
 /** Compact "Education" row: one card per degree, plus one card for certifications. */
 export function EducationRow() {
   return (
-    <div className="border-border space-y-6 border-t pt-12 md:pt-16">
+    <div className="border-border space-y-6 border-t pt-10 md:pt-12">
       <SectionLabel>Education</SectionLabel>
       <ul className="grid gap-4 md:grid-cols-2">
         {education.map((edu) => (

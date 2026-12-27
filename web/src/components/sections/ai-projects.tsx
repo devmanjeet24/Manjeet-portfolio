@@ -55,7 +55,7 @@ export function AiProjects() {
     <section
       id="ai"
       aria-labelledby="ai-heading"
-      className="relative isolate overflow-hidden py-24 md:py-36"
+      className="relative isolate overflow-hidden py-16 md:py-24"
     >
       <SectionDivider />
       {/* Subtle grid and glow behind everything */}
@@ -65,7 +65,7 @@ export function AiProjects() {
         className="bg-accent/10 pointer-events-none absolute -top-40 left-1/2 -z-10 h-[460px] w-[900px] -translate-x-1/2 rounded-full blur-[130px]"
       />
 
-      <Container size="wide" className="space-y-12 md:space-y-16">
+      <Container size="wide" className="space-y-10 md:space-y-12">
         <div className="space-y-6">
           <SectionLabel index="06">AI Projects</SectionLabel>
           <MaskedHeading
@@ -79,7 +79,7 @@ export function AiProjects() {
           </p>
         </div>
 
-        <ul className="space-y-8 md:space-y-12">
+        <ul className="space-y-6 md:space-y-8">
           {aiProjects.map((project, i) => (
             <li key={project.slug}>
               <Reveal>

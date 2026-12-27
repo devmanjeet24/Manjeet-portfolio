@@ -41,7 +41,7 @@ export function ResumeViewer({ open, onClose }: ResumeViewerProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.35, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#161618]"
+            className="on-dark flex h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#161618]"
           >
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
               <p className="font-mono text-[13px] tracking-[0.22em] text-white/70 uppercase">

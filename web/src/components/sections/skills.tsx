@@ -4,7 +4,6 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { MaskedHeading } from "@/components/ui/masked-heading";
-import { Marquee } from "@/components/ui/marquee";
 import { SectionLabel } from "@/components/ui/section-label";
 import { skillCategories } from "@/data/skills";
 import { cn } from "@/lib/cn";
@@ -41,21 +40,15 @@ export function Skills() {
 
   const visible = active === ALL ? all : all.filter((s) => s.categoryId === active);
 
-  // Two marquee rows from the same list, in opposite directions.
-  const names = all.map((s) => s.name);
-  const half = Math.ceil(names.length / 2);
-  const rowA = names.slice(0, half);
-  const rowB = names.slice(half);
-
   return (
     <section
       id="skills"
       aria-labelledby="skills-heading"
       // overflow-x: clip: the (invisible) hover tooltip of an edge card must not widen the page on phones.
-      className="relative overflow-x-clip py-24 md:py-36"
+      className="relative overflow-x-clip py-16 md:py-24"
     >
       <SectionDivider />
-      <Container size="wide" className="space-y-12 md:space-y-16">
+      <Container size="wide" className="space-y-10 md:space-y-12">
         <div className="space-y-6">
           <SectionLabel index="03">Skills</SectionLabel>
           <MaskedHeading
@@ -144,12 +137,6 @@ export function Skills() {
           Showing {visible.length} {visible.length === 1 ? "skill" : "skills"}
         </p>
       </Container>
-
-      {/* Two marquee rows, opposite directions; pause on hover */}
-      <div className="mt-16 space-y-4 md:mt-24 md:space-y-6">
-        <Marquee items={rowA} size="lg" pauseOnHover duration={60} />
-        <Marquee items={rowB} size="lg" pauseOnHover reverse duration={70} />
-      </div>
     </section>
   );
 }
