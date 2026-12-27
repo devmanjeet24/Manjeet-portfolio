@@ -1,7 +1,7 @@
 /**
  * REPLACE WITH REAL DATA
- * Kinnli, Kinnli Mobile App and AI Meeting Tracker are real. The other projects are placeholders: titles, text and
- * links are fictional.
+ * Kinnli Admin Portal, Kinnli Mobile App and AI Meeting Tracker are real. The other projects are
+ * placeholders: titles, text and links are fictional.
  *
  * Images: leave `image` out and the site draws a generated mock screenshot. When you have a
  * real screenshot, put it in public/images/projects/ and set `image` to its path.
@@ -32,7 +32,7 @@ export interface Project {
     | "Social"
     | "AI Tool"
     | "Mobile App"
-    | "Mobile App + Admin Portal";
+    | "Admin Portal";
   /** Which tab of the Projects section it belongs to. */
   origin: ProjectOrigin;
   /** Which filter chips the project appears under. */
@@ -59,15 +59,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "kinnli",
+    slug: "kinnli-admin-portal",
     origin: "work",
-    title: "Kinnli",
+    title: "Kinnli Admin Portal",
     shortDescription:
-      "A week-by-week pregnancy and birth-preparation app with a custom admin portal to manage its content and users.",
+      "A custom admin portal to manage the content and users of a week-by-week pregnancy and birth-preparation app.",
     longDescription:
       "Kinnli guides expecting parents through pregnancy with structured lessons they can read or listen to. The admin portal manages content, onboarding, users and promotions from one place without code changes.",
     tech: [
-      "React Native",
       "React",
       "Node.js",
       "Express.js",
@@ -79,22 +78,22 @@ export const projects: Project[] = [
     ],
     featured: true,
     year: 2026,
-    category: "Mobile App + Admin Portal",
+    category: "Admin Portal",
     kinds: ["full-stack"],
     mern: false,
     stack: {
-      label: "React Native",
-      title: "Built with React Native, React, Node.js, Express.js and Supabase",
+      label: "React + Node.js",
+      title: "Built with React, Node.js, Express.js and Supabase",
     },
-    image: "/images/projects/kinnli/dashboard.webp",
+    image: "/images/projects/kinnli-admin-portal/dashboard.webp",
     gallery: [
-      "/images/projects/kinnli/content.webp",
-      "/images/projects/kinnli/baby-size.webp",
-      "/images/projects/kinnli/app-tour.webp",
-      "/images/projects/kinnli/whats-new.webp",
-      "/images/projects/kinnli/customers.webp",
-      "/images/projects/kinnli/settings.webp",
-      "/images/projects/kinnli/sign-in.webp",
+      "/images/projects/kinnli-admin-portal/content.webp",
+      "/images/projects/kinnli-admin-portal/baby-size.webp",
+      "/images/projects/kinnli-admin-portal/app-tour.webp",
+      "/images/projects/kinnli-admin-portal/whats-new.webp",
+      "/images/projects/kinnli-admin-portal/customers.webp",
+      "/images/projects/kinnli-admin-portal/settings.webp",
+      "/images/projects/kinnli-admin-portal/sign-in.webp",
     ],
     role: "Full Stack Developer",
     problem:
